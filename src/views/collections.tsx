@@ -201,7 +201,7 @@ export default function Collections() {
               ? 'Ergonomic task and executive chairs engineered with spine support, LiveBack technology, and breathable materials.'
               : category?.toLowerCase() === 'table'
               ? 'Motorized sit-to-stand elevating desks, executive workstations, and solid wood surfaces with assembly in Dhaka.'
-              : 'Explore contract-grade work furniture direct from GRID, built for productivity and modern aesthetics.'}
+              : 'Explore contract-grade work furniture, doors, and precision steel setups direct from Unique Engineering & Furniture.'}
           </p>
 
           {/* Category Quick Pills */}
