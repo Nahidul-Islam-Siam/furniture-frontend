@@ -701,305 +701,230 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {/* Option 1: COD (Blurred / Unavailable) */}
                   <div
-                    className="relative p-4 rounded-2xl border border-neutral-200/80 bg-neutral-100/70 select-none cursor-not-allowed opacity-50 overflow-hidden flex flex-col justify-between gap-3"
-                    title="Cash on Delivery is currently paused for custom furniture production"
+                    className="relative p-4 rounded-xl border border-neutral-200 bg-neutral-50/70 select-none cursor-not-allowed opacity-55 overflow-hidden flex items-center justify-between gap-3"
+                    title="Cash on Delivery is currently paused"
                   >
-                    <div className="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase bg-neutral-200 text-neutral-600 border border-neutral-300">
-                      Paused
-                    </div>
-                    <div className="flex items-start justify-between filter blur-[0.8px] pointer-events-none">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-neutral-200 text-neutral-500">
-                          <Banknote className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-neutral-700">Cash on Delivery (COD)</div>
-                          <div className="text-[10px] text-neutral-400">
-                            হাতে পেয়ে মূল্য পরিশোধ
-                          </div>
-                        </div>
+                    <div className="flex items-center gap-3 filter blur-[0.7px] pointer-events-none">
+                      <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-neutral-200/80 text-neutral-500 shrink-0">
+                        <Banknote className="w-4 h-4" />
                       </div>
-                      <input
-                        type="radio"
-                        disabled
-                        checked={false}
-                        className="mt-1 w-4 h-4 text-neutral-300 cursor-not-allowed"
-                      />
+                      <div>
+                        <div className="text-xs font-semibold text-neutral-700">Cash on Delivery</div>
+                        <div className="text-[11px] text-neutral-400">হাতে পেয়ে মূল্য পরিশোধ</div>
+                      </div>
                     </div>
-                    <div className="text-[11px] p-2 rounded-lg border border-neutral-200 bg-white/60 text-neutral-500 leading-tight filter blur-[0.8px] pointer-events-none">
-                      Pay 100% cash upon unboxing &amp; physical inspection.
-                    </div>
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-neutral-200/80 text-neutral-500 shrink-0">
+                      Paused
+                    </span>
                   </div>
 
-                  {/* Option 2: Direct Bank Transfer (Dutch-Bangla Bank) - ACTIVE & RECOMMENDED */}
+                  {/* Option 2: Direct Bank Transfer (Dutch-Bangla Bank) - ACTIVE */}
                   <label
-                    className={`relative p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between gap-3 ring-2 ring-amber-400/50 shadow-md ${
+                    className={`relative p-4 rounded-xl border-2 cursor-pointer transition-all flex items-center justify-between gap-3 ${
                       paymentMethod === "bank_transfer"
-                        ? "border-amber-400 bg-neutral-900 text-white"
-                        : "border-neutral-200 hover:border-neutral-300 bg-white text-neutral-800"
+                        ? "border-neutral-900 bg-white shadow-xs"
+                        : "border-neutral-200 hover:border-neutral-300 bg-white"
                     }`}
                   >
-                    <div className="absolute -top-3 left-4 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-gradient-to-r from-amber-400 to-amber-500 text-neutral-950 shadow-sm flex items-center gap-1">
-                      <Sparkles className="size-2.5 fill-current" /> Recommended
-                    </div>
-
-                    <div className="flex items-start justify-between pt-1">
-                      <div className="flex items-center gap-2.5">
-                        <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${
-                          paymentMethod === "bank_transfer" ? "bg-amber-400/20 text-amber-300 border border-amber-400/40" : "bg-amber-100 text-amber-800"
-                        }`}>
-                          <Landmark className="w-4 h-4" />
+                    <div className="flex items-center gap-3">
+                      <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+                        paymentMethod === "bank_transfer" ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-700"
+                      }`}>
+                        <Landmark className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="text-xs font-bold text-neutral-900 flex items-center gap-1.5">
+                          Bank Transfer
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Active
+                          </span>
                         </div>
-                        <div>
-                          <div className="text-xs font-bold flex items-center gap-1.5">
-                            Bank Transfer
-                          </div>
-                          <div className={`text-[10px] ${paymentMethod === "bank_transfer" ? "text-amber-200/90" : "text-neutral-500"}`}>
-                            Dutch-Bangla Bank
-                          </div>
+                        <div className="text-[11px] text-neutral-500">
+                          Dutch-Bangla Bank • 0% Fee
                         </div>
                       </div>
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        checked={paymentMethod === "bank_transfer"}
-                        onChange={() => setPaymentMethod("bank_transfer")}
-                        className="mt-1 w-4 h-4 text-amber-500 focus:ring-amber-400"
-                      />
                     </div>
-                    <div className={`text-[10px] p-2 rounded-lg border leading-tight flex items-center gap-1 ${
-                      paymentMethod === "bank_transfer"
-                        ? "bg-neutral-800/90 border-amber-400/30 text-amber-100/90"
-                        : "bg-neutral-50 border-neutral-100 text-neutral-600"
-                    }`}>
-                      <Sparkles className="size-3 text-amber-400 shrink-0" />
-                      Recommended for High-Value Furniture • 0% Extra Fee
-                    </div>
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      checked={paymentMethod === "bank_transfer"}
+                      onChange={() => setPaymentMethod("bank_transfer")}
+                      className="w-4 h-4 text-neutral-900 focus:ring-neutral-900 shrink-0"
+                    />
                   </label>
 
                   {/* Option 3: Manual Mobile Banking (Blurred / Unavailable) */}
                   <div
-                    className="relative p-4 rounded-2xl border border-neutral-200/80 bg-neutral-100/70 select-none cursor-not-allowed opacity-50 overflow-hidden flex flex-col justify-between gap-3"
+                    className="relative p-4 rounded-xl border border-neutral-200 bg-neutral-50/70 select-none cursor-not-allowed opacity-55 overflow-hidden flex items-center justify-between gap-3"
                     title="Mobile banking merchant channels under upgrade"
                   >
-                    <div className="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase bg-neutral-200 text-neutral-600 border border-neutral-300">
-                      Paused
-                    </div>
-                    <div className="flex items-start justify-between filter blur-[0.8px] pointer-events-none">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-neutral-200 text-neutral-500">
-                          <Smartphone className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-neutral-700">bKash / Nagad / Rocket</div>
-                          <div className="text-[10px] text-neutral-400">
-                            মোবাইল ব্যাংকিং
-                          </div>
-                        </div>
+                    <div className="flex items-center gap-3 filter blur-[0.7px] pointer-events-none">
+                      <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-neutral-200/80 text-neutral-500 shrink-0">
+                        <Smartphone className="w-4 h-4" />
                       </div>
-                      <input
-                        type="radio"
-                        disabled
-                        checked={false}
-                        className="mt-1 w-4 h-4 text-neutral-300 cursor-not-allowed"
-                      />
+                      <div>
+                        <div className="text-xs font-semibold text-neutral-700">bKash / Nagad / Rocket</div>
+                        <div className="text-[11px] text-neutral-400">মোবাইল ব্যাংকিং (আপগ্রেড চলছে)</div>
+                      </div>
                     </div>
-                    <div className="text-[11px] p-2 rounded-lg border border-neutral-200 bg-white/60 text-neutral-500 leading-tight filter blur-[0.8px] pointer-events-none">
-                      Send Money + TrxID (আপগ্রেড চলছে).
-                    </div>
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-neutral-200/80 text-neutral-500 shrink-0">
+                      Paused
+                    </span>
                   </div>
 
                   {/* Option 4: SSLCommerz Gateway (Blurred / Unavailable) */}
                   <div
-                    className="relative p-4 rounded-2xl border border-neutral-200/80 bg-neutral-100/70 select-none cursor-not-allowed opacity-50 overflow-hidden flex flex-col justify-between gap-3"
+                    className="relative p-4 rounded-xl border border-neutral-200 bg-neutral-50/70 select-none cursor-not-allowed opacity-55 overflow-hidden flex items-center justify-between gap-3"
                     title="Online payment gateway currently in maintenance"
                   >
-                    <div className="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase bg-neutral-200 text-neutral-600 border border-neutral-300">
-                      Paused
-                    </div>
-                    <div className="flex items-start justify-between filter blur-[0.8px] pointer-events-none">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-neutral-200 text-neutral-500">
-                          <CreditCard className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-neutral-700">Online Gateway</div>
-                          <div className="text-[10px] text-neutral-400">
-                            কার্ড ও ইনস্ট্যান্ট SSLCommerz
-                          </div>
-                        </div>
+                    <div className="flex items-center gap-3 filter blur-[0.7px] pointer-events-none">
+                      <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-neutral-200/80 text-neutral-500 shrink-0">
+                        <CreditCard className="w-4 h-4" />
                       </div>
-                      <input
-                        type="radio"
-                        disabled
-                        checked={false}
-                        className="mt-1 w-4 h-4 text-neutral-300 cursor-not-allowed"
-                      />
+                      <div>
+                        <div className="text-xs font-semibold text-neutral-700">Online Gateway</div>
+                        <div className="text-[11px] text-neutral-400">কার্ড ও SSLCommerz</div>
+                      </div>
                     </div>
-                    <div className="text-[11px] p-2 rounded-lg border border-neutral-200 bg-white/60 text-neutral-500 leading-tight filter blur-[0.8px] pointer-events-none">
-                      কার্ড ও গেটওয়ে ইন্টিগ্রেশন আপডেট হচ্ছে।
-                    </div>
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-neutral-200/80 text-neutral-500 shrink-0">
+                      Paused
+                    </span>
                   </div>
                 </div>
 
-                {/* ═══ EXPANDED DIRECT BANK TRANSFER CARD (DUTCH-BANGLA AGENT BANKING) ═══ */}
+                {/* ═══ CLEAN BANK TRANSFER DETAILS & VERIFICATION FORM ═══ */}
                 {paymentMethod === "bank_transfer" && (
-                  <div className="mt-4 p-5 sm:p-6 rounded-2xl border-2 border-neutral-900 bg-gradient-to-br from-neutral-900 via-neutral-950 to-neutral-900 text-white shadow-xl space-y-5 animate-in fade-in-50 duration-200">
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800 pb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
-                          <Landmark className="w-5 h-5" />
+                  <div className="mt-4 p-4 sm:p-5 rounded-xl border border-neutral-200 bg-neutral-50/70 space-y-4 animate-in fade-in-50 duration-200">
+                    {/* Unified Bank Account Card */}
+                    <div className="bg-white rounded-xl border border-neutral-200/90 p-4 space-y-3.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-neutral-100">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-8 h-8 rounded-lg bg-neutral-100 text-neutral-800 flex items-center justify-center">
+                            <Landmark className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <div className="text-xs sm:text-sm font-bold text-neutral-900">
+                              {BANK_TRANSFER_CONFIG.bankName}
+                            </div>
+                            <div className="text-[11px] text-neutral-500">
+                              {BANK_TRANSFER_CONFIG.bankingType} • Official Account
+                            </div>
+                          </div>
                         </div>
-                        <div>
-                          <div className="text-sm font-bold tracking-tight text-white flex items-center gap-2">
-                            {BANK_TRANSFER_CONFIG.bankName}
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 uppercase">
-                              {BANK_TRANSFER_CONFIG.bankingType}
-                            </span>
+                        <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/80">
+                          0% Extra Charge
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-xs">
+                        {/* Account Name */}
+                        <div className="flex items-center justify-between gap-2 py-1">
+                          <div>
+                            <div className="text-[10px] font-medium uppercase tracking-wider text-neutral-400">
+                              Account Name
+                            </div>
+                            <div className="font-semibold text-neutral-900 mt-0.5">
+                              {BANK_TRANSFER_CONFIG.accountName}
+                            </div>
                           </div>
-                          <div className="text-xs text-neutral-400">
-                            Official Corporate Beneficiary Account • 0% Extra Charge
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard.writeText(BANK_TRANSFER_CONFIG.accountName);
+                              setCopiedBankField("name");
+                              toast.success("Account Name copied!");
+                              setTimeout(() => setCopiedBankField(null), 2000);
+                            }}
+                            className="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 hover:text-neutral-900 transition shrink-0"
+                            title="Copy Account Name"
+                          >
+                            {copiedBankField === "name" ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
+                          </button>
+                        </div>
+
+                        {/* Account Number */}
+                        <div className="flex items-center justify-between gap-2 py-1">
+                          <div>
+                            <div className="text-[10px] font-medium uppercase tracking-wider text-neutral-400">
+                              Account Number
+                            </div>
+                            <div className="font-mono text-sm font-bold text-neutral-900 tracking-wide mt-0.5">
+                              {BANK_TRANSFER_CONFIG.accountNumber}
+                            </div>
                           </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard.writeText(BANK_TRANSFER_CONFIG.accountNumber);
+                              setCopiedBankField("number");
+                              toast.success("Account Number copied!");
+                              setTimeout(() => setCopiedBankField(null), 2000);
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-medium text-[11px] transition shrink-0"
+                          >
+                            {copiedBankField === "number" ? <Check className="size-3 text-emerald-600" /> : <Copy className="size-3" />}
+                            {copiedBankField === "number" ? "Copied" : "Copy"}
+                          </button>
+                        </div>
+
+                        {/* Branch */}
+                        <div className="flex items-center justify-between gap-2 py-1 border-t border-neutral-100 pt-2.5">
+                          <div>
+                            <div className="text-[10px] font-medium uppercase tracking-wider text-neutral-400">
+                              Branch
+                            </div>
+                            <div className="font-medium text-neutral-800 mt-0.5">
+                              {BANK_TRANSFER_CONFIG.branch}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Routing Number */}
+                        <div className="flex items-center justify-between gap-2 py-1 border-t border-neutral-100 pt-2.5">
+                          <div>
+                            <div className="text-[10px] font-medium uppercase tracking-wider text-neutral-400">
+                              Routing Number
+                            </div>
+                            <div className="font-mono font-semibold text-neutral-800 mt-0.5">
+                              {BANK_TRANSFER_CONFIG.routingNumber}
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard.writeText(BANK_TRANSFER_CONFIG.routingNumber);
+                              setCopiedBankField("routing");
+                              toast.success("Routing Number copied!");
+                              setTimeout(() => setCopiedBankField(null), 2000);
+                            }}
+                            className="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 hover:text-neutral-900 transition shrink-0"
+                            title="Copy Routing Number"
+                          >
+                            {copiedBankField === "routing" ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
+                          </button>
                         </div>
                       </div>
-                      <div className="flex items-center gap-1.5 text-xs text-amber-300 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
-                        <Sparkles className="size-3.5" />
-                        <span>Recommended for High-Value Furniture</span>
+
+                      <div className="pt-2.5 border-t border-neutral-100 text-[11px] text-neutral-500">
+                        Transfer via <span className="font-medium text-neutral-700">DBBL NexusPay</span>, <span className="font-medium text-neutral-700">Any Bank App (NPSB/BEFTN)</span>, or <span className="font-medium text-neutral-700">DBBL Agent Counter</span>.
                       </div>
                     </div>
 
-                    {/* Bank Details Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {/* Account Name */}
-                      <div className="p-3.5 rounded-xl bg-neutral-800/80 border border-neutral-700/60 flex items-center justify-between gap-2">
-                        <div>
-                          <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
-                            Account Name (Beneficiary)
-                          </div>
-                          <div className="text-xs sm:text-sm font-bold text-white mt-0.5">
-                            {BANK_TRANSFER_CONFIG.accountName}
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            navigator.clipboard.writeText(BANK_TRANSFER_CONFIG.accountName);
-                            setCopiedBankField("name");
-                            toast.success("Account Name copied!");
-                            setTimeout(() => setCopiedBankField(null), 2500);
-                          }}
-                          className="px-2.5 py-1.5 rounded-lg bg-neutral-700 hover:bg-neutral-600 text-neutral-200 transition shrink-0 text-xs flex items-center gap-1"
-                          title="Copy Account Name"
-                        >
-                          {copiedBankField === "name" ? <Check className="size-3.5 text-emerald-400" /> : <Copy className="size-3.5" />}
-                          <span className="text-[10px]">{copiedBankField === "name" ? "Copied" : "Copy"}</span>
-                        </button>
-                      </div>
-
-                      {/* Account Number (Highlight) */}
-                      <div className="p-3.5 rounded-xl bg-neutral-800/80 border-2 border-amber-400/50 flex items-center justify-between gap-2">
-                        <div>
-                          <div className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
-                            Account Number
-                          </div>
-                          <div className="text-base sm:text-lg font-mono font-black text-amber-300 tracking-wider mt-0.5">
-                            {BANK_TRANSFER_CONFIG.accountNumber}
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            navigator.clipboard.writeText(BANK_TRANSFER_CONFIG.accountNumber);
-                            setCopiedBankField("number");
-                            toast.success("Account Number copied!");
-                            setTimeout(() => setCopiedBankField(null), 2500);
-                          }}
-                          className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-neutral-950 font-bold transition shrink-0 text-xs flex items-center gap-1.5 shadow-sm active:scale-95"
-                          title="Copy Account Number"
-                        >
-                          {copiedBankField === "number" ? <Check className="size-3.5 text-emerald-950" /> : <Copy className="size-3.5" />}
-                          <span>{copiedBankField === "number" ? "Copied!" : "Copy No"}</span>
-                        </button>
-                      </div>
-
-                      {/* Branch Name */}
-                      <div className="p-3 rounded-xl bg-neutral-800/80 border border-neutral-700/60 flex items-center justify-between gap-2">
-                        <div>
-                          <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
-                            Branch
-                          </div>
-                          <div className="text-xs font-semibold text-neutral-200 mt-0.5">
-                            {BANK_TRANSFER_CONFIG.branch}
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            navigator.clipboard.writeText(BANK_TRANSFER_CONFIG.branch);
-                            setCopiedBankField("branch");
-                            toast.success("Branch copied!");
-                            setTimeout(() => setCopiedBankField(null), 2500);
-                          }}
-                          className="px-2 py-1 rounded-lg bg-neutral-700 hover:bg-neutral-600 text-neutral-200 transition shrink-0 text-xs flex items-center gap-1"
-                          title="Copy Branch"
-                        >
-                          {copiedBankField === "branch" ? <Check className="size-3 text-emerald-400" /> : <Copy className="size-3" />}
-                          <span className="text-[10px]">{copiedBankField === "branch" ? "Copied" : "Copy"}</span>
-                        </button>
-                      </div>
-
-                      {/* Routing Number */}
-                      <div className="p-3 rounded-xl bg-neutral-800/80 border border-neutral-700/60 flex items-center justify-between gap-2">
-                        <div>
-                          <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
-                            Routing Number
-                          </div>
-                          <div className="text-xs font-mono font-bold text-neutral-200 mt-0.5">
-                            {BANK_TRANSFER_CONFIG.routingNumber}
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            navigator.clipboard.writeText(BANK_TRANSFER_CONFIG.routingNumber);
-                            setCopiedBankField("routing");
-                            toast.success("Routing Number copied!");
-                            setTimeout(() => setCopiedBankField(null), 2500);
-                          }}
-                          className="px-2 py-1 rounded-lg bg-neutral-700 hover:bg-neutral-600 text-neutral-200 transition shrink-0 text-xs flex items-center gap-1"
-                          title="Copy Routing Number"
-                        >
-                          {copiedBankField === "routing" ? <Check className="size-3 text-emerald-400" /> : <Copy className="size-3" />}
-                          <span className="text-[10px]">{copiedBankField === "routing" ? "Copied" : "Copy"}</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Supported Channels */}
-                    <div className="p-3 rounded-xl bg-neutral-800/40 border border-neutral-800 text-[11px] text-neutral-400 space-y-1.5">
-                      <div className="font-bold text-neutral-300 flex items-center gap-1.5">
-                        <Check className="size-3.5 text-emerald-400" /> কীভাবে টাকা পাঠাতে পারেন (Supported Channels):
-                      </div>
-                      <div className="flex flex-wrap gap-1.5 pt-0.5">
-                        {BANK_TRANSFER_CONFIG.channels.map((ch, i) => (
-                          <span key={i} className="px-2 py-0.5 rounded-md bg-neutral-800 text-neutral-300 text-[10px] border border-neutral-700/60">
-                            {ch}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Advance Booking vs Full Payment Toggle */}
-                    <div className="space-y-2 p-3.5 rounded-xl bg-neutral-800/60 border border-neutral-700/70">
-                      <div className="text-xs font-bold text-neutral-200">Payment Option:</div>
+                    {/* Payment Amount Option (Full vs Advance) */}
+                    <div className="bg-white rounded-xl border border-neutral-200/90 p-3.5 space-y-2.5">
+                      <div className="text-xs font-semibold text-neutral-800">Payment Type</div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                        <label className={`p-2.5 rounded-lg border cursor-pointer flex items-center justify-between transition ${
-                          !isAdvancePayment ? "border-amber-400 bg-neutral-900 text-amber-300 font-bold" : "border-neutral-700 bg-neutral-800/60 text-neutral-400"
-                        }`}>
-                          <span>Pay Full Amount (৳{totalAmount.toLocaleString("en-BD")})</span>
+                        <label
+                          className={`p-2.5 rounded-lg border cursor-pointer flex items-center justify-between transition ${
+                            !isAdvancePayment
+                              ? "border-neutral-900 bg-neutral-900 text-white font-semibold"
+                              : "border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100"
+                          }`}
+                        >
+                          <span>Full Payment (৳{totalAmount.toLocaleString("en-BD")})</span>
                           <input
                             type="radio"
                             name="bankAdvanceChoice"
@@ -1008,10 +933,14 @@ export default function CheckoutPage() {
                             className="sr-only"
                           />
                         </label>
-                        <label className={`p-2.5 rounded-lg border cursor-pointer flex items-center justify-between transition ${
-                          isAdvancePayment ? "border-amber-400 bg-neutral-900 text-amber-300 font-bold" : "border-neutral-700 bg-neutral-800/60 text-neutral-400"
-                        }`}>
-                          <span>Pay Advance Booking (৳{advanceAmountInput}) + COD Rest</span>
+                        <label
+                          className={`p-2.5 rounded-lg border cursor-pointer flex items-center justify-between transition ${
+                            isAdvancePayment
+                              ? "border-neutral-900 bg-neutral-900 text-white font-semibold"
+                              : "border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-neutral-100"
+                          }`}
+                        >
+                          <span>Advance Booking (৳{advanceAmountInput.toLocaleString("en-BD")}) + COD</span>
                           <input
                             type="radio"
                             name="bankAdvanceChoice"
@@ -1022,42 +951,42 @@ export default function CheckoutPage() {
                         </label>
                       </div>
                       {isAdvancePayment && (
-                        <div className="pt-2 flex items-center gap-2 text-xs">
-                          <span className="text-neutral-400">Advance Amount:</span>
+                        <div className="pt-1 flex flex-wrap items-center gap-2 text-xs">
+                          <span className="text-neutral-600">Advance Amount (৳):</span>
                           <input
                             type="number"
                             min={100}
                             max={totalAmount}
                             value={advanceAmountInput}
                             onChange={(e) => setAdvanceAmountInput(Math.max(100, Number(e.target.value) || 0))}
-                            className="w-28 px-2 py-1 text-xs border border-neutral-700 bg-neutral-900 text-white rounded-lg font-mono font-bold focus:border-amber-400 outline-none"
+                            className="w-28 px-2.5 py-1.5 text-xs border border-neutral-200 bg-white text-neutral-900 rounded-lg font-mono font-semibold focus:border-neutral-900 outline-none"
                           />
-                          <span className="text-neutral-400 text-[11px]">
-                            (Remaining ৳{(totalAmount - advanceAmountInput).toLocaleString("en-BD")} on COD delivery)
+                          <span className="text-neutral-500 text-[11px]">
+                            Remaining ৳{(totalAmount - advanceAmountInput).toLocaleString("en-BD")} on delivery
                           </span>
                         </div>
                       )}
                     </div>
 
-                    {/* Sender Details Input Fields */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                      <div className="space-y-1">
-                        <label className="text-[11px] font-bold text-neutral-300 uppercase tracking-wider block">
-                          Your Depositor / Sender Account &amp; Bank Name *
+                    {/* Clean Verification Form Inputs */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-semibold text-neutral-700 block">
+                          Sender Name &amp; Bank <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="text"
                           required
-                          placeholder="e.g. Md. Hasan (Dutch-Bangla Bank or DBBL App)"
+                          placeholder="e.g. Md. Hasan / DBBL App"
                           value={bankSenderName}
                           onChange={(e) => setBankSenderName(e.target.value)}
-                          className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-neutral-700 bg-neutral-900 text-white placeholder-neutral-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
+                          className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-neutral-200 bg-white text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-neutral-900 transition"
                         />
                       </div>
 
-                      <div className="space-y-1">
-                        <label className="text-[11px] font-bold text-neutral-300 uppercase tracking-wider block">
-                          Transaction ID (TrxID) / Deposit Voucher No. *
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-semibold text-neutral-700 block">
+                          Transaction ID / Slip No. <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="text"
@@ -1065,15 +994,15 @@ export default function CheckoutPage() {
                           placeholder="e.g. TXN987654321 or Slip #882"
                           value={bankTrxId}
                           onChange={(e) => setBankTrxId(e.target.value.toUpperCase())}
-                          className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-neutral-700 bg-neutral-900 text-white placeholder-neutral-500 font-mono tracking-wider focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
+                          className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-neutral-200 bg-white text-neutral-900 placeholder-neutral-400 font-mono tracking-wide focus:outline-none focus:border-neutral-900 transition"
                         />
                       </div>
                     </div>
 
-                    <div className="text-[11px] text-neutral-400 flex items-start gap-2 bg-neutral-800/40 p-3 rounded-xl border border-neutral-800">
-                      <ShieldCheck className="size-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <div className="text-[11px] text-neutral-500 flex items-center gap-2 pt-0.5">
+                      <ShieldCheck className="size-3.5 text-emerald-600 shrink-0" />
                       <span>
-                        আপনার ব্যাংক ট্রান্সফার বা ডিপোজিট রসিদের TrxID প্রদান করুন। আমাদের অ্যাকাউন্টস টিম ডাচ্-বাংলা ব্যাংকের সাথে ভেরিফাই করে দ্রুত ফার্নিচার তৈরির কাজ শুরু করবে।
+                        টাকা পাঠানোর পর TrxID বা ডিপোজিট স্লিপ নম্বর দিন — আমাদের অ্যাকাউন্টস টিম যাচাই করে অর্ডার কনফার্ম করবে।
                       </span>
                     </div>
                   </div>
