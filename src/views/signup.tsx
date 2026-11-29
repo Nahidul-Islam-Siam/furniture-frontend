@@ -10,6 +10,8 @@ import { motion } from "framer-motion";
 import { useRegisterUserMutation } from "@/redux/service/auth/authApi";
 import { Eye, EyeOff, Loader2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
+import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 
 const BACKEND_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace("/api/v1", "") ||
@@ -40,7 +42,7 @@ export default function Signup() {
 
     // Validation
     const trimmedFirst = firstName.trim();
-    const trimmedPhone = phone.trim().replace(/[\s\-()]/g, "");
+    const trimmedPhone = (phone || "").trim();
     const trimmedEmail = email.trim().toLowerCase();
 
     if (!trimmedFirst) {
@@ -57,15 +59,20 @@ export default function Signup() {
       return;
     }
 
-    if (!trimmedPhone && !trimmedEmail) {
-      const msg = "Please enter your mobile number (e.g. 01755348053) or email";
+    if (!trimmedPhone) {
+      const msg = "Please enter your Bangladeshi mobile number";
       setErrorMessage(msg);
       toast.error(msg);
       return;
     }
 
-    if (trimmedPhone && !/^(?:\+?88)?01[3-9]\d{8}$|^\+[1-9]\d{6,14}$/.test(trimmedPhone)) {
-      const msg = "Please enter a valid mobile number (e.g. 01755348053)";
+    const bdDigits = trimmedPhone.replace(/[\s\-()]/g, "");
+    const isValidBdPhone =
+      isValidPhoneNumber(trimmedPhone) &&
+      /^\+8801[3-9]\d{8}$/.test(bdDigits);
+
+    if (!isValidBdPhone) {
+      const msg = "Please enter a valid Bangladeshi mobile number (+880 1XXX-XXXXXX)";
       setErrorMessage(msg);
       toast.error(msg);
       return;
@@ -242,17 +249,19 @@ export default function Signup() {
           </div>
 
           <div>
-            <input
-              id="phone"
-              type="tel"
-              aria-label="Mobile Number"
-              placeholder="Mobile Number * (e.g. 01755348053)"
-              autoComplete="tel"
+            <PhoneInput
+              international
+              defaultCountry="BD"
+              countryCallingCodeEditable={false}
+              placeholder="Mobile Number * (e.g. 1755 348053)"
               disabled={isBusy}
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className={inputBaseClass}
+              onChange={(val) => setPhone(val || "")}
+              className="w-full h-12 px-4 rounded-2xl bg-[#f2f4f7] hover:bg-[#ebeff3] focus-within:bg-white focus-within:ring-2 focus-within:ring-slate-900/10 border border-transparent text-sm text-slate-900 transition-all duration-200 flex items-center gap-2 [&_.PhoneInputInput]:bg-transparent [&_.PhoneInputInput]:outline-none [&_.PhoneInputInput]:w-full [&_.PhoneInputInput]:h-full [&_.PhoneInputInput]:text-sm [&_.PhoneInputInput]:text-slate-900 [&_.PhoneInputInput]:placeholder:text-slate-400"
             />
+            <p className="text-slate-400 text-[11px] mt-1 pl-2">
+              Bangladeshi mobile number required (+880)
+            </p>
           </div>
 
           <div>
