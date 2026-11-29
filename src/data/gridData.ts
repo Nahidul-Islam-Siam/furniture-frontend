@@ -607,7 +607,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: 'Brainstation 23',
     quote: 'They have a very well behaved and professional customer service.',
     rating: 5,
-    avatar: 'https://99grid.com/cdn/shop/files/Capture_200x.jpg?v=1652958741'
+    avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Raisul%20Kabir'
   },
   {
     name: 'Adnan Imtiaz Halim',
