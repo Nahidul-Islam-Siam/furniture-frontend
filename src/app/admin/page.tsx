@@ -67,12 +67,15 @@ export default function AdminDashboardPage() {
   const allOrders = ordersData?.data || recentOrdersList;
   const productsList = productsData?.data || [];
 
+  const metrics = (overview as any)?.metrics;
   const totalProducts =
     overview?.totalProducts ?? productsData?.meta?.total ?? productsList.length;
   const totalOrders =
-    overview?.totalOrders ?? ordersData?.meta?.total ?? allOrders.length;
-  const totalRevenue = overview?.totalRevenue ?? 0;
-  const totalUsers = overview?.totalUsers ?? 0;
+    overview?.totalOrders ?? metrics?.totalOrders ?? ordersData?.meta?.total ?? allOrders.length;
+  const totalRevenue =
+    overview?.totalRevenue ?? metrics?.settledRevenueGbp ?? 0;
+  const totalUsers =
+    overview?.totalUsers ?? metrics?.activeMerchants ?? 0;
 
   const monthlySales = overview?.monthlySales || [];
   const maxSale = Math.max(
