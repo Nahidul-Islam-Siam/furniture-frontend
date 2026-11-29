@@ -12,6 +12,7 @@ import {
   Descriptions,
   Divider,
   Input,
+  InputNumber,
   message,
 } from "antd";
 import {
@@ -30,11 +31,13 @@ import {
   useGetAllOrdersQuery,
   useUpdateOrderStatusMutation,
   useUpdateOrderPaymentStatusMutation,
+  useUpdateOrderPricingMutation,
   IOrder,
 } from "@/redux/service/orderApi";
 import {
   getOrderAmount,
   getOrderDiscount,
+  getOrderShippingFee,
   getOrderStatus,
   getOrderSubtotal,
   getPaymentMethod,
@@ -57,11 +60,44 @@ export default function AdminOrdersPage() {
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [updatingOrderId, setUpdatingOrderId] = useState<string | null>(null);
   const [updatingPaymentId, setUpdatingPaymentId] = useState<string | null>(null);
+  const [isEditingPricing, setIsEditingPricing] = useState(false);
+  const [editShippingFee, setEditShippingFee] = useState<number>(0);
+  const [editDiscount, setEditDiscount] = useState<number>(0);
+  const [isSavingPricing, setIsSavingPricing] = useState(false);
 
   // RTK Query & Mutation
   const { data: ordersData, isLoading, isFetching, refetch } = useGetAllOrdersQuery();
   const [updateOrderStatus] = useUpdateOrderStatusMutation();
   const [updateOrderPaymentStatus] = useUpdateOrderPaymentStatusMutation();
+  const [updateOrderPricing] = useUpdateOrderPricingMutation();
+
+  const handleOpenPricingEditor = (order: IOrder) => {
+    setEditShippingFee(getOrderShippingFee(order));
+    setEditDiscount(getOrderDiscount(order));
+    setIsEditingPricing(true);
+  };
+
+  const handleSavePricing = async () => {
+    if (!selectedOrder) return;
+    setIsSavingPricing(true);
+    try {
+      const res = await updateOrderPricing({
+        id: selectedOrder._id,
+        shippingFee: editShippingFee,
+        discount: editDiscount,
+      }).unwrap();
+      message.success("Order pricing & discount updated!");
+      if (res?.data) {
+        setSelectedOrder(res.data);
+      }
+      setIsEditingPricing(false);
+      refetch();
+    } catch (err: any) {
+      message.error(err?.data?.message || "Failed to update order pricing");
+    } finally {
+      setIsSavingPricing(false);
+    }
+  };
 
   const ordersList: IOrder[] = ordersData?.data || [];
 
@@ -501,22 +537,102 @@ export default function AdminOrdersPage() {
             <Divider />
 
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <Text type="secondary">Subtotal:</Text>
                 <Text strong>Tk {getOrderSubtotal(selectedOrder).toLocaleString("en-BD")}</Text>
               </div>
-              {getOrderDiscount(selectedOrder) ? (
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <Text type="secondary">Product Delivery Charge:</Text>
+                <Text strong>Tk {getOrderShippingFee(selectedOrder).toLocaleString("en-BD")}</Text>
+              </div>
+              {getOrderDiscount(selectedOrder) > 0 && (
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <Text type="secondary">Discount:</Text>
                   <Text type="danger">-Tk {getOrderDiscount(selectedOrder).toLocaleString("en-BD")}</Text>
                 </div>
-              ) : null}
+              )}
               <Divider style={{ margin: "8px 0" }} />
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 16 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 16 }}>
                 <Text strong>Grand Total:</Text>
                 <Text strong style={{ color: "#09090b", fontSize: 18 }}>
                   Tk {getOrderAmount(selectedOrder).toLocaleString("en-BD")}
                 </Text>
+              </div>
+
+              {/* Admin Delivery & Discount Adjustment Controls */}
+              <div style={{ marginTop: 10 }}>
+                {!isEditingPricing ? (
+                  <Button
+                    size="small"
+                    type="dashed"
+                    block
+                    onClick={() => handleOpenPricingEditor(selectedOrder)}
+                  >
+                    Adjust Delivery Charge / Discount
+                  </Button>
+                ) : (
+                  <div
+                    style={{
+                      padding: 12,
+                      background: "#fafafa",
+                      border: "1px solid #e5e7eb",
+                      borderRadius: 8,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 10,
+                    }}
+                  >
+                    <div style={{ fontSize: 12, fontWeight: 700 }}>
+                      Edit Delivery Fee / Discount
+                    </div>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                      <div>
+                        <div style={{ fontSize: 11, color: "#666", marginBottom: 4 }}>
+                          Delivery Charge (Tk)
+                        </div>
+                        <InputNumber
+                          min={0}
+                          value={editShippingFee}
+                          onChange={(v) => setEditShippingFee(Number(v || 0))}
+                          style={{ width: "100%" }}
+                          size="small"
+                        />
+                      </div>
+                      <div>
+                        <div style={{ fontSize: 11, color: "#666", marginBottom: 4 }}>
+                          Discount Amount (Tk)
+                        </div>
+                        <InputNumber
+                          min={0}
+                          value={editDiscount}
+                          onChange={(v) => setEditDiscount(Number(v || 0))}
+                          style={{ width: "100%" }}
+                          size="small"
+                        />
+                      </div>
+                    </div>
+                    <div style={{ fontSize: 12, color: "#111", fontWeight: 600 }}>
+                      New Grand Total: Tk{" "}
+                      {Math.max(
+                        0,
+                        getOrderSubtotal(selectedOrder) + editShippingFee - editDiscount
+                      ).toLocaleString("en-BD")}
+                    </div>
+                    <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
+                      <Button size="small" onClick={() => setIsEditingPricing(false)}>
+                        Cancel
+                      </Button>
+                      <Button
+                        size="small"
+                        type="primary"
+                        loading={isSavingPricing}
+                        onClick={handleSavePricing}
+                      >
+                        Save Amount
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

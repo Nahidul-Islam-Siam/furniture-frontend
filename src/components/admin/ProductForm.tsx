@@ -143,6 +143,13 @@ export const ProductForm: React.FC<ProductFormProps> = ({
   const [updateProduct, { isLoading: isUpdating }] = useUpdateProductMutation();
 
   const categoriesList = categoriesData?.data || [];
+  const mainCategories = categoriesList.filter((c) => !c.parentCategory);
+  const selectedCategoryId = Form.useWatch("category", form);
+  const subCategoriesForSelected = categoriesList.filter((c) => {
+    if (!c.parentCategory) return false;
+    const pId = typeof c.parentCategory === "object" ? c.parentCategory._id : c.parentCategory;
+    return pId === selectedCategoryId;
+  });
 
   // Populate form with existing data when in edit mode
   useEffect(() => {
@@ -197,11 +204,17 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         setSpecs([]);
       }
 
+      const subCategoryId =
+        initialProduct.subCategory && typeof initialProduct.subCategory === "object"
+          ? initialProduct.subCategory._id
+          : initialProduct.subCategory || undefined;
+
       form.setFieldsValue({
         name: initialProduct.name,
         slug: initialProduct.slug || "",
         shortDesc: initialProduct.shortDesc || "",
         category: categoryId,
+        subCategory: subCategoryId,
         price: initialProduct.price,
         discountPrice: initialProduct.discountPrice,
         stock: initialProduct.stock ?? 50,
@@ -377,6 +390,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
           : values.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-"),
         shortDesc: values.shortDesc ? values.shortDesc.trim() : undefined,
         category: values.category,
+        subCategory: values.subCategory || null,
         price: Number(values.price),
         discountPrice: values.discountPrice ? Number(values.discountPrice) : undefined,
         stock: Number(values.stock || 0),
@@ -1158,21 +1172,38 @@ export const ProductForm: React.FC<ProductFormProps> = ({
               <div className="space-y-3">
                 <Form.Item
                   name="category"
-                  label="Category"
+                  label="Main Category"
                   rules={[{ required: true, message: "Please select a category" }]}
                 >
                   <Select
                     placeholder="Select category"
                     loading={isCategoriesLoading}
+                    onChange={() => form.setFieldValue("subCategory", undefined)}
                     className="rounded-xl"
                   >
-                    {categoriesList.map((cat) => (
+                    {(mainCategories.length > 0 ? mainCategories : categoriesList).map((cat) => (
                       <Option key={cat._id} value={cat._id}>
                         {cat.name}
                       </Option>
                     ))}
                   </Select>
                 </Form.Item>
+
+                {subCategoriesForSelected.length > 0 && (
+                  <Form.Item name="subCategory" label="Sub-Category (Optional)">
+                    <Select
+                      allowClear
+                      placeholder="Select sub-category"
+                      className="rounded-xl"
+                    >
+                      {subCategoriesForSelected.map((sub) => (
+                        <Option key={sub._id} value={sub._id}>
+                          {sub.name}
+                        </Option>
+                      ))}
+                    </Select>
+                  </Form.Item>
+                )}
 
                 <Form.Item name="stock" label="Stock Inventory Count">
                   <InputNumber

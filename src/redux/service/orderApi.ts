@@ -128,6 +128,22 @@ export const orderApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Order", "AdminOverview"],
     }),
+    updateOrderPricing: builder.mutation<
+      { success: boolean; message: string; data: IOrder },
+      {
+        id: string;
+        discount?: number;
+        shippingFee?: number;
+        notes?: string;
+      }
+    >({
+      query: ({ id, ...body }) => ({
+        url: `/orders/${id}/pricing`,
+        method: "PATCH",
+        body,
+      }),
+      invalidatesTags: ["Order", "AdminOverview"],
+    }),
     cancelOrder: builder.mutation<
       { success: boolean; message: string; data: IOrder },
       string
@@ -157,6 +173,7 @@ export const {
   useGetOrderByIdQuery,
   useUpdateOrderStatusMutation,
   useUpdateOrderPaymentStatusMutation,
+  useUpdateOrderPricingMutation,
   useCancelOrderMutation,
   useInitiateSSLCommerzMutation,
 } = orderApi;

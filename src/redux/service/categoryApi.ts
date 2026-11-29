@@ -6,6 +6,7 @@ export interface ICategoryItem {
   slug: string;
   description?: string;
   image?: string;
+  parentCategory?: ICategoryItem | string | null;
   isActive: boolean;
   createdAt?: string;
   updatedAt?: string;

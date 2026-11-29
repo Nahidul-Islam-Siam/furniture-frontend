@@ -10,7 +10,7 @@ export const CenturyBanner = () => {
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 space-y-4">
         <div>
           <span className="text-xs font-semibold uppercase tracking-widest text-neutral-400 block mb-2">
-            GRID Furniture
+            Unique Engineering &amp; Furniture
           </span>
           <MotionHeading
             tag="h2"

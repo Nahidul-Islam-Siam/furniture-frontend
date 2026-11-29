@@ -20,8 +20,8 @@ export const MeaningfulDesignSection = () => {
             className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-neutral-100 border border-neutral-200 group"
           >
             <img
-              src="https://99grid.com/cdn/shop/files/unnamed_600x.jpg?v=1652694957"
-              alt="We Create Meaningful Design - GRID Furniture"
+              src="/images/footer-desk-chair.jpg"
+              alt="We Create Meaningful Design - Unique Engineering & Furniture"
               className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
@@ -49,7 +49,7 @@ export const MeaningfulDesignSection = () => {
                 We Create Meaningful Design
               </MotionHeading>
               <p className="font-sans text-base text-neutral-600 leading-relaxed pt-2 font-light">
-                GRID ensures you 100% authenticity and originality of the products which are imported via China, Vietnam & Taiwan. We never want you to compromise with the quality that is why we ensure you get the best furniture delivered via GRID!
+                Unique Engineering &amp; Furniture ensures 100% authenticity, precision steel fabrication, and seasoned timber craftsmanship. We never compromise on structural durability so you get contract-grade furniture built for years of daily use.
               </p>
             </div>
 
@@ -60,7 +60,7 @@ export const MeaningfulDesignSection = () => {
                   1
                 </div>
                 <p className="font-sans text-sm text-neutral-700 leading-relaxed font-light">
-                  We assure you 100% premium quality of our products and before the delivery of each product, we have 4 product experts who do the quality check while the product is ready for delivery.
+                  We assure 100% quality inspection on every piece—from CNC laser cutting and powder coating to final assembly before dispatch.
                 </p>
               </div>
 
@@ -69,7 +69,7 @@ export const MeaningfulDesignSection = () => {
                   2
                 </div>
                 <p className="font-sans text-sm text-neutral-700 leading-relaxed font-light">
-                  At GRID, we deliver you premium quality and stylish design which also delivers the meaning of elegance at your home and workstation.
+                  At Unique Engineering &amp; Furniture, we combine architectural aesthetics with heavy-duty engineering for homes, offices, and custom doors.
                 </p>
               </div>
 
@@ -78,7 +78,7 @@ export const MeaningfulDesignSection = () => {
                   3
                 </div>
                 <p className="font-sans text-sm text-neutral-700 leading-relaxed font-light">
-                  Our products are made of strong materials imported from China which ensure 100% durability and contract-grade life cycle.
+                  Built in our own factory with grade-A steel, solid wood, and weather-resistant finishes backed by our structural warranty.
                 </p>
               </div>
             </div>

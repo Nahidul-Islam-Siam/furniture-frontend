@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import {
@@ -35,6 +35,7 @@ import {
 } from "@/lib/authCookies";
 import { useGetUserQuery } from "@/redux/service/profileData";
 import { useLogoutMutation } from "@/redux/service/auth/authApi";
+import { useGetCategoriesQuery } from "@/redux/service/categoryApi";
 import {
   CATEGORIES,
   CHAIR_PRODUCTS,
@@ -396,8 +397,67 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
     }
   }, [profileRes, user, hasSession, accessToken, dispatch]);
 
+  const { data: catRes } = useGetCategoriesQuery();
+  const dbCategories = useMemo(
+    () => (catRes?.data || []).filter((c: any) => c.isActive !== false && !c.parentCategory),
+    [catRes]
+  );
+
+  const desktopMegaMenus = useMemo(() => {
+    if (dbCategories.length === 0) return DESKTOP_MEGA_MENUS;
+    return DESKTOP_MEGA_MENUS.map((menu) => {
+      if (menu.key !== "collections") return menu;
+      const dynamicLinks = [
+        ...dbCategories.map((c) => ({
+          label: c.name,
+          href: `/collections/${c.slug}`,
+        })),
+        { label: "Shop All", href: "/collections", emphasize: true },
+      ];
+      const dynamicCards: [MegaMenuCard, MegaMenuCard, MegaMenuCard, MegaMenuCard] = [
+        dbCategories[0]
+          ? { title: dbCategories[0].name, href: `/collections/${dbCategories[0].slug}`, image: dbCategories[0].image || "/images/hero-banner.jpg" }
+          : menu.cards[0],
+        dbCategories[1]
+          ? { title: dbCategories[1].name, href: `/collections/${dbCategories[1].slug}`, image: dbCategories[1].image || "/images/footer-desk-chair.jpg" }
+          : menu.cards[1],
+        dbCategories[2]
+          ? { title: dbCategories[2].name, href: `/collections/${dbCategories[2].slug}`, image: dbCategories[2].image || "/images/904244067_1854399275688210_2979974784891532611_n.jpg" }
+          : menu.cards[2],
+        dbCategories[3]
+          ? { title: dbCategories[3].name, href: `/collections/${dbCategories[3].slug}`, image: dbCategories[3].image || "/images/hero-banner.jpg" }
+          : menu.cards[3],
+      ];
+      return {
+        ...menu,
+        columns: [
+          { heading: "All Categories", links: dynamicLinks },
+          menu.columns[1],
+        ] as [MegaMenuColumn, MegaMenuColumn],
+        cards: dynamicCards,
+      };
+    });
+  }, [dbCategories]);
+
+  const mobileCategories = useMemo(() => {
+    if (dbCategories.length === 0) return MOBILE_CATEGORIES;
+    return [
+      {
+        label: "Shop by Category",
+        subItems: [
+          { label: "All Collections", href: "/collections", tag: "All" },
+          ...dbCategories.map((c) => ({
+            label: c.name,
+            href: `/collections/${c.slug}`,
+          })),
+        ],
+      },
+      ...MOBILE_CATEGORIES.slice(1),
+    ];
+  }, [dbCategories]);
+
   const activeMega =
-    DESKTOP_MEGA_MENUS.find((item) => item.key === activeMegaKey) ?? null;
+    desktopMegaMenus.find((item) => item.key === activeMegaKey) ?? null;
   const isMegaMenuOpen = activeMega !== null;
   const isHome = pathname === "/";
   const isTransparent = isHome && !isScrolled && !isMegaMenuOpen;
@@ -634,7 +694,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             aria-label="Primary"
             className="hidden lg:flex items-center gap-6 xl:gap-8 font-sans text-[12.5px] font-medium uppercase tracking-[0.07em]"
           >
-            {DESKTOP_MEGA_MENUS.map((menu) => {
+            {desktopMegaMenus.map((menu) => {
               const isActive = activeMegaKey === menu.key;
               return (
                 <button
@@ -1146,7 +1206,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
                     role="list"
                     className="m-0 p-0 list-none divide-y divide-stone-200/80 border-b border-stone-200/80"
                   >
-                    {MOBILE_CATEGORIES.map((item) => (
+                    {mobileCategories.map((item) => (
                       <li key={item.label}>
                         {item.subItems ? (
                           <button

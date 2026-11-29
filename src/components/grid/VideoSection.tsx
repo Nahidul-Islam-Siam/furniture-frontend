@@ -17,7 +17,7 @@ export const VideoSection = () => {
           >
             <iframe
               src="https://www.youtube.com/embed/zU43s3D8jls"
-              title="Hear From Our Customers - GRID Furniture"
+              title="Hear From Our Customers - Unique Engineering & Furniture"
               className="absolute inset-0 w-full h-full border-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
@@ -42,16 +42,14 @@ export const VideoSection = () => {
               Hear From Our Customers
             </MotionHeading>
             <p className="font-sans text-base sm:text-lg text-neutral-600 leading-relaxed font-light pt-2">
-              Discover how we create beautiful furniture pieces that transform your living space and redefine commercial work environments across Bangladesh.
+              Discover how Unique Engineering &amp; Furniture transforms homes, doors, and commercial workspaces across Bangladesh with precision fabrication.
             </p>
             <div className="pt-2">
               <a
-                href="https://www.youtube.com/@gridfurniture5735"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/collections"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-900 hover:text-black underline underline-offset-4"
               >
-                Watch more reviews on YouTube →
+                Explore All Collections →
               </a>
             </div>
           </motion.div>

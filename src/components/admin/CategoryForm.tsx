@@ -14,10 +14,12 @@ import {
   message,
   Card,
   Divider,
+  Select,
 } from "antd";
 import {
   useCreateCategoryMutation,
   useUpdateCategoryMutation,
+  useGetCategoriesQuery,
   ICategoryItem,
 } from "@/redux/service/categoryApi";
 import { useUploadFileMutation } from "@/redux/service/uploadApi";
@@ -58,7 +60,11 @@ export function CategoryForm({ initialCategory, isEdit = false }: CategoryFormPr
   const router = useRouter();
   const [form] = Form.useForm();
 
-  // RTK Mutations
+  // RTK Mutations & Queries
+  const { data: allCategoriesRes } = useGetCategoriesQuery({ all: true });
+  const parentOptions = (allCategoriesRes?.data || []).filter(
+    (c) => !c.parentCategory && c._id !== initialCategory?._id
+  );
   const [createCategory, { isLoading: isCreating }] = useCreateCategoryMutation();
   const [updateCategory, { isLoading: isUpdating }] = useUpdateCategoryMutation();
   const [uploadFile, { isLoading: isUploadingMedia }] = useUploadFileMutation();
@@ -90,10 +96,15 @@ export function CategoryForm({ initialCategory, isEdit = false }: CategoryFormPr
       setIsActive(initialCategory.isActive ?? true);
       setImagePreview(initialCategory.image || "");
       setImageUrlInput(initialCategory.image || "");
+      const parentId =
+        initialCategory.parentCategory && typeof initialCategory.parentCategory === "object"
+          ? initialCategory.parentCategory._id
+          : initialCategory.parentCategory || undefined;
       form.setFieldsValue({
         name: initialCategory.name,
         slug: initialCategory.slug,
         description: initialCategory.description || "",
+        parentCategory: parentId,
         isActive: initialCategory.isActive ?? true,
       });
     }
@@ -198,6 +209,7 @@ export function CategoryForm({ initialCategory, isEdit = false }: CategoryFormPr
         slug: (values.slug || generateSlug(values.name)).trim(),
         description: values.description?.trim() || undefined,
         image: finalImageUrl || undefined,
+        parentCategory: values.parentCategory || null,
         isActive: values.isActive ?? true,
       };
 
@@ -353,6 +365,23 @@ export function CategoryForm({ initialCategory, isEdit = false }: CategoryFormPr
                   value={slug}
                   onChange={handleSlugChange}
                   className="rounded-xl font-mono text-xs"
+                />
+              </Form.Item>
+
+              {/* Parent Category (for Sub-Category) */}
+              <Form.Item
+                name="parentCategory"
+                label={<span className="text-xs font-bold text-slate-700">Parent Category (Optional — leave blank for Main Category)</span>}
+              >
+                <Select
+                  allowClear
+                  placeholder="None (Main Category)"
+                  size="large"
+                  className="rounded-xl"
+                  options={parentOptions.map((p) => ({
+                    label: p.name,
+                    value: p._id,
+                  }))}
                 />
               </Form.Item>
 
