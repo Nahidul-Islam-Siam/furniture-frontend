@@ -15,6 +15,7 @@ export default function Collections() {
   const params = useParams<{ category?: string }>();
   const category = params?.category;
   const [selectedSort, setSelectedSort] = useState<'featured' | 'price-asc' | 'price-desc' | 'name'>('featured');
+  const [selectedSubCatSlug, setSelectedSubCatSlug] = useState<string>('all');
   const [inStockOnly, setInStockOnly] = useState(false);
   const [hoveredProductId, setHoveredProductId] = useState<string | null>(null);
   const { openQuickView } = useQuickView();
@@ -34,15 +35,34 @@ export default function Collections() {
   });
   const { data: categoriesData } = useGetCategoriesQuery();
 
+  // Find matching category object & its sub-categories
+  const currentCategoryObj = useMemo(() => {
+    if (!category || !categoriesData?.data) return null;
+    const lower = category.toLowerCase();
+    return categoriesData.data.find(
+      (c) => c.slug.toLowerCase() === lower || c.name.toLowerCase() === lower
+    ) || null;
+  }, [category, categoriesData]);
+
+  const subCategories = useMemo(() => {
+    if (!currentCategoryObj || !categoriesData?.data) return [];
+    return categoriesData.data.filter((c) => {
+      if (!c.parentCategory) return false;
+      const pId = typeof c.parentCategory === 'object' ? c.parentCategory._id : c.parentCategory;
+      return pId === currentCategoryObj._id && c.isActive !== false;
+    });
+  }, [currentCategoryObj, categoriesData]);
+
   // Normalize category name
   const currentCategoryName = useMemo(() => {
+    if (currentCategoryObj) return currentCategoryObj.name;
     if (!category) return 'All Products';
     if (category.toLowerCase() === 'chair') return 'Chairs';
     if (category.toLowerCase() === 'table') return 'Tables & Desks';
     if (category.toLowerCase() === 'sofa') return 'Sofas';
     if (category.toLowerCase() === 'storage') return 'Storage & Credenzas';
     return category.charAt(0).toUpperCase() + category.slice(1);
-  }, [category]);
+  }, [category, currentCategoryObj]);
 
   // Map Backend Products to Frontend Product interface
   const liveProducts: Product[] = useMemo(() => {
@@ -57,21 +77,27 @@ export default function Collections() {
           ? `Tk ${p.discountPrice.toLocaleString('en-BD')}.00`
           : undefined;
 
+        const subCatSlug =
+          p.subCategory && typeof p.subCategory === 'object'
+            ? p.subCategory.slug
+            : categoriesData?.data?.find((c) => c._id === p.subCategory)?.slug || '';
+
         return {
           id: p._id,
           title: p.name,
           category: catName as any,
+          subCategorySlug: subCatSlug,
           link: `/products/${p.slug || p._id}`,
           priceNumber: p.price,
           priceText: formattedPrice,
           originalPrice: formattedOriginal,
-          images: p.images?.length > 0 ? p.images : ['https://99grid.com/cdn/shop/files/cover-99grid-compressed_1400x.jpg?v=1767697385'],
+          images: p.images?.length > 0 ? p.images : ['/images/hero-banner.jpg'],
           rating: p.rating || 5,
           description: p.description,
           inStock: p.isAvailable ?? (p.stock > 0),
           tag: p.isFeatured ? 'Featured' : undefined,
           isFreeDelivery: p.isFreeDelivery,
-        };
+        } as Product & { subCategorySlug?: string };
       });
     }
     return ALL_PRODUCTS;
@@ -82,14 +108,20 @@ export default function Collections() {
 
     if (category) {
       const catLower = category.toLowerCase();
-      prods = prods.filter((p) => {
+      prods = prods.filter((p: any) => {
         const itemCat = p.category.toLowerCase();
+        const itemSub = (p.subCategorySlug || '').toLowerCase();
+        if (itemSub && itemSub === catLower) return true;
         if (catLower === 'chair') return itemCat.includes('chair');
         if (catLower === 'table') return itemCat.includes('table') || itemCat.includes('desk');
         if (catLower === 'sofa' || catLower === 'grid-sofa-collection') return itemCat.includes('sofa');
         if (catLower === 'storage') return itemCat.includes('storage') || itemCat.includes('credenza');
-        return itemCat.includes(catLower);
+        return itemCat.includes(catLower) || (currentCategoryObj && itemCat === currentCategoryObj.name.toLowerCase());
       });
+    }
+
+    if (selectedSubCatSlug !== 'all') {
+      prods = prods.filter((p: any) => p.subCategorySlug === selectedSubCatSlug);
     }
 
     if (inStockOnly) {
@@ -107,7 +139,7 @@ export default function Collections() {
     }
 
     return sorted;
-  }, [liveProducts, category, inStockOnly, selectedSort]);
+  }, [liveProducts, category, currentCategoryObj, selectedSubCatSlug, inStockOnly, selectedSort]);
 
   return (
     <div className="w-full bg-white min-h-screen py-10">
@@ -135,6 +167,35 @@ export default function Collections() {
           <h1 className="font-heading font-black text-3xl sm:text-4xl text-neutral-900 tracking-tight">
             {currentCategoryName}
           </h1>
+          {subCategories.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 mt-4">
+              <button
+                type="button"
+                onClick={() => setSelectedSubCatSlug('all')}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${
+                  selectedSubCatSlug === 'all'
+                    ? 'bg-neutral-900 text-white border-neutral-900'
+                    : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100'
+                }`}
+              >
+                All {currentCategoryName}
+              </button>
+              {subCategories.map((sub) => (
+                <button
+                  key={sub._id}
+                  type="button"
+                  onClick={() => setSelectedSubCatSlug(sub.slug)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${
+                    selectedSubCatSlug === sub.slug
+                      ? 'bg-neutral-900 text-white border-neutral-900'
+                      : 'bg-neutral-50 text-neutral-700 border-neutral-200 hover:bg-neutral-100'
+                  }`}
+                >
+                  {sub.name}
+                </button>
+              ))}
+            </div>
+          )}
           <p className="text-sm text-neutral-500 mt-2 font-sans max-w-2xl">
             {category?.toLowerCase() === 'chair'
               ? 'Ergonomic task and executive chairs engineered with spine support, LiveBack technology, and breathable materials.'

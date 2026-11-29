@@ -43,6 +43,7 @@ import {
 } from "@/lib/bangladesh-geo";
 import { DELIVERY_RATES } from "@/lib/delivery-config";
 import { MOBILE_BANKING_CONFIG, BANK_TRANSFER_CONFIG } from "@/lib/payment-config";
+import { useGetSettingPageQuery } from "@/redux/service/settingsApi";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -137,7 +138,27 @@ export default function CheckoutPage() {
     }
   };
 
-  // ── Delivery Charge Engine (Product-Specific with Zone Fallbacks) ──
+  // ── Delivery Charge Engine (Admin Global Config + Product-Specific Overrides) ──
+  const { data: deliverySettingRes } = useGetSettingPageQuery("delivery-charges");
+  const globalDeliveryRates = useMemo(() => {
+    const defaults = {
+      inside_dhaka: DELIVERY_RATES.inside_dhaka.rate,
+      sub_dhaka: DELIVERY_RATES.sub_dhaka.rate,
+      outside_dhaka: DELIVERY_RATES.outside_dhaka.rate,
+    };
+    if (deliverySettingRes?.data?.htmlContent) {
+      try {
+        const parsed = JSON.parse(deliverySettingRes.data.htmlContent);
+        return {
+          inside_dhaka: Number(parsed.inside_dhaka ?? defaults.inside_dhaka),
+          sub_dhaka: Number(parsed.sub_dhaka ?? defaults.sub_dhaka),
+          outside_dhaka: Number(parsed.outside_dhaka ?? defaults.outside_dhaka),
+        };
+      } catch {}
+    }
+    return defaults;
+  }, [deliverySettingRes]);
+
   const isAllFreeDelivery =
     checkoutItems.length > 0 &&
     checkoutItems.every((item) => Boolean((item.product as any).isFreeDelivery));
@@ -149,7 +170,7 @@ export default function CheckoutPage() {
         ...checkoutItems.map((item) => {
           const p = item.product as any;
           if (p.isFreeDelivery) return 0;
-          return p.deliveryInsideDhaka ?? DELIVERY_RATES.inside_dhaka.rate;
+          return p.deliveryInsideDhaka ?? globalDeliveryRates.inside_dhaka;
         })
       );
 
@@ -159,7 +180,7 @@ export default function CheckoutPage() {
         ...checkoutItems.map((item) => {
           const p = item.product as any;
           if (p.isFreeDelivery) return 0;
-          return p.deliverySuburbs ?? p.deliveryInsideDhaka ?? DELIVERY_RATES.sub_dhaka.rate;
+          return p.deliverySuburbs ?? p.deliveryInsideDhaka ?? globalDeliveryRates.sub_dhaka;
         })
       );
 
@@ -169,7 +190,7 @@ export default function CheckoutPage() {
         ...checkoutItems.map((item) => {
           const p = item.product as any;
           if (p.isFreeDelivery) return 0;
-          return p.deliveryOutsideDhaka ?? DELIVERY_RATES.outside_dhaka.rate;
+          return p.deliveryOutsideDhaka ?? globalDeliveryRates.outside_dhaka;
         })
       );
 

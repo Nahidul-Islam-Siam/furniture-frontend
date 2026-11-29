@@ -5,13 +5,13 @@ import Link from "next/link";
 
 export const HeroSection = () => {
   return (
-    <section className="relative w-full min-h-[580px] sm:min-h-[660px] md:min-h-[740px] lg:min-h-[820px] flex items-center justify-center overflow-hidden bg-neutral-950">
-      {/* Background Image matching original banner */}
+    <section className="relative w-full min-h-[520px] sm:min-h-[600px] md:min-h-[680px] lg:min-h-[750px] flex items-center justify-center overflow-hidden bg-neutral-950">
+      {/* Background Image */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
           src="/images/904244067_1854399275688210_2979974784891532611_n.jpg"
-          alt="Modern Work Furniture"
-          className="w-full h-full object-cover object-[center_center] hero-zoom-bg"
+          alt="Unique Engineering & Furniture"
+          className="w-full h-full object-cover object-center hero-zoom-bg"
         />
         {/* Subtle dual gradients: top gradient for header legibility, bottom gradient for hero text depth */}
         <div className="absolute inset-0 bg-black/15" />

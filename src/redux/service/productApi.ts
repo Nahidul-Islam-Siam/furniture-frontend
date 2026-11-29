@@ -10,6 +10,7 @@ export interface IProductItem {
   price: number;
   discountPrice?: number;
   category: ICategoryItem | string;
+  subCategory?: ICategoryItem | string | null;
   stock: number;
   sku?: string;
   images: string[];
@@ -42,6 +43,7 @@ export interface IProductItem {
 export interface IProductQueryParams {
   searchTerm?: string;
   category?: string;
+  subCategory?: string;
   minPrice?: number;
   maxPrice?: number;
   isFeatured?: boolean;

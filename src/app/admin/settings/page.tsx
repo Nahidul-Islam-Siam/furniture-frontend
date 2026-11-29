@@ -16,6 +16,7 @@ import {
   Upload,
   Tag,
   Divider,
+  InputNumber,
 } from "antd";
 import {
   UserOutlined,
@@ -29,6 +30,7 @@ import {
   SafetyCertificateOutlined,
   CheckCircleOutlined,
   CloudUploadOutlined,
+  CarOutlined,
 } from "@ant-design/icons";
 import { useAppDispatch, useAppSelector } from "@/redux";
 import { useChangePasswordMutation } from "@/redux/service/auth/authApi";
@@ -105,6 +107,56 @@ export default function AdminSettingsPage() {
   const { data: dbTerms } = useGetTermsAndConditionsQuery();
   const { data: dbAbout } = useGetAboutUsQuery();
   const { data: dbWarranty } = useGetSettingPageQuery("warranty-policy");
+  const { data: dbDelivery } = useGetSettingPageQuery("delivery-charges");
+
+  const [deliveryForm] = Form.useForm();
+  const [isSavingDelivery, setIsSavingDelivery] = useState(false);
+
+  useEffect(() => {
+    if (dbDelivery?.data?.htmlContent) {
+      try {
+        const parsed = JSON.parse(dbDelivery.data.htmlContent);
+        deliveryForm.setFieldsValue({
+          inside_dhaka: parsed.inside_dhaka ?? 150,
+          sub_dhaka: parsed.sub_dhaka ?? 200,
+          outside_dhaka: parsed.outside_dhaka ?? 350,
+        });
+      } catch {}
+    } else {
+      deliveryForm.setFieldsValue({
+        inside_dhaka: 150,
+        sub_dhaka: 200,
+        outside_dhaka: 350,
+      });
+    }
+  }, [dbDelivery, deliveryForm]);
+
+  const handleSaveDelivery = async (values: {
+    inside_dhaka: number;
+    sub_dhaka: number;
+    outside_dhaka: number;
+  }) => {
+    setIsSavingDelivery(true);
+    try {
+      await updateSettingPage({
+        slug: "delivery-charges",
+        data: {
+          title: "Global Delivery Charges",
+          htmlContent: JSON.stringify({
+            inside_dhaka: Number(values.inside_dhaka ?? 150),
+            sub_dhaka: Number(values.sub_dhaka ?? 200),
+            outside_dhaka: Number(values.outside_dhaka ?? 350),
+          }),
+          isPublished: true,
+        },
+      }).unwrap();
+      message.success("Delivery charges updated across checkout!");
+    } catch (err: any) {
+      message.error(err?.data?.message || "Failed to update delivery charges");
+    } finally {
+      setIsSavingDelivery(false);
+    }
+  };
 
   // Load saved settings on mount
   useEffect(() => {
@@ -844,6 +896,60 @@ export default function AdminSettingsPage() {
     </Card>
   );
 
+  const deliveryTab = (
+    <Card className="shadow-xs rounded-2xl border border-slate-200/80">
+      <div className="mb-6">
+        <Title level={4} style={{ margin: 0 }}>
+          Global Delivery Charge Configuration
+        </Title>
+        <Text type="secondary">
+          Set default delivery fees for Inside Dhaka, Dhaka Suburbs, and Outside Dhaka. These rates automatically apply on the Checkout page (unless overridden per product).
+        </Text>
+      </div>
+      <Form
+        form={deliveryForm}
+        layout="vertical"
+        onFinish={handleSaveDelivery}
+        style={{ maxWidth: 520 }}
+      >
+        <Form.Item
+          name="inside_dhaka"
+          label="Inside Dhaka Delivery Charge (BDT ৳)"
+          rules={[{ required: true, message: "Please enter Inside Dhaka fee" }]}
+        >
+          <InputNumber min={0} size="large" style={{ width: "100%" }} />
+        </Form.Item>
+
+        <Form.Item
+          name="sub_dhaka"
+          label="Dhaka Suburbs — Gazipur / Savar / Narayanganj (BDT ৳)"
+          rules={[{ required: true, message: "Please enter Suburbs fee" }]}
+        >
+          <InputNumber min={0} size="large" style={{ width: "100%" }} />
+        </Form.Item>
+
+        <Form.Item
+          name="outside_dhaka"
+          label="Outside Dhaka — All 64 Districts (BDT ৳)"
+          rules={[{ required: true, message: "Please enter Outside Dhaka fee" }]}
+        >
+          <InputNumber min={0} size="large" style={{ width: "100%" }} />
+        </Form.Item>
+
+        <Button
+          type="primary"
+          htmlType="submit"
+          icon={<SaveOutlined />}
+          size="large"
+          loading={isSavingDelivery}
+          style={{ background: "#09090b", marginTop: 8 }}
+        >
+          Save Delivery Charges
+        </Button>
+      </Form>
+    </Card>
+  );
+
   const tabItems = [
     {
       key: "profile",
@@ -864,6 +970,16 @@ export default function AdminSettingsPage() {
         </span>
       ),
       children: storeInfoTab,
+    },
+    {
+      key: "delivery",
+      label: (
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <CarOutlined />
+          Delivery Charges
+        </span>
+      ),
+      children: deliveryTab,
     },
     {
       key: "privacy",

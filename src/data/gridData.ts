@@ -658,19 +658,19 @@ export const COMPANY_LOGOS = [
 
 export const FOOTER_PROMOTIONS = [
   {
-    title: 'Exceptional Furniture For Work & Gaming',
+    title: 'Exceptional Furniture For Work & Home',
     text: 'Unique Engineering & Furniture: Precision metal design & CNC laser cutting. Direct factory manufacturing ensures top-tier quality at unbeatable direct pricing.',
-    image: 'https://99grid.com/cdn/shop/files/Group_834_600x.png?v=1633346197'
+    image: '/images/hero-banner.jpg'
   },
   {
     title: 'Precision CNC Laser Cutting',
-    text: 'Enjoy durable and custom metal furniture for home, gaming setup, or modern corporate office. Heavy-duty powder coated steel frames built to last with up to 5 years structural frame guarantee.',
-    image: 'https://99grid.com/cdn/shop/files/ASDASDA_600x.jpg?v=1652694147'
+    text: 'Enjoy durable and custom metal furniture, steel doors, and frames for home or modern corporate office. Heavy-duty powder coated steel frames built to last with up to 5 years structural guarantee.',
+    image: '/images/footer-desk-chair.jpg'
   },
   {
     title: 'Nationwide Delivery & Custom Sizing',
     text: '100% quality guaranteed custom manufacturing. Handcrafted in our own factory and delivered safely across all 64 districts. Call or WhatsApp: +880 1755-348053.',
-    image: 'https://99grid.com/cdn/shop/files/5A2A5635_600x.jpg?v=1613715225'
+    image: '/images/904244067_1854399275688210_2979974784891532611_n.jpg'
   }
 ];
 

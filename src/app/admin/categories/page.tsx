@@ -146,6 +146,11 @@ export default function AdminCategoriesPage() {
             >
               {name}
             </Link>
+            {record.parentCategory && typeof record.parentCategory === "object" && (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                Sub of {record.parentCategory.name}
+              </span>
+            )}
             {record.isActive ? (
               <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                 Active
