@@ -51,9 +51,12 @@ export const ProductReviewSection: React.FC<ProductReviewSectionProps> = ({
 
     setIsUploadingPhoto(true);
     try {
-      const url = await uploadImageToCloudinary(file);
-      setUploadedPhotos((prev) => [...prev, url]);
-      toast.success("Photo attached successfully!");
+      const uploaded = await uploadImageToCloudinary(file);
+      const url = typeof uploaded === "string" ? uploaded : uploaded?.url;
+      if (url) {
+        setUploadedPhotos((prev) => [...prev, url]);
+        toast.success("Photo attached successfully!");
+      }
     } catch (err: any) {
       toast.error(err?.message || "Failed to upload photo");
     } finally {
