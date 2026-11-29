@@ -45,19 +45,19 @@ export const CartDrawer: React.FC = () => {
         onClick={() => setIsCartOpen(false)}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col justify-between animate-in slide-in-from-right duration-300">
+      <div className="fixed inset-y-0 right-0 max-w-sm w-full bg-white shadow-2xl flex flex-col justify-between animate-in slide-in-from-right duration-300">
         {/* Header */}
-        <div className="p-5 border-b border-neutral-100 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-800">
-              <ShoppingBag className="w-4 h-4" />
+        <div className="px-4 py-3.5 border-b border-neutral-100 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-800">
+              <ShoppingBag className="w-3.5 h-3.5" />
             </div>
             <div>
-              <h2 className="font-heading font-bold text-base text-neutral-900 leading-tight">
-                Your Shopping Cart
+              <h2 className="font-heading font-bold text-sm text-neutral-900 leading-tight">
+                Shopping Cart
               </h2>
-              <span className="text-xs text-neutral-500 font-medium">
-                {selectedItemsCount} of {totalItemsCount} items selected
+              <span className="text-[11px] text-neutral-500 font-medium">
+                {selectedItemsCount} of {totalItemsCount} selected
               </span>
             </div>
           </div>
@@ -66,12 +66,12 @@ export const CartDrawer: React.FC = () => {
             className="p-1.5 text-neutral-400 hover:text-black hover:bg-neutral-100 rounded-full transition-colors"
             title="Close cart"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Cart Items Body */}
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="flex-1 overflow-y-auto px-4 py-3">
           {cart.length === 0 ? (
             /* Empty Cart View */
             <div className="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
@@ -118,7 +118,7 @@ export const CartDrawer: React.FC = () => {
                   return (
                     <div
                       key={item.id}
-                      className={`py-4 first:pt-0 last:pb-0 flex items-center gap-3 transition-opacity ${
+                      className={`py-3 first:pt-0 last:pb-0 flex items-center gap-2.5 transition-opacity ${
                         isItemSelected ? "opacity-100" : "opacity-50"
                       }`}
                     >
@@ -127,11 +127,11 @@ export const CartDrawer: React.FC = () => {
                         type="checkbox"
                         checked={isItemSelected}
                         onChange={() => toggleItemSelection(item.product.id)}
-                        className="w-4 h-4 rounded border-neutral-300 text-black focus:ring-black accent-black shrink-0 cursor-pointer"
+                        className="w-3.5 h-3.5 rounded border-neutral-300 text-black focus:ring-black accent-black shrink-0 cursor-pointer"
                         title="Select this item for checkout"
                       />
 
-                      <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-neutral-50 border border-neutral-100 shrink-0">
+                      <div className="w-14 h-14 rounded-lg overflow-hidden bg-neutral-50 border border-neutral-100 shrink-0">
                         {item.product.images?.[0] ? (
                           <img
                             src={item.product.images[0]}
@@ -204,56 +204,52 @@ export const CartDrawer: React.FC = () => {
 
         {/* Footer Actions */}
         {cart.length > 0 && (
-          <div className="p-5 border-t border-neutral-100 bg-neutral-50/90 space-y-4">
+          <div className="p-4 border-t border-neutral-100 bg-neutral-50/90 space-y-3">
             {/* Subtotal & Free Assembly Note */}
-            <div className="space-y-1">
-              <div className="flex justify-between items-center text-sm">
+            <div className="space-y-0.5">
+              <div className="flex justify-between items-center text-xs">
                 <span className="text-neutral-600 font-medium">Subtotal:</span>
-                <span className="font-heading font-black text-xl text-neutral-900">
+                <span className="font-heading font-bold text-base text-neutral-900">
                   Tk {subtotal.toLocaleString("en-BD")}
                 </span>
               </div>
-              <p className="text-[11px] text-neutral-500">
-                Nationwide shipping & delivery calculated at secure checkout.
+              <p className="text-[10px] text-neutral-500">
+                Shipping &amp; delivery calculated at checkout.
               </p>
             </div>
 
-            {/* Direct Link to Dedicated Full Checkout Page (Option 1) */}
+            {/* Direct Link to Dedicated Full Checkout Page */}
             <Link
               href="/checkout"
               onClick={(e) => {
                 if (selectedCart.length === 0) {
-                  // If none explicitly selected, select all before navigating
                   selectAllItems(true);
                 }
                 setIsCartOpen(false);
               }}
-              className="w-full py-3.5 bg-neutral-900 hover:bg-black text-white font-bold text-sm rounded-full flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all active:scale-[0.99]"
+              className="w-full py-2.5 bg-neutral-900 hover:bg-black text-white font-semibold text-xs rounded-full flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99]"
             >
               <span>
-                Proceed to Checkout ({selectedCart.length > 0 ? selectedCart.length : cart.length}{" "}
+                Checkout ({selectedCart.length > 0 ? selectedCart.length : cart.length}{" "}
                 {(selectedCart.length > 0 ? selectedCart.length : cart.length) === 1
                   ? "item"
                   : "items"}
                 )
               </span>
-              <ArrowRight className="w-4 h-4 text-emerald-400" />
+              <ArrowRight className="w-3.5 h-3.5 text-emerald-400" />
             </Link>
 
-            {/* Trust Badges */}
-            <div className="grid grid-cols-3 gap-2 pt-1 text-[10px] text-neutral-500 text-center font-medium">
-              <div className="flex flex-col items-center gap-1 p-1 bg-white rounded-lg border border-neutral-100 shadow-2xs">
-                <Truck className="w-3.5 h-3.5 text-neutral-700" />
-                <span>Cash on Delivery</span>
-              </div>
-              <div className="flex flex-col items-center gap-1 p-1 bg-white rounded-lg border border-neutral-100 shadow-2xs">
-                <Wrench className="w-3.5 h-3.5 text-neutral-700" />
-                <span>Free Assembly</span>
-              </div>
-              <div className="flex flex-col items-center gap-1 p-1 bg-white rounded-lg border border-neutral-100 shadow-2xs">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Factory Warranty</span>
-              </div>
+            {/* Compact Trust Bar */}
+            <div className="flex items-center justify-between text-[10px] text-neutral-500 pt-0.5 px-1">
+              <span className="inline-flex items-center gap-1">
+                <Truck className="w-3 h-3 text-neutral-600" /> Safe Delivery
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Wrench className="w-3 h-3 text-neutral-600" /> Assembly
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-emerald-600" /> Warranty
+              </span>
             </div>
           </div>
         )}

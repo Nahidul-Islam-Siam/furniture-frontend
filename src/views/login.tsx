@@ -20,7 +20,7 @@ import { Eye, EyeOff, Loader2, ShieldAlert } from "lucide-react";
 import toast from "react-hot-toast";
 
 const schema = z.object({
-  email: z.string().email("Please enter a valid email address"),
+  email: z.string().min(3, "Please enter your email or mobile number"),
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
@@ -249,10 +249,10 @@ export default function Login() {
           <div>
             <input
               id="email"
-              type="email"
-              aria-label="Email address"
-              placeholder="Email"
-              autoComplete="email"
+              type="text"
+              aria-label="Email or Mobile Number"
+              placeholder="Email or Mobile Number (01XXXXXXXXX)"
+              autoComplete="username"
               disabled={isBusy}
               className={cn(
                 inputBaseClass,

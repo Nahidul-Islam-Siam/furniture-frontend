@@ -4,7 +4,7 @@
 export const MOBILE_BANKING_CONFIG = {
   bkash: {
     name: "bKash",
-    number: "01711-223344", // Change your bKash number here
+    number: "01755-348053", // Official bKash number
     type: "Personal / Merchant",
     instructions: "Go to your bKash App or dial *247# -> Send Money / Make Payment -> Enter the number above -> Enter your Order Total -> Enter Reference as your name -> Enter your PIN to confirm.",
     color: "#E2136E",

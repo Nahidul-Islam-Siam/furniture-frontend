@@ -21,6 +21,7 @@ export default function Signup() {
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -39,6 +40,7 @@ export default function Signup() {
 
     // Validation
     const trimmedFirst = firstName.trim();
+    const trimmedPhone = phone.trim().replace(/[\s\-()]/g, "");
     const trimmedEmail = email.trim().toLowerCase();
 
     if (!trimmedFirst) {
@@ -55,7 +57,21 @@ export default function Signup() {
       return;
     }
 
-    if (!trimmedEmail || !trimmedEmail.includes("@") || !trimmedEmail.includes(".")) {
+    if (!trimmedPhone && !trimmedEmail) {
+      const msg = "Please enter your mobile number (e.g. 01755348053) or email";
+      setErrorMessage(msg);
+      toast.error(msg);
+      return;
+    }
+
+    if (trimmedPhone && !/^(?:\+?88)?01[3-9]\d{8}$|^\+[1-9]\d{6,14}$/.test(trimmedPhone)) {
+      const msg = "Please enter a valid mobile number (e.g. 01755348053)";
+      setErrorMessage(msg);
+      toast.error(msg);
+      return;
+    }
+
+    if (trimmedEmail && (!trimmedEmail.includes("@") || !trimmedEmail.includes("."))) {
       const msg = "Please enter a valid email address";
       setErrorMessage(msg);
       toast.error(msg);
@@ -95,14 +111,17 @@ export default function Signup() {
       : trimmedFirst;
 
     try {
-      const res: any = await registerUser({
+      const payload: Record<string, any> = {
         name: fullName,
-        email: trimmedEmail,
         password: password,
-      }).unwrap();
+      };
+      if (trimmedPhone) payload.phone = trimmedPhone;
+      if (trimmedEmail) payload.email = trimmedEmail;
+
+      const res: any = await registerUser(payload as any).unwrap();
 
       setIsRedirecting(true);
-      if (res?.data?.isEmailVerified === false) {
+      if (trimmedEmail && res?.data?.isEmailVerified === false) {
         toast.success("Account created! Please verify your email.");
         router.push(`/verify-otp?email=${encodeURIComponent(trimmedEmail)}`);
       } else {
@@ -224,10 +243,24 @@ export default function Signup() {
 
           <div>
             <input
+              id="phone"
+              type="tel"
+              aria-label="Mobile Number"
+              placeholder="Mobile Number * (e.g. 01755348053)"
+              autoComplete="tel"
+              disabled={isBusy}
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className={inputBaseClass}
+            />
+          </div>
+
+          <div>
+            <input
               id="email"
               type="email"
               aria-label="Email address"
-              placeholder="Email *"
+              placeholder="Email (Optional)"
               autoComplete="email"
               disabled={isBusy}
               value={email}
