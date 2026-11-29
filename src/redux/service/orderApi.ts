@@ -7,6 +7,7 @@ export interface IOrderItem {
   price: number;
   quantity: number;
   image?: string;
+  color?: string;
 }
 
 export interface IShippingAddress {

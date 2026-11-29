@@ -439,7 +439,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
     });
   }, [dbCategories]);
 
-  const mobileCategories = useMemo(() => {
+  const mobileCategories = useMemo<MobileCategoryGroup[]>(() => {
     if (dbCategories.length === 0) return MOBILE_CATEGORIES;
     return [
       {
