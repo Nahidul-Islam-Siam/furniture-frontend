@@ -1,115 +1,129 @@
+"use client";
+
 import { motion } from "framer-motion";
-import { MotionHeading } from "./MotionHeading";
-import { Play, ExternalLink, Facebook } from "lucide-react";
+import { Play, Facebook, ArrowUpRight } from "lucide-react";
 
 const FACTORY_REELS = [
   {
-    title: "CNC Laser Cut Steel Doors & Gates",
-    subtitle: "Factory Reel #1",
+    title: "CNC Laser Steel Doors",
+    tag: "Reel 01",
+    duration: "0:45",
+    image: "/images/904244067_1854399275688210_2979974784891532611_n.jpg",
     url: "https://www.facebook.com/share/r/1ZeGgYwZTE/",
   },
   {
-    title: "Custom Furniture & Metal Fabrication",
-    subtitle: "Factory Showcase #2",
+    title: "Custom Metal Fabrication",
+    tag: "Reel 02",
+    duration: "1:12",
+    image: "/images/image.png",
     url: "https://www.facebook.com/share/v/1AK1e6Nca6/",
   },
   {
-    title: "Precision Craftsmanship & Finishing",
-    subtitle: "Factory Showcase #3",
+    title: "Precision Finishing",
+    tag: "Reel 03",
+    duration: "0:58",
+    image: "/images/footer-desk-chair.jpg",
     url: "https://www.facebook.com/share/v/1FKQHrWpy8/",
   },
   {
-    title: "Recent Client Delivery & Installation",
-    subtitle: "Factory Reel #4",
+    title: "Client Delivery & Setup",
+    tag: "Reel 04",
+    duration: "0:39",
+    image: "/images/hero-banner.jpg",
     url: "https://www.facebook.com/share/r/1H2b9WDsbL/",
   },
 ];
 
 export const VideoSection = () => {
   return (
-    <section className="py-20 sm:py-24 bg-white border-b border-neutral-100 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
-          {/* Left: Factory Visual Card linking to main Facebook Video */}
-          <motion.a
-            href={FACTORY_REELS[0].url}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, ease: [0.26, 0.54, 0.32, 1] }}
-            className="group relative w-full aspect-video rounded-2xl overflow-hidden shadow-xl bg-neutral-900 border border-neutral-200 block"
-          >
-            <img
-              src="/images/image.png"
-              alt="Unique Engineering & Furniture Factory Video Showcase"
-              className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 opacity-90"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-16 h-16 rounded-full bg-white/95 text-neutral-900 flex items-center justify-center shadow-2xl transition-transform duration-300 group-hover:scale-110">
-                <Play className="w-7 h-7 fill-current ml-1" />
-              </div>
-            </div>
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block">
-                  Live Factory Showcase
-                </span>
-                <span className="text-sm font-bold">
-                  Watch Unique Engineering &amp; Furniture in Action
-                </span>
-              </div>
-              <span className="inline-flex items-center gap-1 text-xs bg-white/15 backdrop-blur-md px-3 py-1.5 rounded-full">
-                <Facebook className="w-3.5 h-3.5" /> Watch
-              </span>
-            </div>
-          </motion.a>
-
-          {/* Right: Copy & 4 Facebook Video/Reel Links */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, ease: [0.26, 0.54, 0.32, 1] }}
-            className="space-y-4 text-left"
-          >
-            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400 block mb-1">
+    <section className="py-16 sm:py-24 bg-neutral-50/60 border-b border-neutral-100 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Clean Centered Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12"
+        >
+          <div className="space-y-2 text-left">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">
+              <Facebook className="w-3.5 h-3.5 text-[#1877F2]" />
               Factory &amp; Customer Reels
             </span>
-            <MotionHeading
-              tag="h2"
-              className="font-heading font-bold text-3xl sm:text-4xl text-neutral-900 leading-tight"
-            >
-              See Our Factory Work
-            </MotionHeading>
-            <p className="font-sans text-sm sm:text-base text-neutral-600 leading-relaxed font-light">
-              Watch real CNC laser-cut doors, custom steel furniture, and completed installations directly from our North Badda factory.
+            <h2 className="font-heading font-black text-2xl sm:text-4xl text-neutral-900 tracking-tight leading-tight m-0">
+              Watch Our Craftsmanship
+            </h2>
+            <p className="font-sans text-sm text-neutral-600 max-w-xl m-0">
+              Real CNC laser-cut doors, custom steel furniture, and completed deliveries from our North Badda factory.
             </p>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-              {FACTORY_REELS.map((reel, idx) => (
-                <a
-                  key={idx}
-                  href={reel.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-xl border border-neutral-200 hover:border-neutral-900 bg-neutral-50/70 hover:bg-white transition flex items-center justify-between gap-2 group no-underline"
-                >
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider">
-                      {reel.subtitle}
-                    </div>
-                    <div className="text-xs font-bold text-neutral-900 truncate">
-                      {reel.title}
-                    </div>
-                  </div>
-                  <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-900 shrink-0" />
-                </a>
-              ))}
-            </div>
-          </motion.div>
+          <a
+            href="https://www.facebook.com/uniqueengineeringfurniture"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-neutral-200 hover:border-neutral-900 text-xs font-semibold text-neutral-900 transition shadow-2xs shrink-0 self-start sm:self-auto no-underline"
+          >
+            <span>Follow on Facebook</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </motion.div>
+
+        {/* 4-Column Vertical 9:16 Reels Showcase */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
+          {FACTORY_REELS.map((reel, idx) => (
+            <motion.a
+              key={idx}
+              href={reel.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.6, delay: idx * 0.08 }}
+              className="group relative aspect-[9/15] sm:aspect-[9/16] rounded-2xl overflow-hidden bg-neutral-900 shadow-md hover:shadow-2xl border border-neutral-200/80 block transition-all duration-300 no-underline"
+            >
+              {/* Background Visual */}
+              <img
+                src={reel.image}
+                alt={reel.title}
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
+              />
+
+              {/* Top & Bottom Gradients */}
+              <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/85" />
+
+              {/* Top Reel Pill */}
+              <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-[10px] font-bold text-white uppercase tracking-wider">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+                  {reel.tag}
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-black/50 backdrop-blur-md text-[10px] font-mono text-white/90">
+                  {reel.duration}
+                </span>
+              </div>
+
+              {/* Center Glassmorphic Play Button */}
+              <div className="absolute inset-0 flex items-center justify-center z-10">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/25 backdrop-blur-md border border-white/50 text-white flex items-center justify-center shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-neutral-900">
+                  <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-current ml-0.5" />
+                </div>
+              </div>
+
+              {/* Bottom Title & CTA */}
+              <div className="absolute bottom-0 inset-x-0 p-3.5 sm:p-4 z-10 text-white">
+                <h3 className="font-heading font-bold text-sm sm:text-base leading-snug text-white m-0">
+                  {reel.title}
+                </h3>
+                <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-white/80 group-hover:text-white transition-colors">
+                  <span>Watch Reel</span>
+                  <ArrowUpRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+              </div>
+            </motion.a>
+          ))}
         </div>
       </div>
     </section>
