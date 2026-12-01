@@ -1,7 +1,8 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Play, Facebook, ArrowUpRight } from "lucide-react";
+import { Play, Facebook, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 const FACTORY_REELS = [
   {
@@ -35,16 +36,44 @@ const FACTORY_REELS = [
 ];
 
 export const VideoSection = () => {
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const scrollByCard = (direction: "prev" | "next") => {
+    const container = sliderRef.current;
+    if (!container) return;
+    const cardWidth = container.firstElementChild
+      ? (container.firstElementChild as HTMLElement).offsetWidth + 20
+      : 300;
+    const nextIndex =
+      direction === "next"
+        ? Math.min(FACTORY_REELS.length - 1, activeSlide + 1)
+        : Math.max(0, activeSlide - 1);
+    setActiveSlide(nextIndex);
+    container.scrollBy({
+      left: direction === "next" ? cardWidth : -cardWidth,
+      behavior: "smooth",
+    });
+  };
+
+  const handleScroll = () => {
+    const container = sliderRef.current;
+    if (!container || !container.firstElementChild) return;
+    const cardWidth = (container.firstElementChild as HTMLElement).offsetWidth + 20;
+    const idx = Math.round(container.scrollLeft / Math.max(1, cardWidth));
+    setActiveSlide(Math.max(0, Math.min(FACTORY_REELS.length - 1, idx)));
+  };
+
   return (
     <section className="py-16 sm:py-24 bg-neutral-50/60 border-b border-neutral-100 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Clean Centered Header */}
+        {/* Header with Slider Controls */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10"
         >
           <div className="space-y-2 text-left">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-500">
@@ -59,19 +88,41 @@ export const VideoSection = () => {
             </p>
           </div>
 
-          <a
-            href="https://www.facebook.com/uniqueengineeringfurniture"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-neutral-200 hover:border-neutral-900 text-xs font-semibold text-neutral-900 transition shadow-2xs shrink-0 self-start sm:self-auto no-underline"
-          >
-            <span>Follow on Facebook</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          <div className="flex items-center gap-2.5 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={() => scrollByCard("prev")}
+              aria-label="Previous reel"
+              className="w-9 h-9 rounded-full bg-white border border-neutral-200 hover:border-neutral-900 text-neutral-800 flex items-center justify-center transition shadow-2xs active:scale-95 cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCard("next")}
+              aria-label="Next reel"
+              className="w-9 h-9 rounded-full bg-white border border-neutral-200 hover:border-neutral-900 text-neutral-800 flex items-center justify-center transition shadow-2xs active:scale-95 cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            <a
+              href="https://www.facebook.com/uniqueengineeringfurniture"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-neutral-200 hover:border-neutral-900 text-xs font-semibold text-neutral-900 transition shadow-2xs shrink-0 no-underline"
+            >
+              <span>Follow</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </motion.div>
 
-        {/* 4-Column Vertical 9:16 Reels Showcase */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
+        {/* Horizontal Snap Slider for 9:16 Vertical Reels */}
+        <div
+          ref={sliderRef}
+          onScroll={handleScroll}
+          className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {FACTORY_REELS.map((reel, idx) => (
             <motion.a
               key={idx}
@@ -82,7 +133,7 @@ export const VideoSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.6, delay: idx * 0.08 }}
-              className="group relative aspect-[9/15] sm:aspect-[9/16] rounded-2xl overflow-hidden bg-neutral-900 shadow-md hover:shadow-2xl border border-neutral-200/80 block transition-all duration-300 no-underline"
+              className="group relative flex-none w-[68%] sm:w-[44%] md:w-[31%] lg:w-[23.8%] snap-start aspect-[9/15] sm:aspect-[9/16] rounded-2xl overflow-hidden bg-neutral-900 shadow-md hover:shadow-2xl border border-neutral-200/80 block transition-all duration-300 no-underline"
             >
               {/* Background Visual */}
               <img
@@ -123,6 +174,27 @@ export const VideoSection = () => {
                 </div>
               </div>
             </motion.a>
+          ))}
+        </div>
+
+        {/* Mobile / Tablet Dot Indicators */}
+        <div className="flex items-center justify-center gap-1.5 mt-4 lg:hidden">
+          {FACTORY_REELS.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              aria-label={`Go to reel ${idx + 1}`}
+              onClick={() => {
+                const container = sliderRef.current;
+                if (!container || !container.firstElementChild) return;
+                const cardWidth = (container.firstElementChild as HTMLElement).offsetWidth + 16;
+                container.scrollTo({ left: idx * cardWidth, behavior: "smooth" });
+                setActiveSlide(idx);
+              }}
+              className={`h-1.5 rounded-full transition-all border-0 cursor-pointer ${
+                activeSlide === idx ? "w-6 bg-neutral-900" : "w-1.5 bg-neutral-300"
+              }`}
+            />
           ))}
         </div>
       </div>
