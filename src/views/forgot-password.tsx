@@ -14,7 +14,7 @@ import { useForgotPasswordMutation } from "@/redux/service/auth/authApi";
 import toast from "react-hot-toast";
 
 const schema = z.object({
-  email: z.string().email("Please enter a valid email address"),
+  email: z.string().min(3, "Please enter your email or mobile number"),
 });
 type Inputs = z.infer<typeof schema>;
 
@@ -35,10 +35,13 @@ export default function ForgotPassword() {
 
   const onSubmit = async (data: Inputs) => {
     setErrorMessage(null);
-    const normalizedEmail = data.email.trim().toLowerCase();
+    const trimmedInput = data.email.trim();
+    const normalizedInput = trimmedInput.includes("@")
+      ? trimmedInput.toLowerCase()
+      : trimmedInput;
     try {
-      await forgotPassword({ email: normalizedEmail }).unwrap();
-      setSentEmail(normalizedEmail);
+      const res: any = await forgotPassword({ email: normalizedInput }).unwrap();
+      setSentEmail(res?.data?.maskedEmail || normalizedInput);
       setSent(true);
       toast.success("Reset link sent! Check your email.");
     } catch (err: any) {
@@ -63,7 +66,7 @@ export default function ForgotPassword() {
             password?
           </>
         }
-        subtitle="We'll send a reset link to your email"
+        subtitle="Enter your email or mobile number to reset your password"
       >
         {sent ? (
           <motion.div
@@ -115,9 +118,9 @@ export default function ForgotPassword() {
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                   <input
-                    type="email"
-                    placeholder="Your account email"
-                    autoComplete="email"
+                    type="text"
+                    placeholder="Email or Mobile Number (01XXXXXXXXX)"
+                    autoComplete="username"
                     disabled={isLoading}
                     className={cn(
                       inputBaseClass,

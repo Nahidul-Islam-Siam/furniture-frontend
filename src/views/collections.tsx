@@ -28,9 +28,9 @@ export default function Collections() {
     return '-isFeatured,-createdAt';
   }, [selectedSort]);
 
-  // Live Backend Data with responsive page sizing and sorting
+  // Live Backend Data with higher limit so all category products are returned
   const { data: backendProductsData, isLoading: isProductsLoading } = useGetProductsQuery({
-    limit: 24,
+    limit: 100,
     sort: sortParam,
   });
   const { data: categoriesData } = useGetCategoriesQuery();
@@ -66,26 +66,37 @@ export default function Collections() {
 
   // Map Backend Products to Frontend Product interface
   const liveProducts: Product[] = useMemo(() => {
-    if (backendProductsData?.data && backendProductsData.data.length > 0) {
+    if (backendProductsData?.data) {
       return backendProductsData.data.map((p: IProductItem) => {
+        const catObj = typeof p.category === 'object' ? p.category : null;
+        const catId = catObj?._id || String(p.category || '');
         const catName =
-          typeof p.category === 'object'
-            ? p.category?.name
-            : categoriesData?.data?.find((c) => c._id === p.category)?.name || 'General';
+          catObj?.name ||
+          categoriesData?.data?.find((c) => c._id === p.category)?.name ||
+          'General';
+        const catSlug =
+          catObj?.slug ||
+          categoriesData?.data?.find((c) => c._id === p.category)?.slug ||
+          '';
         const formattedPrice = `from Tk ${(p.price || 0).toLocaleString('en-BD')}.00`;
         const formattedOriginal = p.discountPrice
           ? `Tk ${p.discountPrice.toLocaleString('en-BD')}.00`
           : undefined;
 
+        const subCatObj = p.subCategory && typeof p.subCategory === 'object' ? p.subCategory : null;
+        const subCatId = subCatObj?._id || (typeof p.subCategory === 'string' ? p.subCategory : '');
         const subCatSlug =
-          p.subCategory && typeof p.subCategory === 'object'
-            ? p.subCategory.slug
-            : categoriesData?.data?.find((c) => c._id === p.subCategory)?.slug || '';
+          subCatObj?.slug ||
+          categoriesData?.data?.find((c) => c._id === p.subCategory)?.slug ||
+          '';
 
         return {
           id: p._id,
           title: p.name,
           category: catName as any,
+          categoryId: catId,
+          categorySlug: catSlug,
+          subCategoryId: subCatId,
           subCategorySlug: subCatSlug,
           link: `/products/${p.slug || p._id}`,
           priceNumber: p.price,
@@ -97,11 +108,11 @@ export default function Collections() {
           inStock: p.isAvailable ?? (p.stock > 0),
           tag: p.isFeatured ? 'Featured' : undefined,
           isFreeDelivery: p.isFreeDelivery,
-        } as Product & { subCategorySlug?: string };
+        } as Product & { categoryId?: string; categorySlug?: string; subCategoryId?: string; subCategorySlug?: string };
       });
     }
-    return ALL_PRODUCTS;
-  }, [backendProductsData, categoriesData]);
+    return isProductsLoading ? [] : ALL_PRODUCTS;
+  }, [backendProductsData, categoriesData, isProductsLoading]);
 
   const filteredProducts = useMemo(() => {
     let prods: Product[] = liveProducts;
@@ -109,14 +120,20 @@ export default function Collections() {
     if (category) {
       const catLower = category.toLowerCase();
       prods = prods.filter((p: any) => {
+        if (currentCategoryObj) {
+          if (p.categoryId === currentCategoryObj._id) return true;
+          if (p.subCategoryId === currentCategoryObj._id) return true;
+        }
         const itemCat = p.category.toLowerCase();
+        const itemCatSlug = (p.categorySlug || '').toLowerCase();
         const itemSub = (p.subCategorySlug || '').toLowerCase();
+        if (itemCatSlug && itemCatSlug === catLower) return true;
         if (itemSub && itemSub === catLower) return true;
         if (catLower === 'chair') return itemCat.includes('chair');
         if (catLower === 'table') return itemCat.includes('table') || itemCat.includes('desk');
         if (catLower === 'sofa' || catLower === 'grid-sofa-collection') return itemCat.includes('sofa');
         if (catLower === 'storage') return itemCat.includes('storage') || itemCat.includes('credenza');
-        return itemCat.includes(catLower) || (currentCategoryObj && itemCat === currentCategoryObj.name.toLowerCase());
+        return itemCat.includes(catLower);
       });
     }
 

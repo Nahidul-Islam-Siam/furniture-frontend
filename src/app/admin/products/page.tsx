@@ -168,7 +168,7 @@ export default function AdminProductsPage() {
       render: (_: any, record: IProductItem) => {
         const coverImage =
           record.images?.[0] ||
-          "https://99grid.com/cdn/shop/files/cover-99grid-compressed_1400x.jpg?v=1767697385";
+          "/images/hero-banner.jpg";
         return (
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 flex-shrink-0">
@@ -452,7 +452,7 @@ export default function AdminProductsPage() {
                       src={
                         viewingProduct.images?.[previewImageIndex] ||
                         viewingProduct.images?.[0] ||
-                        "https://99grid.com/cdn/shop/files/cover-99grid-compressed_1400x.jpg?v=1767697385"
+                        "/images/hero-banner.jpg"
                       }
                       alt={viewingProduct.name}
                       className="w-full h-full object-cover"

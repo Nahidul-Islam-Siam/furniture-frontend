@@ -402,59 +402,85 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
     () => (catRes?.data || []).filter((c: any) => c.isActive !== false && !c.parentCategory),
     [catRes]
   );
+  const dbSubCategories = useMemo(
+    () => (catRes?.data || []).filter((c: any) => c.isActive !== false && Boolean(c.parentCategory)),
+    [catRes]
+  );
 
   const desktopMegaMenus = useMemo(() => {
     if (dbCategories.length === 0) return DESKTOP_MEGA_MENUS;
     return DESKTOP_MEGA_MENUS.map((menu) => {
-      if (menu.key !== "collections") return menu;
-      const dynamicLinks = [
-        ...dbCategories.map((c) => ({
-          label: c.name,
-          href: `/collections/${c.slug}`,
-        })),
-        { label: "Shop All", href: "/collections", emphasize: true },
-      ];
-      const dynamicCards: [MegaMenuCard, MegaMenuCard, MegaMenuCard, MegaMenuCard] = [
-        dbCategories[0]
-          ? { title: dbCategories[0].name, href: `/collections/${dbCategories[0].slug}`, image: dbCategories[0].image || "/images/hero-banner.jpg" }
-          : menu.cards[0],
-        dbCategories[1]
-          ? { title: dbCategories[1].name, href: `/collections/${dbCategories[1].slug}`, image: dbCategories[1].image || "/images/footer-desk-chair.jpg" }
-          : menu.cards[1],
-        dbCategories[2]
-          ? { title: dbCategories[2].name, href: `/collections/${dbCategories[2].slug}`, image: dbCategories[2].image || "/images/904244067_1854399275688210_2979974784891532611_n.jpg" }
-          : menu.cards[2],
-        dbCategories[3]
-          ? { title: dbCategories[3].name, href: `/collections/${dbCategories[3].slug}`, image: dbCategories[3].image || "/images/hero-banner.jpg" }
-          : menu.cards[3],
-      ];
-      return {
-        ...menu,
-        columns: [
-          { heading: "All Categories", links: dynamicLinks },
-          menu.columns[1],
-        ] as [MegaMenuColumn, MegaMenuColumn],
-        cards: dynamicCards,
-      };
-    });
-  }, [dbCategories]);
-
-  const mobileCategories = useMemo<MobileCategoryGroup[]>(() => {
-    if (dbCategories.length === 0) return MOBILE_CATEGORIES;
-    return [
-      {
-        label: "Shop by Category",
-        subItems: [
-          { label: "All Collections", href: "/collections", tag: "All" },
+      if (menu.key === "collections") {
+        const dynamicLinks = [
           ...dbCategories.map((c) => ({
             label: c.name,
             href: `/collections/${c.slug}`,
           })),
-        ],
+          { label: "Shop All", href: "/collections", emphasize: true },
+        ];
+        const subCatLinks =
+          dbSubCategories.length > 0
+            ? dbSubCategories.slice(0, 6).map((sub) => ({
+                label: sub.name,
+                href: `/collections/${sub.slug}`,
+              }))
+            : [
+                { label: "CNC Laser Doors & Gates", href: "/collections" },
+                { label: "Executive Seating", href: "/collections/chair" },
+                { label: "Custom Fabrication", href: "/contact" },
+                { label: "5-Year Warranty", href: "/warranty" },
+              ];
+        const dynamicCards: [MegaMenuCard, MegaMenuCard, MegaMenuCard, MegaMenuCard] = [
+          dbCategories[0]
+            ? { title: dbCategories[0].name, href: `/collections/${dbCategories[0].slug}`, image: dbCategories[0].image || "/images/hero-banner.jpg" }
+            : menu.cards[0],
+          dbCategories[1]
+            ? { title: dbCategories[1].name, href: `/collections/${dbCategories[1].slug}`, image: dbCategories[1].image || "/images/footer-desk-chair.jpg" }
+            : menu.cards[1],
+          dbCategories[2]
+            ? { title: dbCategories[2].name, href: `/collections/${dbCategories[2].slug}`, image: dbCategories[2].image || "/images/image.png" }
+            : menu.cards[2],
+          dbCategories[3]
+            ? { title: dbCategories[3].name, href: `/collections/${dbCategories[3].slug}`, image: dbCategories[3].image || "/images/904244067_1854399275688210_2979974784891532611_n.jpg" }
+            : menu.cards[3],
+        ];
+        return {
+          ...menu,
+          columns: [
+            { heading: "All Categories", links: dynamicLinks },
+            { heading: dbSubCategories.length > 0 ? "Sub-Categories" : "Curated Series", links: subCatLinks },
+          ] as [MegaMenuColumn, MegaMenuColumn],
+          cards: dynamicCards,
+        };
+      }
+      return menu;
+    });
+  }, [dbCategories, dbSubCategories]);
+
+  const mobileCategories = useMemo<MobileCategoryGroup[]>(() => {
+    if (dbCategories.length === 0) return MOBILE_CATEGORIES;
+    const dynamicItems: { label: string; href: string; tag?: string }[] = [
+      { label: "All Collections", href: "/collections", tag: "All" },
+    ];
+    dbCategories.forEach((c) => {
+      dynamicItems.push({ label: c.name, href: `/collections/${c.slug}` });
+      const children = dbSubCategories.filter((sub) => {
+        const pId = typeof sub.parentCategory === "object" ? sub.parentCategory?._id : sub.parentCategory;
+        return pId === c._id;
+      });
+      children.forEach((sub) => {
+        dynamicItems.push({ label: `↳ ${sub.name}`, href: `/collections/${sub.slug}`, tag: "Sub" });
+      });
+    });
+
+    return [
+      {
+        label: "Shop by Category",
+        subItems: dynamicItems,
       },
       ...MOBILE_CATEGORIES.slice(1),
     ];
-  }, [dbCategories]);
+  }, [dbCategories, dbSubCategories]);
 
   const activeMega =
     desktopMegaMenus.find((item) => item.key === activeMegaKey) ?? null;

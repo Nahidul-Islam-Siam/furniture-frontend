@@ -20,8 +20,8 @@ export const MeaningfulDesignSection = () => {
             className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-neutral-100 border border-neutral-200 group"
           >
             <img
-              src="/images/footer-desk-chair.jpg"
-              alt="We Create Meaningful Design - Unique Engineering & Furniture"
+              src="/images/image.png"
+              alt="Unique Engineering & Furniture Factory - North Badda, Dhaka"
               className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />

@@ -138,7 +138,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
   // 3. Technical Specifications Key-Value State
   const [specs, setSpecs] = useState<{ key: string; value: string }[]>([]);
 
-  const { data: categoriesData, isLoading: isCategoriesLoading } = useGetCategoriesQuery();
+  const { data: categoriesData, isLoading: isCategoriesLoading } = useGetCategoriesQuery({ all: true });
   const [createProduct, { isLoading: isCreating }] = useCreateProductMutation();
   const [updateProduct, { isLoading: isUpdating }] = useUpdateProductMutation();
 
@@ -361,7 +361,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
     try {
       let finalImages = [...imageUrls];
       if (finalImages.length === 0) {
-        finalImages = ["https://99grid.com/cdn/shop/files/cover-99grid-compressed_1400x.jpg?v=1767697385"];
+        finalImages = ["/images/hero-banner.jpg"];
       }
 
       const hasDimensions =

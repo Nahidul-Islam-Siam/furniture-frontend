@@ -185,7 +185,7 @@ export const Footer: React.FC = () => {
                   <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
                 <a
-                  href="mailto:info@uniqueengineeringbd.com"
+                  href="mailto:uniqueengineeringfurniture@gmail.com"
                   title="Email us"
                   aria-label="Email Unique Engineering"
                   className="h-9 w-9 rounded-full bg-slate-900 hover:bg-[#346ef3] text-white flex items-center justify-center no-underline transition-colors"
@@ -269,21 +269,31 @@ export const Footer: React.FC = () => {
                   <span className="whitespace-nowrap">+880 1755-348053</span>
                 </a>
                 <a
-                  href="mailto:info@uniqueengineeringbd.com"
+                  href="tel:01797757687"
+                  className="flex items-center gap-2 text-slate-600 hover:text-slate-900 no-underline transition-colors"
+                >
+                  <Phone
+                    className="w-3.5 h-3.5 text-[#346ef3] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="whitespace-nowrap">+880 1797-757687</span>
+                </a>
+                <a
+                  href="mailto:uniqueengineeringfurniture@gmail.com"
                   className="flex items-start gap-2 text-slate-600 hover:text-slate-900 no-underline transition-colors break-all"
                 >
                   <Mail
                     className="w-3.5 h-3.5 text-[#346ef3] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
-                  <span>info@uniqueengineeringbd.com</span>
+                  <span>uniqueengineeringfurniture@gmail.com</span>
                 </a>
                 <div className="flex items-start gap-2 text-slate-500">
                   <MapPin
                     className="w-3.5 h-3.5 text-[#346ef3] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
-                  <span>Dhaka, Bangladesh</span>
+                  <span>Torasin Ali Khan Road, Satarkul Bridge, North-Badda, Dhaka-1212</span>
                 </div>
               </div>
             </div>
