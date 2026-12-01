@@ -611,7 +611,7 @@ export default function AdminSettingsPage() {
               label="Store Brand Name"
               rules={[{ required: true }]}
             >
-              <Input placeholder="GRID Furniture Bangladesh" size="large" />
+              <Input placeholder="Unique Engineering & Furniture" size="large" />
             </Form.Item>
           </Col>
 

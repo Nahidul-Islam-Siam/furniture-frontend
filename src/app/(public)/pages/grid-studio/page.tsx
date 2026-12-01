@@ -74,7 +74,7 @@ export default function GridStudioPage() {
     } catch {
       // Fallback optimistic confirmation if backend endpoint is unavailable
       toast.success(
-        "Thank you! Your inquiry has been sent directly to the GRID Studio team at hello@99grid.com."
+        "Thank you! Your inquiry has been sent directly to Unique Engineering & Furniture at uniqueengineeringfurniture@gmail.com."
       );
       setFormData({
         name: "",
@@ -183,8 +183,8 @@ export default function GridStudioPage() {
         <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[16/9] sm:aspect-[21/9] bg-neutral-900">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="https://99grid.com/cdn/shop/files/cover-99grid-compressed_1400x.jpg?v=1767697385"
-            alt="GRID Studio Modern Architectural Office Setup"
+            src="/images/image.png"
+            alt="Unique Engineering & Furniture Factory & Corporate Projects"
             className="w-full h-full object-cover brightness-95 hover:scale-105 transition-transform duration-700"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6 sm:p-10">
@@ -519,7 +519,7 @@ export default function GridStudioPage() {
                   <Mail className="w-4 h-4 text-[#e07548] shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-white">Direct Email:</strong>
-                    hello@99grid.com
+                    uniqueengineeringfurniture@gmail.com
                   </div>
                 </div>
               </div>

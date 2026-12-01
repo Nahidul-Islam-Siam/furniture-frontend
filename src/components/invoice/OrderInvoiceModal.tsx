@@ -68,7 +68,7 @@ export const OrderInvoiceModal: React.FC<OrderInvoiceModalProps> = ({
               Precision Crafted Modern Ergonomic Furniture &amp; Interior Metalworks
             </p>
             <p className="text-[11px] text-neutral-400 mt-1 font-mono">
-              Hotline: +880 1755-348053 | Email: info@uniqueengineeringbd.com | Dhaka, Bangladesh
+              Hotline: +880 1755-348053 / +880 1797-757687 | Email: uniqueengineeringfurniture@gmail.com | North-Badda, Dhaka-1212
             </p>
           </div>
           <div className="text-right sm:text-right">

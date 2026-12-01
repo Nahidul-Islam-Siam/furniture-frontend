@@ -5,24 +5,24 @@ import Link from "next/link";
 
 export const HeroSection = () => {
   return (
-    <section className="relative w-full min-h-[520px] sm:min-h-[600px] md:min-h-[680px] lg:min-h-[750px] flex items-center justify-center overflow-hidden bg-neutral-950">
+    <section className="relative w-full min-h-[420px] sm:min-h-[580px] md:min-h-[680px] lg:min-h-[750px] flex items-center justify-center overflow-hidden bg-neutral-950">
       {/* Background Image */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
           src="/images/904244067_1854399275688210_2979974784891532611_n.jpg"
           alt="Unique Engineering & Furniture"
-          className="w-full h-full object-cover object-center hero-zoom-bg"
+          className="w-full h-full object-cover object-[center_35%] sm:object-center hero-zoom-bg"
         />
         {/* Subtle dual gradients: top gradient for header legibility, bottom gradient for hero text depth */}
-        <div className="absolute inset-0 bg-black/15" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60" />
+        <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/65" />
       </div>
 
       {/* Hero Text Wrap */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 text-center text-white space-y-4 pt-28 sm:pt-36 pb-16">
+      <div className="relative z-10 max-w-5xl mx-auto px-3 sm:px-4 text-center text-white space-y-3 sm:space-y-4 pt-24 sm:pt-36 pb-12 sm:pb-16">
         {/* Title: Engineering Excellence */}
         <div className="overflow-hidden">
-          <h1 className="font-heading font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-[76px] tracking-tight leading-[1.1] text-white drop-shadow-md">
+          <h1 className="font-heading font-extrabold text-[26px] sm:text-5xl md:text-6xl lg:text-[76px] tracking-tight leading-[1.1] text-white drop-shadow-md whitespace-nowrap">
             <span className="animation-cropper">
               <span className="animation-contents hero-title-anim inline-block">
                 Engineering <span className="text-[#0088ff] drop-shadow-[0_2px_12px_rgba(0,136,255,0.4)]">Excellence</span>

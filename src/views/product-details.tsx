@@ -86,10 +86,8 @@ const getColorHex = (name: string): string => {
   return "#475569";
 };
 
-const FALLBACK_IMAGE =
-  "https://99grid.com/cdn/shop/files/cover-99grid-compressed_1400x.jpg?v=1767697385";
-const LIFESTYLE_QUALITY_IMAGE =
-  "https://99grid.com/cdn/shop/files/unnamed_600x.jpg?v=1652694957";
+const FALLBACK_IMAGE = "/images/hero-banner.jpg";
+const LIFESTYLE_QUALITY_IMAGE = "/images/image.png";
 
 function slugifyTitle(text: string): string {
   return text
