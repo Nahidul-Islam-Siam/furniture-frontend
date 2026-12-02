@@ -657,7 +657,7 @@ export const FOOTER_PROMOTIONS = [
   {
     title: 'Precision CNC Laser Cutting',
     text: 'Enjoy durable and custom metal furniture, steel doors, and frames for home or modern corporate office. Heavy-duty powder coated steel frames built to last with up to 5 years structural guarantee.',
-    image: '/images/footer-desk-chair.jpg'
+    image: '/images/cnc-wall-shelf.jpg'
   },
   {
     title: 'Nationwide Delivery & Custom Sizing',
