@@ -718,7 +718,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
   const approvedReviews = (reviewsData?.data || []).filter(
     (rev) => !rev.status || rev.status === "approved"
   );
-  const whatsappUrl = `https://wa.me/8801755348053?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/8801993041239?text=${encodeURIComponent(
     `Hello Unique Engineering & Furniture, I would like details or a custom quote for: ${product.name}`
   )}`;
 

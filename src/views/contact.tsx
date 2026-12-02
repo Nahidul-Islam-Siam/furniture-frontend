@@ -70,7 +70,7 @@ export default function Contact() {
               </a>
             </p>
             <p className="text-sm text-neutral-500 pt-1">
-              WhatsApp / Hotline: +880 1755-348053 (9:00 AM - 9:00 PM)
+              WhatsApp: +880 1993-041239 | Hotline: +880 1755-348053 (9:00 AM - 9:00 PM)
             </p>
           </div>
         </div>
