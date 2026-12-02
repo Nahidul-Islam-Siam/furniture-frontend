@@ -1308,7 +1308,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
                     </Link>
                   ) : (
                     <a
-                      href="https://wa.me/8801755348053"
+                      href="https://wa.me/8801993041239"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-black no-underline transition-colors"
@@ -1320,7 +1320,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
                   {hasSession ? (
                     <>
                       <a
-                        href="https://wa.me/8801755348053"
+                        href="https://wa.me/8801993041239"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:text-black no-underline transition-colors"
@@ -1396,7 +1396,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
 
           {/* Floating Dark Concierge Chat Trigger (Bottom-right inside overlay) */}
           <a
-            href="https://wa.me/8801755348053"
+            href="https://wa.me/8801993041239"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Live assistance on WhatsApp"

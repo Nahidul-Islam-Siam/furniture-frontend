@@ -6,7 +6,7 @@ import { X, Send, Sparkles, MessageCircle, HelpCircle } from "lucide-react";
 export function WhatsAppWidget() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const WHATSAPP_PHONE = "8801755348053";
+  const WHATSAPP_PHONE = "8801993041239";
 
   const handleOpenWhatsApp = (customMessage?: string) => {
     const text = customMessage || "Hello Unique Engineering & Furniture! I would like to inquire about your custom furniture and CNC laser cutting services.";

@@ -175,7 +175,7 @@ export const Footer: React.FC = () => {
                   <Facebook className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
                 <a
-                  href="https://wa.me/8801755348053"
+                  href="https://wa.me/8801993041239"
                   target="_blank"
                   rel="noopener noreferrer"
                   title="Chat on WhatsApp"
