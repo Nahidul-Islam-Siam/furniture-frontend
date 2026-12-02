@@ -16,12 +16,12 @@ export const FeaturedCategories = () => {
       ? dbCategories.map((c: any) => ({
           name: c.name,
           slug: c.slug,
-          image: c.image || "/images/hero-banner.jpg",
+          image: c.image || "/images/image.png",
           count: c.description || "Explore Collection",
         }))
       : CATEGORIES.map((c) => ({
           ...c,
-          image: "/images/hero-banner.jpg",
+          image: "/images/image.png",
         }));
 
   if (isLoading) {

@@ -11,7 +11,7 @@ export default function Warranty() {
           Return & Warranty Policy
         </h1>
         <p className="text-sm text-neutral-600 max-w-xl mx-auto">
-          At GRID, we stand firmly behind every piece of commercial and ergonomic furniture we deliver across Bangladesh.
+          At Unique Engineering &amp; Furniture, we stand firmly behind every piece of commercial, steel-wood, and ergonomic furniture we deliver across Bangladesh.
         </p>
       </div>
 
@@ -26,12 +26,12 @@ export default function Warranty() {
             </h2>
           </div>
           <p>
-            GRID offers 3 to 5 years warranty on all motorized elevating desk mechanisms, carbon steel frames, and ergonomic task chair mechanisms.
+            Unique Engineering &amp; Furniture offers 3 to 5 years warranty on structural steel frames, CNC laser-cut gates/doors, motorized elevating desk mechanisms, and ergonomic task chair mechanisms.
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-neutral-600">
             <li>Motorized Standing Desks: 5 years frame warranty and 3 years motor/control box warranty.</li>
-            <li>Steelcase & Premium Ergonomic Chairs: Up to 5 years servicing and mechanical warranty.</li>
-            <li>Standard Workstation Chairs: 3 years servicing warranty.</li>
+            <li>Heavy-Duty Steel Frames &amp; CNC Doors: 5 years structural &amp; weld integrity warranty.</li>
+            <li>Office &amp; Workstation Chairs: 3 to 5 years servicing and mechanical warranty.</li>
           </ul>
         </div>
 
@@ -44,7 +44,7 @@ export default function Warranty() {
             </h2>
           </div>
           <p>
-            GRID provides an easy, hassle-free servicing system where we pick up your product directly from your home or office inside Dhaka if there is any defect or problem, repair it with original parts, and deliver it back to you.
+            Unique Engineering &amp; Furniture provides an easy, hassle-free servicing system where we pick up your product directly from your home or office inside Dhaka if there is any defect or problem, repair it with original parts, and deliver it back to you.
           </p>
         </div>
 
@@ -72,7 +72,7 @@ export default function Warranty() {
           </p>
           <div className="flex items-center justify-center gap-2 font-semibold text-neutral-900">
             <PhoneCall className="w-4 h-4" />
-            <span>Hotline: +880 1700-009947</span>
+            <span>Hotline: +880 1755-348053 | WhatsApp: +880 1993-041239</span>
           </div>
         </div>
 

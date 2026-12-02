@@ -57,7 +57,7 @@ export const HeroSection = () => {
       </div>
 
       {/* Bottom fade into white background */}
-      <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-white to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 left-0 right-0 h-3 bg-gradient-to-t from-white/70 to-transparent pointer-events-none" />
     </section>
   );
 };
