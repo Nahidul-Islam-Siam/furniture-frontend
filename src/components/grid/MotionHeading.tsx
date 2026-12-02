@@ -26,7 +26,7 @@ export const MotionHeading: React.FC<MotionHeadingProps> = ({
       <Tag
         initial={{ y: '115%', opacity: 0 }}
         whileInView={{ y: '0%', opacity: 1 }}
-        viewport={{ once: true, margin: '-50px' }}
+        viewport={{ once: true, amount: 0.1 }}
         transition={{
           duration: 0.85,
           delay,

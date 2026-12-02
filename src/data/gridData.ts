@@ -602,44 +602,44 @@ export const ALL_PRODUCTS = [...CHAIR_PRODUCTS, ...TABLE_PRODUCTS];
 
 export const TESTIMONIALS: Testimonial[] = [
   {
-    name: 'Raisul Kabir',
-    role: 'MD',
-    company: 'Brainstation 23',
-    quote: 'They have a very well behaved and professional customer service.',
+    name: 'Tariqul Islam',
+    role: 'Homeowner',
+    company: 'Uttara, Dhaka',
+    quote: 'Ordered a CNC laser-cut steel main gate and interior partition from Unique Engineering & Furniture. Heavy gauge finishing and exact measurements.',
     rating: 5,
-    avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Raisul%20Kabir'
+    avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Tariqul%20Islam'
   },
   {
-    name: 'Adnan Imtiaz Halim',
-    role: 'CEO',
-    company: 'Sheba.xyz',
-    quote: 'Needed comfortable chairs for my office. Grid provided the best quality chairs on our budget.',
+    name: 'Mahmudul Hasan',
+    role: 'Office Administrator',
+    company: 'Gulshan, Dhaka',
+    quote: 'Furnished our entire office with custom steel-wood workstations and ergonomic chairs. Unique Engineering delivered on time with neat installation.',
     rating: 5,
-    avatar: 'https://99grid.com/cdn/shop/files/images_200x.jpg?v=1652958644'
+    avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Mahmudul%20Hasan'
   },
   {
-    name: 'Jubayer Talukder',
-    role: 'Youtube Content Creator',
-    company: 'Tech Studio',
-    quote: 'Really pleased with the after sale service. Got my product assembled in one day !',
+    name: 'Farhana Yasmin',
+    role: 'Interior Designer',
+    company: 'Banani, Dhaka',
+    quote: 'Their powder-coated metal frames and seasoned timber tops are built to last. Really pleased with the after-sales support and factory-direct pricing.',
     rating: 5,
-    avatar: 'https://99grid.com/cdn/shop/files/Jubaer-Talukdar_200x.png?v=1652958798'
+    avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Farhana%20Yasmin'
   },
   {
-    name: 'Abdullah Zidan',
-    role: 'Student & Creator',
-    company: 'Dhaka',
-    quote: 'Great quality and fast delivery ! totally recomended.',
+    name: 'Rakibul Ahsan',
+    role: 'Architect',
+    company: 'Dhanmondi, Dhaka',
+    quote: 'Great craftsmanship and fast delivery! Custom sizing for our studio tables came out even better than the 3D render.',
     rating: 5,
-    avatar: 'https://99grid.com/cdn/shop/files/abdullah_200x.jpg?v=1645264634'
+    avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Rakibul%20Ahsan'
   },
   {
-    name: 'Shohag',
-    role: 'Youtube Content Creator',
-    company: 'Soag360',
-    quote: 'Grid will always be my first choice for my studio setup.',
+    name: 'Sadia Afrin',
+    role: 'Business Owner',
+    company: 'Mirpur, Dhaka',
+    quote: 'Unique Engineering & Furniture will always be our first choice for custom steel furniture and security doors.',
     rating: 5,
-    avatar: 'https://99grid.com/cdn/shop/files/download_200x.jpg?v=1652958975'
+    avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Sadia%20Afrin'
   }
 ];
 
@@ -660,7 +660,7 @@ export const FOOTER_PROMOTIONS = [
   {
     title: 'Exceptional Furniture For Work & Home',
     text: 'Unique Engineering & Furniture: Precision metal design & CNC laser cutting. Direct factory manufacturing ensures top-tier quality at unbeatable direct pricing.',
-    image: '/images/hero-banner.jpg'
+    image: '/images/image.png'
   },
   {
     title: 'Precision CNC Laser Cutting',

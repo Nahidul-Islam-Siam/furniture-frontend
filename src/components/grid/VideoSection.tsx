@@ -30,7 +30,7 @@ const FACTORY_REELS = [
     title: "Client Delivery & Setup",
     tag: "Reel 04",
     duration: "0:39",
-    image: "/images/hero-banner.jpg",
+    image: "/images/image.png",
     url: "https://www.facebook.com/share/r/1H2b9WDsbL/",
   },
 ];

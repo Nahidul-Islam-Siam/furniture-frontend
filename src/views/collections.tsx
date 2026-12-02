@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { ALL_PRODUCTS, Product } from '../data/gridData';
@@ -34,6 +34,17 @@ export default function Collections() {
     sort: sortParam,
   });
   const { data: categoriesData } = useGetCategoriesQuery();
+
+  useEffect(() => {
+    setSelectedSubCatSlug('all');
+  }, [category]);
+
+  const topLevelCategories = useMemo(() => {
+    if (!categoriesData?.data) return [];
+    return categoriesData.data.filter(
+      (c) => c.isActive !== false && !c.parentCategory
+    );
+  }, [categoriesData]);
 
   // Find matching category object & its sub-categories
   const currentCategoryObj = useMemo(() => {
@@ -184,8 +195,53 @@ export default function Collections() {
           <h1 className="font-heading font-black text-3xl sm:text-4xl text-neutral-900 tracking-tight">
             {currentCategoryName}
           </h1>
+          <p className="text-sm text-neutral-500 mt-2 font-sans max-w-2xl">
+            {currentCategoryObj?.description
+              ? currentCategoryObj.description
+              : category?.toLowerCase() === 'chair'
+              ? 'Ergonomic task and executive chairs engineered with spine support, LiveBack technology, and breathable materials.'
+              : category?.toLowerCase() === 'table'
+              ? 'Motorized sit-to-stand elevating desks, executive workstations, and solid wood surfaces with assembly in Dhaka.'
+              : 'Explore contract-grade work furniture, doors, and precision steel setups direct from Unique Engineering & Furniture.'}
+          </p>
+
+          {/* Category Quick Pills (Dynamic from DB) */}
+          <div className="flex flex-wrap items-center gap-2 mt-6">
+            <Link
+              href="/collections"
+              className={`px-4 py-2 text-xs font-semibold rounded-full border transition-all ${
+                !category
+                  ? 'bg-black text-white border-black'
+                  : 'bg-white text-neutral-700 border-neutral-200 hover:border-black'
+              }`}
+            >
+              All Products ({liveProducts.length})
+            </Link>
+            {topLevelCategories.map((cat) => {
+              const isActive =
+                currentCategoryObj?._id === cat._id ||
+                (!!category &&
+                  (cat.slug.toLowerCase() === category.toLowerCase() ||
+                    cat.name.toLowerCase() === category.toLowerCase()));
+              return (
+                <Link
+                  key={cat._id}
+                  href={`/collections/${cat.slug}`}
+                  className={`px-4 py-2 text-xs font-semibold rounded-full border transition-all ${
+                    isActive
+                      ? 'bg-black text-white border-black'
+                      : 'bg-white text-neutral-700 border-neutral-200 hover:border-black'
+                  }`}
+                >
+                  {cat.name}
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Subcategory Pills (under Category Pills) */}
           {subCategories.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 mt-4">
+            <div className="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-neutral-100">
               <button
                 type="button"
                 onClick={() => setSelectedSubCatSlug('all')}
@@ -213,57 +269,6 @@ export default function Collections() {
               ))}
             </div>
           )}
-          <p className="text-sm text-neutral-500 mt-2 font-sans max-w-2xl">
-            {category?.toLowerCase() === 'chair'
-              ? 'Ergonomic task and executive chairs engineered with spine support, LiveBack technology, and breathable materials.'
-              : category?.toLowerCase() === 'table'
-              ? 'Motorized sit-to-stand elevating desks, executive workstations, and solid wood surfaces with assembly in Dhaka.'
-              : 'Explore contract-grade work furniture, doors, and precision steel setups direct from Unique Engineering & Furniture.'}
-          </p>
-
-          {/* Category Quick Pills */}
-          <div className="flex flex-wrap items-center gap-2 mt-6">
-            <Link
-              href="/collections"
-              className={`px-4 py-2 text-xs font-semibold rounded-full border transition-all ${
-                !category
-                  ? 'bg-black text-white border-black'
-                  : 'bg-white text-neutral-700 border-neutral-200 hover:border-black'
-              }`}
-            >
-              All Products ({liveProducts.length})
-            </Link>
-            <Link
-              href="/collections/chair"
-              className={`px-4 py-2 text-xs font-semibold rounded-full border transition-all ${
-                category?.toLowerCase() === 'chair'
-                  ? 'bg-black text-white border-black'
-                  : 'bg-white text-neutral-700 border-neutral-200 hover:border-black'
-              }`}
-            >
-              Chairs
-            </Link>
-            <Link
-              href="/collections/table"
-              className={`px-4 py-2 text-xs font-semibold rounded-full border transition-all ${
-                category?.toLowerCase() === 'table'
-                  ? 'bg-black text-white border-black'
-                  : 'bg-white text-neutral-700 border-neutral-200 hover:border-black'
-              }`}
-            >
-              Tables & Desks
-            </Link>
-            <Link
-              href="/collections/sofa"
-              className={`px-4 py-2 text-xs font-semibold rounded-full border transition-all ${
-                category?.toLowerCase() === 'sofa'
-                  ? 'bg-black text-white border-black'
-                  : 'bg-white text-neutral-700 border-neutral-200 hover:border-black'
-              }`}
-            >
-              Sofas
-            </Link>
-          </div>
         </div>
 
         {/* Filter & Sort Bar */}

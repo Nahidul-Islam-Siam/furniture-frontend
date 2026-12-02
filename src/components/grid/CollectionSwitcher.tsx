@@ -93,7 +93,7 @@ export const CollectionSwitcher = () => {
         originalPrice: hasDiscount ? `Tk ${p.price.toLocaleString()}.00` : undefined,
         priceText: `Tk ${effectivePrice.toLocaleString()}.00`,
         priceNumber: effectivePrice,
-        images: p.images?.length ? p.images : ["/images/hero-banner.jpg"],
+        images: p.images?.length ? p.images : ["/images/image.png"],
         rating: p.rating || 5,
         description: p.shortDesc || p.description || "",
         inStock: p.stock > 0,
