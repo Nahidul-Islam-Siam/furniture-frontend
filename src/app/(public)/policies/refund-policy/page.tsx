@@ -5,19 +5,28 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { getStoreContent, DEFAULT_STORE_CONTENT } from "@/lib/storeContent";
 import { PolicyContentRenderer } from "@/components/ui/PolicyContentRenderer";
+import { useGetSettingPageQuery } from "@/redux/service/settingsApi";
 
 export default function RefundPolicyPage() {
   const [content, setContent] = useState<string>(DEFAULT_STORE_CONTENT.warrantyText);
+  const { data: dbWarranty } = useGetSettingPageQuery("warranty-policy");
 
   useEffect(() => {
-    setContent(getStoreContent<string>("warrantyText"));
+    const dbHtml = dbWarranty?.data?.htmlContent;
+    if (dbHtml && !dbHtml.includes("CHILLIO")) {
+      setContent(dbHtml);
+      return;
+    }
+    const local = getStoreContent<string>("warrantyText");
+    setContent(local && !local.includes("CHILLIO") ? local : DEFAULT_STORE_CONTENT.warrantyText);
 
     const handleUpdate = () => {
-      setContent(getStoreContent<string>("warrantyText"));
+      const updated = getStoreContent<string>("warrantyText");
+      setContent(updated && !updated.includes("CHILLIO") ? updated : DEFAULT_STORE_CONTENT.warrantyText);
     };
     window.addEventListener("grid_content_updated", handleUpdate);
     return () => window.removeEventListener("grid_content_updated", handleUpdate);
-  }, []);
+  }, [dbWarranty]);
 
   return (
     <div className="bg-white min-h-screen py-12 sm:py-16 font-sans">
