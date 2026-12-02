@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { UEFLogo } from "../ui/UEFLogo";
+import { useGetCategoriesQuery } from "@/redux/service/categoryApi";
 
 const COMPANY_LINKS = [
   { label: "Home", href: "/" },
@@ -47,6 +48,18 @@ export const Footer: React.FC = () => {
   const [email, setEmail] = useState("");
   const [isSubscribing, setIsSubscribing] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
+
+  const { data: categoriesRes } = useGetCategoriesQuery();
+  const dbCategories = (categoriesRes?.data || []).filter(
+    (c: any) => c.isActive !== false && !c.parentCategory
+  );
+  const dynamicCollectionLinks =
+    dbCategories.length > 0
+      ? dbCategories.slice(0, 6).map((c) => ({
+          label: c.name,
+          href: `/collections/${c.slug}`,
+        }))
+      : COLLECTION_LINKS;
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -220,7 +233,7 @@ export const Footer: React.FC = () => {
                 Collections
               </h4>
               <ul role="list" className="m-0 p-0 list-none space-y-2.5 text-xs sm:text-[13px]">
-                {COLLECTION_LINKS.map((item) => (
+                {dynamicCollectionLinks.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
