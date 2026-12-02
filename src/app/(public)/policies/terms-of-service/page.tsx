@@ -35,7 +35,7 @@ export default function TermsOfServicePage() {
             Terms of Service
           </h1>
           <p className="text-xs text-neutral-500 mt-2">
-            Last Updated: November 2026 • Published via GRID Store Administration
+            Last Updated: December 2026 • Published via Unique Engineering &amp; Furniture
           </p>
         </div>
 

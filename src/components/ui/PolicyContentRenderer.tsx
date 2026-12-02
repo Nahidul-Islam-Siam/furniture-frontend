@@ -64,16 +64,28 @@ export const renderMarkdownToHtml = (markdownText: string) => {
   return `<p class="my-2 leading-relaxed text-neutral-700">${html}</p>`;
 };
 
+const sanitizeRichHtml = (rawHtml: string): string => {
+  return rawHtml
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, "")
+    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/javascript:/gi, "");
+};
+
 interface PolicyRendererProps {
   content: string;
 }
 
 export const PolicyContentRenderer: React.FC<PolicyRendererProps> = ({ content }) => {
+  const isHtmlContent = /<\/?[a-z][\s\S]*>/i.test(content || "");
+  const renderedHtml = isHtmlContent
+    ? sanitizeRichHtml(content)
+    : renderMarkdownToHtml(content);
+
   return (
     <div
-      className="prose prose-neutral max-w-none text-sm sm:text-base leading-relaxed text-neutral-700"
-      dangerouslySetInnerHTML={{ __html: renderMarkdownToHtml(content) }}
+      className="prose prose-neutral max-w-none text-sm sm:text-base leading-relaxed text-neutral-700 [&_p]:my-3 [&_h1]:text-2xl [&_h1]:font-black [&_h1]:mt-8 [&_h1]:mb-4 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-7 [&_h2]:mb-3 [&_h2]:pb-2 [&_h2]:border-b [&_h2]:border-neutral-100 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:mt-5 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:ml-6 [&_ol]:list-decimal [&_ol]:ml-6 [&_li]:my-1"
+      dangerouslySetInnerHTML={{ __html: renderedHtml }}
     />
   );
 };
-
