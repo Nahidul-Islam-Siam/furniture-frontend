@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { CATEGORIES } from "../../data/gridData";
 import { motion } from "framer-motion";
 import { useGetCategoriesQuery } from "@/redux/service/categoryApi";
 
@@ -11,18 +10,12 @@ export const FeaturedCategories = () => {
     (c: any) => c.isActive !== false && !c.parentCategory
   );
 
-  const displayCategories =
-    dbCategories.length > 0
-      ? dbCategories.map((c: any) => ({
-          name: c.name,
-          slug: c.slug,
-          image: c.image || "/images/image.png",
-          count: c.description || "Explore Collection",
-        }))
-      : CATEGORIES.map((c) => ({
-          ...c,
-          image: "/images/image.png",
-        }));
+  const displayCategories = dbCategories.map((c: any) => ({
+    name: c.name,
+    slug: c.slug,
+    image: c.image || "/images/image.png",
+    count: c.description || "Explore Collection",
+  }));
 
   if (isLoading) {
     return (
@@ -34,6 +27,10 @@ export const FeaturedCategories = () => {
         </div>
       </section>
     );
+  }
+
+  if (displayCategories.length === 0) {
+    return null;
   }
 
   return (

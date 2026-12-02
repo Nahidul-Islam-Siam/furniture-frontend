@@ -26,16 +26,10 @@ export const CollectionSwitcher = () => {
 
   // Build dynamic tabs from categories that exist in DB
   const tabs = useMemo(() => {
-    if (dbCategories.length > 0) {
-      return dbCategories.slice(0, 5).map((c) => ({
-        slug: c.slug,
-        name: c.name,
-      }));
-    }
-    return [
-      { slug: "chair", name: "Chair" },
-      { slug: "table", name: "Table" },
-    ];
+    return dbCategories.slice(0, 5).map((c) => ({
+      slug: c.slug,
+      name: c.name,
+    }));
   }, [dbCategories]);
 
   const [activeSlug, setActiveSlug] = useState<string>("");
