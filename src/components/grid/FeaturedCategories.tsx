@@ -30,7 +30,18 @@ export const FeaturedCategories = () => {
   }
 
   if (displayCategories.length === 0) {
-    return null;
+    return (
+      <section id="featured-collections" className="w-full bg-white py-10 border-b border-neutral-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <Link
+            href="/collections"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900 text-white text-xs font-semibold uppercase tracking-wider hover:bg-black transition-colors"
+          >
+            Explore All Collections
+          </Link>
+        </div>
+      </section>
+    );
   }
 
   return (
