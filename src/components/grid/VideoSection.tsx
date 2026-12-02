@@ -23,14 +23,14 @@ const FACTORY_REELS = [
     title: "Precision Finishing",
     tag: "Reel 03",
     duration: "0:58",
-    image: "/images/footer-desk-chair.jpg",
+    image: "/images/catalog/doors/ufd25-royal-arch-main-gate.jpg",
     url: "https://www.facebook.com/share/v/1FKQHrWpy8/",
   },
   {
     title: "Client Delivery & Setup",
     tag: "Reel 04",
     duration: "0:39",
-    image: "/images/image.png",
+    image: "/images/catalog/benches/ufb29-steel-wood-table-bench-set.jpg",
     url: "https://www.facebook.com/share/r/1H2b9WDsbL/",
   },
 ];

@@ -652,7 +652,7 @@ export const FOOTER_PROMOTIONS = [
   {
     title: 'Exceptional Furniture For Work & Home',
     text: 'Unique Engineering & Furniture: Precision metal design & CNC laser cutting. Direct factory manufacturing ensures top-tier quality at unbeatable direct pricing.',
-    image: '/images/image.png'
+    image: '/images/cnc-wall-hanger.jpg'
   },
   {
     title: 'Precision CNC Laser Cutting',

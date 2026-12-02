@@ -13,49 +13,48 @@ import { Input } from "@/components/ui/input";
 
 const categories = [
     "All",
-    "Product Updates",
-    "Tutorials",
-    "Case Studies",
-    "Industry News",
-    "Best Practices"
+    "CNC Gates & Doors",
+    "Ceilings & Pergolas",
+    "Benches & Outdoor",
+    "Showroom & Racks"
 ];
 
 const articles = [
     {
-        title: "10 Ways to Optimize Your SaaS Business",
-        excerpt: "Learn the best practices for growing and optimizing your SaaS business in today's competitive market.",
-        author: "Sarah Johnson",
-        date: "Mar 15, 2024",
-        category: "Best Practices",
+        title: "Luxury CNC Laser-Cut Gates & Security Doors",
+        excerpt: "Discover how heavy-gauge steel and intricate floral or Islamic geometric CNC cutting elevate modern home entrances.",
+        author: "Unique Engineering & Furniture",
+        date: "Nov 2026",
+        category: "CNC Gates & Doors",
+        readTime: "4 min read",
+        image: "/images/catalog/doors/ufd25-royal-arch-main-gate.jpg"
+    },
+    {
+        title: "Architectural CNC Ceilings & Rooftop Pergolas",
+        excerpt: "Transform rooftops, patios, and interior false ceilings with weather-resistant powder-coated laser-cut steel panels.",
+        author: "Unique Engineering & Furniture",
+        date: "Nov 2026",
+        category: "Ceilings & Pergolas",
         readTime: "5 min read",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+        image: "/images/catalog/ceilings/ufr1-geometric-false-ceiling.jpg"
     },
     {
-        title: "The Future of Cloud Computing",
-        excerpt: "Explore the latest trends and innovations shaping the future of cloud computing and SaaS solutions.",
-        author: "Michael Chen",
-        date: "Mar 12, 2024",
-        category: "Industry News",
-        readTime: "8 min read",
-        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+        title: "Custom Steel-Wood Benches for Homes & Gardens",
+        excerpt: "Explore seasoned timber and powder-coated metal benches engineered for lasting comfort in gardens, rooftops, and cafes.",
+        author: "Unique Engineering & Furniture",
+        date: "Nov 2026",
+        category: "Benches & Outdoor",
+        readTime: "4 min read",
+        image: "/images/catalog/benches/ufb29-steel-wood-table-bench-set.jpg"
     },
     {
-        title: "Getting Started with SaaSify",
-        excerpt: "A comprehensive guide to help you get started with SaaSify and make the most of its features.",
-        author: "Emily Rodriguez",
-        date: "Mar 10, 2024",
-        category: "Tutorials",
-        readTime: "6 min read",
-        image: "https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
-    },
-    {
-        title: "How Company X Increased Revenue by 200%",
-        excerpt: "A detailed case study of how Company X leveraged SaaSify to achieve remarkable growth.",
-        author: "David Wilson",
-        date: "Mar 8, 2024",
-        category: "Case Studies",
-        readTime: "7 min read",
-        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+        title: "Modern Showroom Displays & Industrial Steel Racks",
+        excerpt: "From custom sneaker wall displays and superstore gondola racks to heavy-duty industrial cable trays built in North Badda.",
+        author: "Unique Engineering & Furniture",
+        date: "Nov 2026",
+        category: "Showroom & Racks",
+        readTime: "5 min read",
+        image: "/images/catalog/racks-and-desks/shoe-display-racks.jpg"
     }
 ];
 
@@ -63,8 +62,8 @@ export default function Blog() {
     return (
         <>
             <Seo 
-                title="Blog | SaaSify" 
-                description="Latest insights, tutorials, and updates from the SaaSify team." 
+                title="Design Journal | Unique Engineering & Furniture" 
+                description="Explore CNC laser-cut doors, custom steel-wood furniture, ceilings, and showroom installations from Unique Engineering & Furniture." 
             />
             
             <div className="min-h-screen bg-background">
@@ -78,14 +77,14 @@ export default function Blog() {
                                 transition={{ duration: 0.5 }}
                             >
                                 <Text 
-                                    label="Blog" 
+                                    label="Design Journal" 
                                     className="text-4xl md:text-5xl font-bold text-primary mb-6" 
                                 />
                                 <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                                    Latest Insights & Updates
+                                    Craftsmanship &amp; Project Highlights
                                 </h1>
                                 <p className="text-xl text-muted-foreground">
-                                    Stay up to date with the latest news, tutorials, and best practices in the SaaS industry.
+                                    Explore custom CNC metal cutting, architectural gates, ceilings, and steel-wood furniture crafted at our Dhaka workshop.
                                 </p>
                             </motion.div>
                         </div>
