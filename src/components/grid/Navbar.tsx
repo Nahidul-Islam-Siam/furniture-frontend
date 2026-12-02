@@ -432,10 +432,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               ];
         const dynamicCards: [MegaMenuCard, MegaMenuCard, MegaMenuCard, MegaMenuCard] = [
           dbCategories[0]
-            ? { title: dbCategories[0].name, href: `/collections/${dbCategories[0].slug}`, image: dbCategories[0].image || "/images/hero-banner.jpg" }
+            ? { title: dbCategories[0].name, href: `/collections/${dbCategories[0].slug}`, image: dbCategories[0].image || "/images/cnc-wall-hanger.jpg" }
             : menu.cards[0],
           dbCategories[1]
-            ? { title: dbCategories[1].name, href: `/collections/${dbCategories[1].slug}`, image: dbCategories[1].image || "/images/footer-desk-chair.jpg" }
+            ? { title: dbCategories[1].name, href: `/collections/${dbCategories[1].slug}`, image: dbCategories[1].image || "/images/cnc-wall-shelf.jpg" }
             : menu.cards[1],
           dbCategories[2]
             ? { title: dbCategories[2].name, href: `/collections/${dbCategories[2].slug}`, image: dbCategories[2].image || "/images/image.png" }

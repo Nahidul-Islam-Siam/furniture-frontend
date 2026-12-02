@@ -86,8 +86,8 @@ const getColorHex = (name: string): string => {
   return "#475569";
 };
 
-const FALLBACK_IMAGE = "/images/hero-banner.jpg";
-const LIFESTYLE_QUALITY_IMAGE = "/images/image.png";
+const FALLBACK_IMAGE = "/images/image.png";
+const LIFESTYLE_QUALITY_IMAGE = "/images/catalog/racks-and-desks/steel-wood-study-desk.jpg";
 
 function slugifyTitle(text: string): string {
   return text
@@ -1268,8 +1268,8 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
       <section className="relative w-full min-h-[360px] sm:min-h-[440px] flex items-center overflow-hidden bg-stone-100 border-y border-stone-200/70">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/hero-banner.jpg"
-          alt="21st century modern ergonomic workspace"
+          src="/images/catalog/ceilings/ufr3-rooftop-leaf-pergola.jpg"
+          alt="21st century modern CNC architectural fabrication"
           loading="lazy"
           onError={(e) => {
             e.currentTarget.src = FALLBACK_IMAGE;

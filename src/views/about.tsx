@@ -35,8 +35,8 @@ export default function About() {
           </div>
           <div className="rounded-2xl overflow-hidden shadow-lg border border-neutral-100 aspect-[4/3]">
             <img
-              src="https://99grid.com/cdn/shop/files/unnamed_600x.jpg?v=1652694957"
-              alt="Unique Engineering & Furniture Factory"
+              src="/images/catalog/team/uef-family-banner.jpg"
+              alt="Unique Engineering & Furniture Team"
               className="w-full h-full object-cover"
             />
           </div>
