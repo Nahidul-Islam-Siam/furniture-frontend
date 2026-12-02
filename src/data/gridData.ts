@@ -607,7 +607,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: 'Uttara, Dhaka',
     quote: 'Ordered a CNC laser-cut steel main gate and interior partition from Unique Engineering & Furniture. Heavy gauge finishing and exact measurements.',
     rating: 5,
-    avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Tariqul%20Islam'
+    avatar: '/images/reviews/reviewer-1.jpg'
   },
   {
     name: 'Mahmudul Hasan',
@@ -615,15 +615,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: 'Gulshan, Dhaka',
     quote: 'Furnished our entire office with custom steel-wood workstations and ergonomic chairs. Unique Engineering delivered on time with neat installation.',
     rating: 5,
-    avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Mahmudul%20Hasan'
-  },
-  {
-    name: 'Farhana Yasmin',
-    role: 'Interior Designer',
-    company: 'Banani, Dhaka',
-    quote: 'Their powder-coated metal frames and seasoned timber tops are built to last. Really pleased with the after-sales support and factory-direct pricing.',
-    rating: 5,
-    avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Farhana%20Yasmin'
+    avatar: '/images/reviews/reviewer-2.jpg'
   },
   {
     name: 'Rakibul Ahsan',
@@ -631,15 +623,15 @@ export const TESTIMONIALS: Testimonial[] = [
     company: 'Dhanmondi, Dhaka',
     quote: 'Great craftsmanship and fast delivery! Custom sizing for our studio tables came out even better than the 3D render.',
     rating: 5,
-    avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Rakibul%20Ahsan'
+    avatar: '/images/reviews/reviewer-3.jpg'
   },
   {
-    name: 'Sadia Afrin',
+    name: 'Nayeem Chowdhury',
     role: 'Business Owner',
-    company: 'Mirpur, Dhaka',
-    quote: 'Unique Engineering & Furniture will always be our first choice for custom steel furniture and security doors.',
+    company: 'Banani, Dhaka',
+    quote: 'Unique Engineering & Furniture will always be our first choice for custom steel furniture, heavy-duty frames, and security doors.',
     rating: 5,
-    avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Sadia%20Afrin'
+    avatar: '/images/reviews/reviewer-4.jpg'
   }
 ];
 
