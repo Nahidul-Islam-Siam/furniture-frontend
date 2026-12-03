@@ -12,6 +12,7 @@ export interface Product {
   description: string;
   features?: string[];
   inStock: boolean;
+  stock?: number;
   isFreeDelivery?: boolean;
   deliveryInsideDhaka?: number;
   deliverySuburbs?: number;
