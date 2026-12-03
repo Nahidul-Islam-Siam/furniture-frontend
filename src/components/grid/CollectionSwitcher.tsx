@@ -15,7 +15,7 @@ export const CollectionSwitcher = () => {
   const [hoveredProductId, setHoveredProductId] = useState<string | null>(null);
 
   const { data: catRes } = useGetCategoriesQuery();
-  const { data: prodRes, isLoading } = useGetProductsQuery({ limit: 50 });
+  const { data: prodRes, isLoading } = useGetProductsQuery({ limit: 100 });
 
   const dbCategories = useMemo(
     () => (catRes?.data || []).filter((c: any) => c.isActive !== false && !c.parentCategory),
@@ -36,7 +36,7 @@ export const CollectionSwitcher = () => {
         return catObj?.slug === c.slug || catObj?.name?.toLowerCase() === c.name.toLowerCase();
       })
     );
-    return withFeatured.slice(0, 5).map((c) => ({
+    return withFeatured.map((c) => ({
       slug: c.slug,
       name: c.name,
     }));
