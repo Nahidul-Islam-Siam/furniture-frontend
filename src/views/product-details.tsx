@@ -532,6 +532,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
       description: product.description,
       features: product.features,
       inStock: product.inStock,
+      stock: product.stockCount ?? undefined,
       isFreeDelivery: product.isFreeDelivery,
       deliveryInsideDhaka: product.deliveryInsideDhaka,
       deliverySuburbs: product.deliverySuburbs,
@@ -561,7 +562,15 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
     ]);
 
     const backendItems = relatedData?.data || [];
-    for (const item of backendItems) {
+    const sortedBackend = [...backendItems].sort((a, b) => {
+      const aCat = typeof a.category === "object" ? a.category?.slug : String(a.category || "");
+      const bCat = typeof b.category === "object" ? b.category?.slug : String(b.category || "");
+      const aMatch = aCat === product.categorySlug ? 1 : 0;
+      const bMatch = bCat === product.categorySlug ? 1 : 0;
+      return bMatch - aMatch;
+    });
+
+    for (const item of sortedBackend) {
       if (collected.length >= 5) break;
       const itemSlug = item.slug || item._id;
       if (
@@ -585,41 +594,6 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
             ? item.discountPrice
             : undefined,
         primaryImage: item.images?.[0] || FALLBACK_IMAGE,
-      });
-    }
-
-    const categoryPeers = ALL_PRODUCTS.filter(
-      (p) =>
-        p.category.toLowerCase() === product.categorySlug ||
-        product.categoryName.toLowerCase().includes(p.category.toLowerCase())
-    );
-    const orderedStatic = [
-      ...categoryPeers,
-      ...ALL_PRODUCTS.filter((p) => !categoryPeers.includes(p)),
-    ];
-
-    for (const item of orderedStatic) {
-      if (collected.length >= 5) break;
-      const itemSlug = extractSlugFromLink(item.link, item.id);
-      if (
-        seenKeys.has(item.id.toLowerCase()) ||
-        seenKeys.has(itemSlug.toLowerCase()) ||
-        seenKeys.has(item.title.toLowerCase())
-      ) {
-        continue;
-      }
-      seenKeys.add(item.id.toLowerCase());
-      seenKeys.add(itemSlug.toLowerCase());
-      seenKeys.add(item.title.toLowerCase());
-
-      collected.push({
-        id: item.id,
-        slug: itemSlug,
-        name: item.title,
-        price: item.priceNumber,
-        compareAtPrice: parsePriceNumber(item.originalPrice),
-        primaryImage: item.images[0] || FALLBACK_IMAGE,
-        badge: item.tag,
       });
     }
 
@@ -1050,9 +1024,19 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                   </span>
                   <button
                     type="button"
-                    onClick={() => setQuantity((q) => q + 1)}
+                    onClick={() =>
+                      setQuantity((q) =>
+                        product.stockCount !== null && product.stockCount > 0
+                          ? Math.min(product.stockCount, q + 1)
+                          : q + 1
+                      )
+                    }
+                    disabled={
+                      !product.inStock ||
+                      (product.stockCount !== null && quantity >= product.stockCount)
+                    }
                     aria-label="Increase quantity"
-                    className="h-full w-9 flex items-center justify-center text-neutral-700 hover:bg-stone-100 cursor-pointer transition-colors"
+                    className="h-full w-9 flex items-center justify-center text-neutral-700 hover:bg-stone-100 cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -1062,15 +1046,17 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className="w-full h-12 border border-neutral-900 bg-white text-neutral-900 hover:bg-neutral-50 text-sm font-semibold tracking-wide cursor-pointer transition-colors"
+                disabled={!product.inStock || product.stockCount === 0}
+                className="w-full h-12 border border-neutral-900 bg-white text-neutral-900 hover:bg-neutral-50 text-sm font-semibold tracking-wide cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Add to cart
+                {!product.inStock || product.stockCount === 0 ? "Out of stock" : "Add to cart"}
               </button>
 
               <button
                 type="button"
                 onClick={handleBuyNow}
-                className="w-full h-12 bg-[#1a1a1a] hover:bg-black text-white text-sm font-semibold tracking-wide cursor-pointer transition-colors"
+                disabled={!product.inStock || product.stockCount === 0}
+                className="w-full h-12 bg-[#1a1a1a] hover:bg-black text-white text-sm font-semibold tracking-wide cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Buy it now
               </button>

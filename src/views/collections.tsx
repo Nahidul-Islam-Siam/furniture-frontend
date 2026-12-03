@@ -117,6 +117,7 @@ export default function Collections() {
           rating: p.rating || 5,
           description: p.description,
           inStock: p.isAvailable ?? (p.stock > 0),
+          stock: typeof p.stock === 'number' ? p.stock : undefined,
           tag: p.isFeatured ? 'Featured' : undefined,
           isFreeDelivery: p.isFreeDelivery,
         } as Product & { categoryId?: string; categorySlug?: string; subCategoryId?: string; subCategorySlug?: string };

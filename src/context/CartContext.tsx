@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import { toast } from 'sonner';
 import { Product } from '../data/gridData';
 
 export interface CartItem {
@@ -57,12 +58,33 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [cart]);
 
   const addToCart = (product: Product, quantity = 1) => {
+    const maxStock = typeof product.stock === 'number' ? product.stock : undefined;
+    if (!product.inStock || maxStock === 0) {
+      toast.error('This product is currently out of stock.');
+      return;
+    }
+
+    const existingItem = cart.find((item) => item.product.id === product.id);
+    const currentQty = existingItem ? existingItem.quantity : 0;
+
+    if (maxStock !== undefined && currentQty >= maxStock) {
+      toast.error(`Maximum available stock (${maxStock}) already in cart.`);
+      setIsCartOpen(true);
+      return;
+    }
+
+    const desiredQty = currentQty + quantity;
+    const clampedTotal = maxStock !== undefined ? Math.min(maxStock, desiredQty) : desiredQty;
+    if (maxStock !== undefined && desiredQty > maxStock) {
+      toast.error(`Only ${maxStock} item(s) available in stock.`);
+    }
+
     setCart((prev) => {
       const existing = prev.find((item) => item.product.id === product.id);
       if (existing) {
         return prev.map((item) =>
           item.product.id === product.id
-            ? { ...item, quantity: item.quantity + quantity, selected: true }
+            ? { ...item, product: { ...item.product, stock: product.stock }, quantity: clampedTotal, selected: true }
             : item
         );
       }
@@ -71,7 +93,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         {
           id: `${product.id}-${Date.now()}`,
           product,
-          quantity,
+          quantity: clampedTotal,
           selected: true,
         },
       ];
@@ -80,6 +102,17 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const buyNow = (product: Product, quantity = 1) => {
+    const maxStock = typeof product.stock === 'number' ? product.stock : undefined;
+    if (!product.inStock || maxStock === 0) {
+      toast.error('This product is currently out of stock.');
+      return;
+    }
+
+    const clampedQty = maxStock !== undefined ? Math.min(maxStock, quantity) : quantity;
+    if (maxStock !== undefined && quantity > maxStock) {
+      toast.error(`Only ${maxStock} item(s) available in stock.`);
+    }
+
     setCart((prev) => {
       // Unselect all existing items
       const unselected = prev.map((item) => ({ ...item, selected: false }));
@@ -88,7 +121,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (existingIndex > -1) {
         unselected[existingIndex] = {
           ...unselected[existingIndex],
-          quantity,
+          product: { ...unselected[existingIndex].product, stock: product.stock },
+          quantity: clampedQty,
           selected: true,
         };
         return unselected;
@@ -99,7 +133,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         {
           id: `${product.id}-${Date.now()}`,
           product,
-          quantity,
+          quantity: clampedQty,
           selected: true,
         },
       ];
@@ -115,9 +149,15 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       removeFromCart(productId);
       return;
     }
+    const targetItem = cart.find((item) => item.product.id === productId);
+    const maxStock = typeof targetItem?.product.stock === 'number' ? targetItem.product.stock : undefined;
+    const clampedQty = maxStock !== undefined ? Math.min(maxStock, quantity) : quantity;
+    if (maxStock !== undefined && quantity > maxStock) {
+      toast.error(`Only ${maxStock} item(s) available in stock.`);
+    }
     setCart((prev) =>
       prev.map((item) =>
-        item.product.id === productId ? { ...item, quantity } : item
+        item.product.id === productId ? { ...item, quantity: clampedQty } : item
       )
     );
   };

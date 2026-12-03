@@ -36,12 +36,7 @@ import {
 import { useGetUserQuery } from "@/redux/service/profileData";
 import { useLogoutMutation } from "@/redux/service/auth/authApi";
 import { useGetCategoriesQuery } from "@/redux/service/categoryApi";
-import {
-  CATEGORIES,
-  CHAIR_PRODUCTS,
-  TABLE_PRODUCTS,
-  FOOTER_PROMOTIONS,
-} from "@/data/gridData";
+import { FOOTER_PROMOTIONS } from "@/data/gridData";
 
 interface NavbarProps {
   onOpenSearch: () => void;
@@ -55,45 +50,37 @@ interface MobileCategoryGroup {
 
 const MOBILE_CATEGORIES: MobileCategoryGroup[] = [
   {
-    label: "New & Featured",
+    label: "Featured",
     subItems: [
       { label: "All Collections", href: "/collections", tag: "Catalog" },
-      { label: "CNC Laser Cut Desks", href: "/collections/table" },
-      { label: "Ergonomic Seating", href: "/collections/chair" },
-      { label: "Metal Racks & Storage", href: "/collections/storage" },
+      { label: "Luxury CNC Gates & Doors", href: "/collections/door" },
+      { label: "CNC Metal Benches", href: "/collections" },
+      { label: "Wall Shelves & Hangers", href: "/collections" },
     ],
   },
   {
-    label: "Desks & Workstations",
+    label: "Doors & Gates",
     subItems: [
-      { label: "All Tables & Desks", href: "/collections/table" },
-      { label: "Gaming & Dual-Setup Desks", href: "/collections/table" },
-      { label: "Executive Office Tables", href: "/collections/table" },
-      { label: "Custom Size Desk Quote", href: "/contact", tag: "Bespoke" },
+      { label: "Royal CNC Main Gates", href: "/collections/door" },
+      { label: "Security Metal Doors", href: "/collections/door" },
+      { label: "Custom Door Sizing", href: "/contact", tag: "Bespoke" },
     ],
   },
   {
-    label: "Ergonomic Chairs",
+    label: "Benches & Desks",
     subItems: [
-      { label: "All Seating", href: "/collections/chair" },
-      { label: "Pro Ergonomic Mesh", href: "/collections/chair" },
-      { label: "Studio & Task Chairs", href: "/collections/chair" },
+      { label: "Garden & Patio Benches", href: "/collections" },
+      { label: "Steel-Wood Table Sets", href: "/collections" },
+      { label: "Study & Computer Desks", href: "/collections" },
     ],
   },
   {
-    label: "Storage & Steel Racks",
+    label: "CNC & Racks",
     subItems: [
-      { label: "All Storage Systems", href: "/collections/storage" },
-      { label: "Slotted Metal Racks", href: "/collections/storage" },
-      { label: "Credenzas & Organizers", href: "/collections/storage" },
-    ],
-  },
-  {
-    label: "CNC Laser Fabrication",
-    subItems: [
-      { label: "Custom Laser-Cut Gates & Panels", href: "/contact" },
-      { label: "Electrical Panel Enclosures", href: "/contact" },
-      { label: "Grid Studio & Corporate Projects", href: "/pages/grid-studio" },
+      { label: "CNC Ceilings & Pergolas", href: "/collections" },
+      { label: "Staircase Railings", href: "/collections" },
+      { label: "Shoe & Showroom Displays", href: "/collections" },
+      { label: "Industrial Cable Trays", href: "/collections" },
     ],
   },
   {
@@ -134,192 +121,185 @@ const DESKTOP_MEGA_MENUS: DesktopMegaMenu[] = [
       {
         heading: "Categories",
         links: [
-          { label: "Ergonomic Chairs", href: "/collections/chair" },
-          { label: "Desks & Tables", href: "/collections/table" },
-          { label: "Storage & Racks", href: "/collections/storage" },
-          { label: "Lounge Sofas", href: "/collections/sofa" },
-          { label: "Custom CNC Steel", href: "/contact" },
+          { label: "Luxury CNC Gates & Doors", href: "/collections/door" },
+          { label: "CNC Metal Benches", href: "/collections" },
+          { label: "Ceilings & Pergolas", href: "/collections" },
+          { label: "Staircase Railings", href: "/collections" },
+          { label: "Showroom & Wall Racks", href: "/collections" },
           { label: "Shop All", href: "/collections", emphasize: true },
         ],
       },
       {
-        heading: "Curated Series",
+        heading: "Services",
         links: [
-          { label: "Motorized Standing", href: "/collections/table" },
-          { label: "Executive Seating", href: "/collections/chair" },
-          { label: "Studio & Corporate", href: "/pages/grid-studio" },
-          { label: "Shegun Solid Wood", href: "/products/grid-teakwood-table" },
+          { label: "Custom CNC Fabrication", href: "/contact" },
+          { label: "About Our Workshop", href: "/about" },
+          { label: "Design Journal", href: "/blog" },
           { label: "5-Year Warranty", href: "/warranty" },
         ],
       },
     ],
     cards: [
       {
-        title: "All Desks & Tables",
-        href: "/collections/table",
-        image: CATEGORIES[1].image,
+        title: "Royal CNC Gates",
+        href: "/collections/door",
+        image: "/images/catalog/doors/ufd25-royal-arch-main-gate.jpg",
       },
       {
-        title: "Ergonomic Seating",
-        href: "/collections/chair",
-        image: CHAIR_PRODUCTS[0].images[0],
+        title: "Steel-Wood Benches",
+        href: "/collections",
+        image: "/images/catalog/benches/ufb29-steel-wood-table-bench-set.jpg",
       },
       {
-        title: "Modular Storage",
-        href: "/collections/storage",
-        image: CATEGORIES[3].image,
+        title: "CNC False Ceilings",
+        href: "/collections",
+        image: "/images/catalog/ceilings/ufr1-geometric-false-ceiling.jpg",
       },
       {
-        title: "Precision CNC Metal",
-        href: "/pages/grid-studio",
-        image: FOOTER_PROMOTIONS[1].image,
+        title: "Wall Shelves & Hooks",
+        href: "/collections",
+        image: "/images/cnc-wall-shelf.jpg",
       },
     ],
   },
   {
-    key: "desks",
-    label: "Desks",
-    href: "/collections/table",
+    key: "doors-gates",
+    label: "Doors & Gates",
+    href: "/collections/door",
     columns: [
       {
-        heading: "By Model",
+        heading: "CNC Doors & Gates",
         links: [
-          { label: "Elevating L-Shape Pro", href: "/products/grid-elevating-l-shape-table" },
-          { label: "Dual Motor Standing", href: "/products/grid-elevating-desk-pro" },
-          { label: "Single Motor Standing", href: "/products/grid-elevating-desk" },
-          { label: "Supreme Conference", href: "/products/grid" },
-          { label: "Quad Desk Pro", href: "/products/grid-quad-desk-pro" },
-          { label: "Shop All Desks", href: "/collections/table", emphasize: true },
+          { label: "Royal Arch Main Gates", href: "/collections/door" },
+          { label: "Gold & Black Security Doors", href: "/collections/door" },
+          { label: "Floral Laser-Cut Doors", href: "/collections/door" },
+          { label: "Geometric Partition Doors", href: "/collections/door" },
+          { label: "Shop All Doors", href: "/collections/door", emphasize: true },
         ],
       },
       {
-        heading: "Workspaces",
+        heading: "Specifications",
         links: [
-          { label: "Creator & Coding Studio", href: "/products/grid-taskmaster-table" },
-          { label: "Corner L-Layouts", href: "/products/grid-indie-desk-l-shape" },
-          { label: "Solid Shegun Top", href: "/products/grid-solid-shegun-wooden-table-top" },
-          { label: "Teakwood Industrial", href: "/products/grid-teakwood-table" },
+          { label: "Heavy-Gauge MS Steel", href: "/about" },
+          { label: "Powder Coated Finish", href: "/about" },
           { label: "Custom Size Quote", href: "/contact" },
+          { label: "5-Year Warranty", href: "/warranty" },
         ],
       },
     ],
     cards: [
       {
-        title: "Elevating L-Shape Pro",
-        href: "/products/grid-elevating-l-shape-table",
-        image: TABLE_PRODUCTS[0].images[0],
+        title: "Royal Arch Main Gate",
+        href: "/collections/door",
+        image: "/images/catalog/doors/ufd25-royal-arch-main-gate.jpg",
       },
       {
-        title: "Dual Motor Standing",
-        href: "/products/grid-elevating-desk-pro",
-        image: TABLE_PRODUCTS[1].images[0],
+        title: "Champagne Floral Door",
+        href: "/collections/door",
+        image: "/images/catalog/doors/ufd26-champagne-floral-door.jpg",
       },
       {
-        title: "Taskmaster Studio",
-        href: "/products/grid-taskmaster-table",
-        image: TABLE_PRODUCTS[5].images[0],
+        title: "Arched Double Gate",
+        href: "/collections/door",
+        image: "/images/catalog/doors/ufd22-arched-black-door.jpg",
       },
       {
-        title: "Solid Shegun Wood",
-        href: "/products/grid-solid-shegun-wooden-table-top",
-        image: TABLE_PRODUCTS[11].images[0],
-      },
-    ],
-  },
-  {
-    key: "chairs",
-    label: "Chairs",
-    href: "/collections/chair",
-    columns: [
-      {
-        heading: "Categories",
-        links: [
-          { label: "All Office Seating", href: "/collections/chair" },
-          { label: "Executive High-Back", href: "/products/grid-grand-master-chair" },
-          { label: "Ergonomic Mesh", href: "/products/grid-ergofit-chair" },
-          { label: "Split-Lumbar Posture", href: "/products/grid-spine-chair" },
-          { label: "Compact Task Chairs", href: "/products/grid-swift-pro-chair" },
-          { label: "Shop All Chairs", href: "/collections/chair", emphasize: true },
-        ],
-      },
-      {
-        heading: "Engineering Line",
-        links: [
-          { label: "Steelcase Leap Series", href: "/products/grid-x-steelcase-leap" },
-          { label: "Haworth Fern Mesh", href: "/products/grid-x-haworth-fern" },
-          { label: "Personality Plus", href: "/products/grid-x-steelcase-personality-plus" },
-          { label: "5-Year Servicing", href: "/warranty" },
-        ],
-      },
-    ],
-    cards: [
-      {
-        title: "Steelcase Leap",
-        href: "/products/grid-x-steelcase-leap",
-        image: CHAIR_PRODUCTS[0].images[0],
-      },
-      {
-        title: "Haworth Fern",
-        href: "/products/grid-x-haworth-fern",
-        image: CHAIR_PRODUCTS[2].images[0],
-      },
-      {
-        title: "ErgoFit 12-Hour",
-        href: "/products/grid-ergofit-chair",
-        image: CHAIR_PRODUCTS[7].images[0],
-      },
-      {
-        title: "Split Spine Series",
-        href: "/products/grid-spine-chair",
-        image: CHAIR_PRODUCTS[14].images[0],
+        title: "Gold & Black Interior Door",
+        href: "/collections/door",
+        image: "/images/catalog/doors/ufd23-gold-black-interior-door.jpg",
       },
     ],
   },
   {
-    key: "storage-cnc",
-    label: "Storage & CNC",
-    href: "/collections/storage",
+    key: "benches-desks",
+    label: "Benches & Desks",
+    href: "/collections",
     columns: [
       {
-        heading: "Systems & Metalwork",
+        heading: "Benches & Seating",
         links: [
-          { label: "Metal Storage Systems", href: "/collections/storage" },
-          { label: "Slotted Steel Racks", href: "/collections/storage" },
-          { label: "Credenzas & Cabinets", href: "/collections/storage" },
-          { label: "Laser-Cut Gates & Panels", href: "/contact" },
-          { label: "Electrical Enclosures", href: "/contact" },
+          { label: "Steel-Wood Table Sets", href: "/collections" },
+          { label: "Floral Patio Benches", href: "/collections" },
+          { label: "Geometric Lattice Benches", href: "/collections" },
+          { label: "Custom Engraved Benches", href: "/collections" },
+          { label: "Study & Computer Desks", href: "/collections" },
         ],
       },
       {
-        heading: "Factory Services",
+        heading: "Custom Orders",
         links: [
-          { label: "Grid Studio Fit-Outs", href: "/pages/grid-studio" },
-          { label: "Custom CAD Drawings", href: "/contact" },
+          { label: "Home, Cafe & Garden", href: "/collections" },
+          { label: "Custom Dimension Quote", href: "/contact" },
           { label: "Nationwide Delivery", href: "/warranty" },
+        ],
+      },
+    ],
+    cards: [
+      {
+        title: "Table & 2-Bench Set",
+        href: "/collections",
+        image: "/images/catalog/benches/ufb29-steel-wood-table-bench-set.jpg",
+      },
+      {
+        title: "Floral Patio Bench",
+        href: "/collections",
+        image: "/images/catalog/benches/ufb31-floral-patio-bench.jpg",
+      },
+      {
+        title: "Lattice Porch Bench",
+        href: "/collections",
+        image: "/images/catalog/benches/ufb33-lattice-porch-bench.jpg",
+      },
+      {
+        title: "Steel-Wood Study Desk",
+        href: "/collections",
+        image: "/images/catalog/racks-and-desks/steel-wood-study-desk.jpg",
+      },
+    ],
+  },
+  {
+    key: "cnc-racks",
+    label: "CNC & Racks",
+    href: "/collections",
+    columns: [
+      {
+        heading: "Architectural & Decor",
+        links: [
+          { label: "CNC Ceilings & Pergolas", href: "/collections" },
+          { label: "Staircase Railings", href: "/collections" },
+          { label: "Wall Shelves & Hangers", href: "/collections" },
+        ],
+      },
+      {
+        heading: "Showroom & Industrial",
+        links: [
+          { label: "Shoe Display Racks", href: "/collections" },
+          { label: "Superstore Gondola Racks", href: "/collections" },
+          { label: "Industrial Cable Trays", href: "/collections" },
           { label: "Request Quote", href: "/contact", emphasize: true },
         ],
       },
     ],
     cards: [
       {
-        title: "Modern Credenzas",
-        href: "/collections/storage",
-        image: CATEGORIES[3].image,
+        title: "Rooftop Leaf Pergola",
+        href: "/collections",
+        image: "/images/catalog/ceilings/ufr3-rooftop-leaf-pergola.jpg",
       },
       {
-        title: "CNC Laser Fabrication",
-        href: "/pages/grid-studio",
-        image: FOOTER_PROMOTIONS[1].image,
+        title: "CNC Staircase Railing",
+        href: "/collections",
+        image: "/images/catalog/railings/leaf-palm-stair-railing.jpg",
       },
       {
-        title: "Factory Workstations",
-        href: "/collections/table",
-        image: FOOTER_PROMOTIONS[0].image,
+        title: "Showroom Shoe Displays",
+        href: "/collections",
+        image: "/images/catalog/racks-and-desks/shoe-display-racks.jpg",
       },
       {
-        title: "Custom Sizing & Delivery",
-        href: "/contact",
-        image: FOOTER_PROMOTIONS[2].image,
+        title: "CNC Wall Hangers",
+        href: "/collections",
+        image: "/images/cnc-wall-hanger.jpg",
       },
     ],
   },

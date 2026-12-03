@@ -23,34 +23,38 @@ export const CollectionSwitcher = () => {
   );
 
   const dbProducts: IProductItem[] = useMemo(() => prodRes?.data || [], [prodRes]);
+  const featuredProducts: IProductItem[] = useMemo(
+    () => dbProducts.filter((p) => p.isFeatured === true),
+    [dbProducts]
+  );
 
-  // Build dynamic tabs from categories that exist in DB
+  // Build dynamic tabs from categories that have at least one Featured product
   const tabs = useMemo(() => {
-    return dbCategories.slice(0, 5).map((c) => ({
+    const withFeatured = dbCategories.filter((c) =>
+      featuredProducts.some((p) => {
+        const catObj = typeof p.category === "object" ? p.category : null;
+        return catObj?.slug === c.slug || catObj?.name?.toLowerCase() === c.name.toLowerCase();
+      })
+    );
+    return withFeatured.slice(0, 5).map((c) => ({
       slug: c.slug,
       name: c.name,
     }));
-  }, [dbCategories]);
+  }, [dbCategories, featuredProducts]);
 
   const [activeSlug, setActiveSlug] = useState<string>("");
 
-  // Default to first category that actually has products, or first tab
+  // Default to first tab with featured products
   useEffect(() => {
-    if (!activeSlug && tabs.length > 0) {
-      const withProducts = tabs.find((t) =>
-        dbProducts.some((p) => {
-          const catObj = typeof p.category === "object" ? p.category : null;
-          return catObj?.slug === t.slug || catObj?.name?.toLowerCase() === t.name.toLowerCase();
-        })
-      );
-      setActiveSlug(withProducts ? withProducts.slug : tabs[0].slug);
+    if (tabs.length > 0 && !tabs.some((t) => t.slug === activeSlug)) {
+      setActiveSlug(tabs[0].slug);
     }
-  }, [tabs, dbProducts, activeSlug]);
+  }, [tabs, activeSlug]);
 
   const activeTabObj = tabs.find((t) => t.slug === activeSlug) || tabs[0];
 
   const mappedProducts: Product[] = useMemo(() => {
-    const filtered = dbProducts.filter((p) => {
+    const filtered = featuredProducts.filter((p) => {
       if (!activeTabObj) return true;
       const catObj = typeof p.category === "object" ? p.category : null;
       if (catObj) {
@@ -62,7 +66,7 @@ export const CollectionSwitcher = () => {
       return String(p.category) === activeTabObj.slug;
     });
 
-    const listToMap = filtered.length > 0 ? filtered.slice(0, 10) : dbProducts.slice(0, 10);
+    const listToMap = filtered.slice(0, 10);
 
     return listToMap.map((p) => {
       const catObj = typeof p.category === "object" ? p.category : null;
@@ -91,6 +95,7 @@ export const CollectionSwitcher = () => {
         rating: p.rating || 5,
         description: p.shortDesc || p.description || "",
         inStock: p.stock > 0,
+        stock: typeof p.stock === "number" ? p.stock : undefined,
         isFreeDelivery: p.isFreeDelivery,
         deliveryInsideDhaka: p.deliveryInsideDhaka,
         deliverySuburbs: p.deliverySuburbs,
@@ -110,35 +115,28 @@ export const CollectionSwitcher = () => {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.8, ease: [0.26, 0.54, 0.32, 1] }}
-          className="text-center mb-12 sm:mb-16"
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.7, ease: [0.26, 0.54, 0.32, 1] }}
+          className="text-center mb-8 sm:mb-12"
         >
-          <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-neutral-400 mb-3">
+          <p className="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-3">
             Featured Collections
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-12">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-w-4xl mx-auto">
             {tabs.map((tab) => {
               const isActive = activeTabObj?.slug === tab.slug;
               return (
                 <button
                   key={tab.slug}
                   onClick={() => setActiveSlug(tab.slug)}
-                  className={`font-heading text-xl sm:text-3xl md:text-4xl font-bold tracking-tight pb-3 transition-colors relative ${
+                  className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-tight transition-all duration-200 border cursor-pointer ${
                     isActive
-                      ? "text-neutral-900"
-                      : "text-neutral-400 hover:text-neutral-700"
+                      ? "bg-neutral-900 text-white border-neutral-900 shadow-sm"
+                      : "bg-neutral-50 text-neutral-600 border-neutral-200 hover:border-neutral-400 hover:text-neutral-900"
                   }`}
                 >
                   {tab.name}
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeTabUnderline"
-                      className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-neutral-900 rounded-full"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
                 </button>
               );
             })}

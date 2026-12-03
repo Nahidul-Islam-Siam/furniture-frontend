@@ -54,13 +54,13 @@ export default function GridStudioPage() {
         name: formData.name.trim(),
         email: formData.email.trim(),
         phone: formData.phone.trim(),
-        subject: `GRID Studio Consultation Request - ${formData.company || formData.name}`,
+        subject: `UEF Custom Studio Consultation Request - ${formData.company || formData.name}`,
         message: `Project Type: ${formData.spaceType}\nFloor Area: ${formData.area}\nCompany: ${formData.company}\nDetails: ${formData.message}`,
       };
 
       await addContact(payload).unwrap();
       toast.success(
-        "Thank you! Your GRID Studio design consultation request has been received. Our team will contact you within 24 hours."
+        "Thank you! Your Unique Engineering & Furniture consultation request has been received. Our team will contact you within 24 hours."
       );
       setFormData({
         name: "",
@@ -97,7 +97,7 @@ export default function GridStudioPage() {
             Home
           </Link>
           <ChevronRight className="w-3 h-3 text-neutral-400" />
-          <span className="text-neutral-900 font-semibold">GRID Studio</span>
+          <span className="text-neutral-900 font-semibold">UEF Custom Studio</span>
         </div>
       </div>
 
@@ -109,7 +109,7 @@ export default function GridStudioPage() {
         <div className="relative max-w-5xl mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-semibold tracking-wide text-[#e07548]">
             <Sparkles className="w-3.5 h-3.5" />
-            GRID STUDIO • INTERIOR & WORKSPACE DESIGN
+            UNIQUE ENGINEERING &amp; FURNITURE • CNC &amp; CUSTOM STUDIO
           </div>
 
           <h1 className="font-heading font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.08] text-white">
@@ -254,7 +254,7 @@ export default function GridStudioPage() {
               </h3>
               <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-light">
                 Visualize before you build. We translate your room dimensions, photos,
-                or CAD drawings into photorealistic 3D models populated with real GRID
+                or CAD drawings into 3D previews featuring custom Unique Engineering &amp; Furniture CNC gates, ceilings, and steel-wood pieces.
                 furniture, lighting, and textures.
               </p>
             </div>
@@ -302,7 +302,7 @@ export default function GridStudioPage() {
                 Fit-Out & Execution Excellence
               </h3>
               <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-light">
-                End-to-end execution managed on-site by dedicated GRID project engineers.
+                End-to-end execution managed on-site by dedicated Unique Engineering &amp; Furniture engineers.
                 Zero disruption, on-time delivery, white-glove assembly, and clean handovers.
               </p>
             </div>
@@ -468,7 +468,7 @@ export default function GridStudioPage() {
             </h3>
             <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-light">
               Final ergonomic adjustments, team orientation, and lifetime access to
-              GRID&apos;s warranty, maintenance, and upgrade network.
+              Unique Engineering &amp; Furniture&apos;s warranty, maintenance, and upgrade network.
             </p>
           </div>
         </div>
@@ -483,11 +483,10 @@ export default function GridStudioPage() {
                 Experience in Person
               </span>
               <h2 className="font-heading font-black text-2xl sm:text-3xl md:text-4xl text-white">
-                Visit the GRID Studio Display Center
+                Visit Our North Badda Workshop &amp; Showroom
               </h2>
               <p className="text-sm text-neutral-400 font-light max-w-xl leading-relaxed">
-                Experience our elevating desk series, test authentic Steelcase ergonomic
-                chairs, and examine custom wood species in person at our flagship Banani showroom.
+                Inspect our CNC laser-cut steel gates, architectural ceiling panels, benches, and steel-wood furniture in person at our North Badda factory.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-xs">
@@ -495,23 +494,23 @@ export default function GridStudioPage() {
                   <MapPin className="w-4 h-4 text-[#e07548] shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-white">Address:</strong>
-                    House 111, Road 8, Block C, Banani (Behind Hotel Sarina), Dhaka, Bangladesh
+                    Torasin Ali Khan Road, Satarkul Bridge, North Badda, Dhaka-1212
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3 p-3.5 rounded-xl bg-neutral-800/80 border border-neutral-700">
                   <Clock className="w-4 h-4 text-[#e07548] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-white">Studio Hours:</strong>
-                    Saturday – Thursday: 10:00 AM – 8:00 PM
+                    <strong className="block text-white">Workshop Hours:</strong>
+                    Saturday – Thursday: 9:00 AM – 8:00 PM
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3 p-3.5 rounded-xl bg-neutral-800/80 border border-neutral-700">
                   <PhoneCall className="w-4 h-4 text-[#e07548] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-white">Hotline:</strong>
-                    +880 14044 31330–5 / +880 1700-009947
+                    <strong className="block text-white">Hotline &amp; WhatsApp:</strong>
+                    +880 1755-348053 | +880 1993-041239
                   </div>
                 </div>
 
@@ -529,13 +528,13 @@ export default function GridStudioPage() {
               <div className="relative rounded-2xl overflow-hidden border-2 border-neutral-700 shadow-2xl aspect-[4/3]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
-                  alt="GRID Banani Studio Display Center"
+                  src="/images/image.png"
+                  alt="Unique Engineering & Furniture Workshop - North Badda, Dhaka"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
                   <span className="px-4 py-2 rounded-full bg-white text-black text-xs font-bold tracking-wide shadow-lg">
-                    Flagship Studio Banani
+                    North Badda Factory &amp; Showroom
                   </span>
                 </div>
               </div>
