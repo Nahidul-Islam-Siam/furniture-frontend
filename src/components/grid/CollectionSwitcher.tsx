@@ -30,24 +30,28 @@ export const CollectionSwitcher = () => {
 
   // Build dynamic tabs from categories that have at least one Featured product
   const tabs = useMemo(() => {
+    if (featuredProducts.length === 0) return [];
     const withFeatured = dbCategories.filter((c) =>
       featuredProducts.some((p) => {
         const catObj = typeof p.category === "object" ? p.category : null;
         return catObj?.slug === c.slug || catObj?.name?.toLowerCase() === c.name.toLowerCase();
       })
     );
-    return withFeatured.map((c) => ({
-      slug: c.slug,
-      name: c.name,
-    }));
+    return [
+      { slug: "all", name: "All" },
+      ...withFeatured.map((c) => ({
+        slug: c.slug,
+        name: c.name,
+      })),
+    ];
   }, [dbCategories, featuredProducts]);
 
-  const [activeSlug, setActiveSlug] = useState<string>("");
+  const [activeSlug, setActiveSlug] = useState<string>("all");
 
-  // Default to first tab with featured products
+  // Default to "all" tab if current activeSlug is no longer in tabs
   useEffect(() => {
     if (tabs.length > 0 && !tabs.some((t) => t.slug === activeSlug)) {
-      setActiveSlug(tabs[0].slug);
+      setActiveSlug("all");
     }
   }, [tabs, activeSlug]);
 
@@ -55,7 +59,7 @@ export const CollectionSwitcher = () => {
 
   const mappedProducts: Product[] = useMemo(() => {
     const filtered = featuredProducts.filter((p) => {
-      if (!activeTabObj) return true;
+      if (!activeTabObj || activeTabObj.slug === "all") return true;
       const catObj = typeof p.category === "object" ? p.category : null;
       if (catObj) {
         return (
