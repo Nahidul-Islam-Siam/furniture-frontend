@@ -723,24 +723,37 @@ export default function CheckoutPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {/* Option 1: COD (Blurred / Unavailable) */}
-                  <div
-                    className="relative p-4 rounded-xl border border-neutral-200 bg-neutral-50/70 select-none cursor-not-allowed opacity-55 overflow-hidden flex items-center justify-between gap-3"
-                    title="Cash on Delivery is currently paused"
+                  {/* Option 1: Cash on Delivery - ACTIVE */}
+                  <label
+                    className={`relative p-4 rounded-xl border-2 cursor-pointer transition-all flex items-center justify-between gap-3 ${
+                      paymentMethod === "cod"
+                        ? "border-neutral-900 bg-white shadow-xs"
+                        : "border-neutral-200 hover:border-neutral-300 bg-white"
+                    }`}
                   >
-                    <div className="flex items-center gap-3 filter blur-[0.7px] pointer-events-none">
-                      <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-neutral-200/80 text-neutral-500 shrink-0">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+                          paymentMethod === "cod"
+                            ? "bg-neutral-900 text-white"
+                            : "bg-neutral-100 text-neutral-700"
+                        }`}
+                      >
                         <Banknote className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-semibold text-neutral-700">Cash on Delivery</div>
-                        <div className="text-[11px] text-neutral-400">হাতে পেয়ে মূল্য পরিশোধ</div>
+                        <div className="text-xs font-bold text-neutral-900">Cash on Delivery</div>
+                        <div className="text-[11px] text-neutral-500">হাতে পেয়ে মূল্য পরিশোধ</div>
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-neutral-200/80 text-neutral-500 shrink-0">
-                      Paused
-                    </span>
-                  </div>
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      checked={paymentMethod === "cod"}
+                      onChange={() => setPaymentMethod("cod")}
+                      className="accent-neutral-900 w-4 h-4 shrink-0"
+                    />
+                  </label>
 
                   {/* Option 2: Direct Bank Transfer (Dutch-Bangla Bank) - ACTIVE */}
                   <label
