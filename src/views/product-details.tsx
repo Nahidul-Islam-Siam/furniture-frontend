@@ -153,14 +153,15 @@ function renderRichDescription(text: string): string {
     '<blockquote class="border-l-2 border-neutral-900 pl-3.5 py-1 my-2.5 bg-stone-50 text-stone-700 italic">$1</blockquote>'
   );
   html = html.replace(
-    /^\s*-\s+(.*$)/gim,
-    '<li class="list-disc ml-5 my-0.5">$1</li>'
+    /^\s*(\d+\.)\s+(.*$)/gim,
+    '<li class="list-decimal ml-5 my-0.5">$2</li>'
   );
   html = html.replace(
-    /^\s*\*\s+(.*$)/gim,
+    /^\s*[•\-*]\s+(.*$)/gim,
     '<li class="list-disc ml-5 my-0.5">$1</li>'
   );
   html = html.replace(/\n{2,}/g, '</p><p class="my-2.5">');
+  html = html.replace(/\n/g, '<br/>');
   return `<p class="my-1">${html}</p>`;
 }
 
@@ -936,10 +937,10 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
 
             {/* Furniture Size Selector Chips (matching e-commerce standard) */}
             {product.sizes && product.sizes.length > 0 && (
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-neutral-900 uppercase tracking-[0.1em] text-[11px]">
-                    Size / Dimension: <strong className="text-stone-900 normal-case font-bold">{activeSize}</strong>
+                  <span className="font-bold text-neutral-900 uppercase tracking-[0.12em] text-[11px]">
+                    Size: <strong className="text-stone-700 normal-case font-semibold">{activeSize}</strong>
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -950,14 +951,13 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                         key={size}
                         type="button"
                         onClick={() => setSelectedSize(size)}
-                        className={`px-3.5 py-1.5 rounded-xl font-bold transition text-xs flex items-center gap-1.5 cursor-pointer ${
+                        className={`px-3.5 py-2 text-xs transition cursor-pointer ${
                           isSelected
-                            ? "bg-neutral-900 text-white shadow-xs"
-                            : "bg-white border border-stone-300 text-stone-700 hover:border-neutral-900 hover:bg-stone-50"
+                            ? "border-2 border-neutral-900 bg-white text-neutral-900 font-semibold"
+                            : "border border-stone-300 bg-white text-stone-700 hover:border-neutral-900"
                         }`}
                       >
-                        {isSelected && <Check className="size-3 text-amber-400" />}
-                        <span>{size}</span>
+                        {size}
                       </button>
                     );
                   })}
@@ -1067,10 +1067,11 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
               {/* Overview & Concept */}
               <div className="space-y-3">
                 <h2 className="text-sm font-bold text-neutral-900 m-0">
-                  Architectural Ergonomic Concept
+                  Product Description
                 </h2>
                 {product.description && (
                   <div
+                    className="prose prose-sm max-w-none text-stone-600"
                     dangerouslySetInnerHTML={{
                       __html: renderRichDescription(product.description),
                     }}
@@ -1095,19 +1096,27 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
               {product.features.length > 0 && (
                 <div className="space-y-3">
                   <h2 className="text-sm font-bold text-neutral-900 m-0">
-                    Innovative Engineering Highlights
+                    Features
                   </h2>
-                  <ul className="m-0 p-0 list-none space-y-2">
+                  <ul className="m-0 pl-5 list-disc space-y-1.5 text-neutral-700">
                     {product.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2.5 text-neutral-800">
-                        <Check
-                          className="w-4 h-4 text-neutral-900 shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        />
-                        <span>{feat}</span>
-                      </li>
+                      <li key={feat}>{feat}</li>
                     ))}
                   </ul>
+                </div>
+              )}
+
+              {/* Available Sizes Breakdown (when sizes exist) */}
+              {product.sizes && product.sizes.length > 0 && (
+                <div className="space-y-2.5">
+                  <h2 className="text-sm font-bold text-neutral-900 m-0">
+                    Available Sizes ({product.sizes.length})
+                  </h2>
+                  <ol className="m-0 pl-5 list-decimal space-y-1 text-stone-700">
+                    {product.sizes.map((size) => (
+                      <li key={size}>{size}</li>
+                    ))}
+                  </ol>
                 </div>
               )}
 
@@ -1211,7 +1220,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                   <div className="pt-3 text-xs sm:text-[13px] text-stone-600 space-y-2 leading-relaxed">
                     <p className="m-0">
                       Need custom steel dimensions, cable routing, or bulk studio quantities? Reach our factory fabrication desk directly at{" "}
-                      <strong className="text-neutral-900">+880 1755-348053</strong>.
+                      <strong className="text-neutral-900">+880 1981-810265</strong>.
                     </p>
                   </div>
                 </details>

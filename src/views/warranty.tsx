@@ -72,7 +72,7 @@ export default function Warranty() {
           </p>
           <div className="flex items-center justify-center gap-2 font-semibold text-neutral-900">
             <PhoneCall className="w-4 h-4" />
-            <span>Hotline: +880 1755-348053 | WhatsApp: +880 1993-041239</span>
+            <span>Hotline: +880 1981-810265 | WhatsApp: +880 1993-041239</span>
           </div>
         </div>
 

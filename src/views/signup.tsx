@@ -253,7 +253,7 @@ export default function Signup() {
               international
               defaultCountry="BD"
               countryCallingCodeEditable={false}
-              placeholder="Mobile Number * (e.g. 1755 348053)"
+              placeholder="Mobile Number * (e.g. 1981 810265)"
               disabled={isBusy}
               value={phone}
               onChange={(val) => setPhone(val || "")}

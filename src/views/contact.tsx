@@ -63,28 +63,28 @@ export default function Contact() {
             <p>
               Call us:&nbsp;
               <a
-                href="tel:01755348053"
+                href="tel:01981810265"
                 className="underline hover:text-black transition-colors font-medium"
               >
-                01755-348053
+                01981-810265
               </a>
             </p>
             <p className="text-sm text-neutral-500 pt-1">
-              WhatsApp: +880 1993-041239 | Hotline: +880 1755-348053 (9:00 AM - 9:00 PM)
+              WhatsApp: +880 1993-041239 | Hotline: +880 1981-810265 (9:00 AM - 9:00 PM)
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. Rich Text Section: Display Center & Factory */}
+      {/* 2. Rich Text Section: Unique Engineering & Furniture */}
       <section className="py-14 border-b border-neutral-100">
         <div className="max-w-[750px] mx-auto px-4 sm:px-6 text-center">
           <h2 className="font-heading font-bold text-3xl sm:text-4xl text-neutral-900 tracking-tight mb-5">
-            Display Center &amp; Factory
+            Unique Engineering &amp; Furniture
           </h2>
           <div className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal space-y-2">
             <p className="font-medium text-neutral-900">
-              Unique Engineering &amp; CNC Laser Cutting Furniture
+              Unique Engineering &amp; CNC Laser Cutting
             </p>
             <p className="text-sm text-neutral-600 max-w-lg mx-auto">
               Precision CNC laser cutting &amp; custom metal engineering • 100% quality guarantee with custom dimensions • Factory-direct production delivered nationwide across all 64 districts.
