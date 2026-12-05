@@ -272,14 +272,14 @@ export const Footer: React.FC = () => {
               </h4>
               <div className="space-y-3 text-xs sm:text-[13px]">
                 <a
-                  href="tel:01755348053"
+                  href="tel:01981810265"
                   className="flex items-center gap-2 text-slate-600 hover:text-slate-900 no-underline transition-colors"
                 >
                   <Phone
                     className="w-3.5 h-3.5 text-[#346ef3] shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="whitespace-nowrap">+880 1755-348053</span>
+                  <span className="whitespace-nowrap">+880 1981-810265</span>
                 </a>
                 <a
                   href="tel:01797757687"
@@ -306,7 +306,7 @@ export const Footer: React.FC = () => {
                     className="w-3.5 h-3.5 text-[#346ef3] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
-                  <span>Torasin Ali Khan Road, Satarkul Bridge, North-Badda, Dhaka-1212</span>
+                  <span>Torasin Ali Khan Road, Opposite Ali Nagar Gate, Near As-Sunnah Skill Development Institute, Satarkul Bridge, North-Badda, Dhaka-1212</span>
                 </div>
               </div>
             </div>

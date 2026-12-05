@@ -115,7 +115,7 @@ export const FOOTER_PROMOTIONS = [
   },
   {
     title: 'Nationwide Delivery & Custom Sizing',
-    text: '100% quality guaranteed custom manufacturing. Handcrafted in our own factory and delivered safely across all 64 districts. WhatsApp: +880 1993-041239 | Call: +880 1755-348053.',
+    text: '100% quality guaranteed custom manufacturing. Handcrafted in our own factory and delivered safely across all 64 districts. WhatsApp: +880 1993-041239 | Call: +880 1981-810265.',
     image: '/images/904244067_1854399275688210_2979974784891532611_n.jpg'
   }
 ];

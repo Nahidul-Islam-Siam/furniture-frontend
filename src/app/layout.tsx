@@ -73,7 +73,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "FurnitureStore",
     name: "Unique Engineering & Furniture",
-    telephone: "+8801755348053",
+    telephone: "+8801981810265",
     url: "https://www.facebook.com/uniqueengineeringfurniture",
     sameAs: ["https://www.facebook.com/uniqueengineeringfurniture"],
   };

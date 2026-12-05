@@ -494,7 +494,7 @@ export default function GridStudioPage() {
                   <MapPin className="w-4 h-4 text-[#e07548] shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-white">Address:</strong>
-                    Torasin Ali Khan Road, Satarkul Bridge, North Badda, Dhaka-1212
+                    Torasin Ali Khan Road, Opposite Ali Nagar Gate, Near As-Sunnah Skill Development Institute, Satarkul Bridge, North Badda, Dhaka-1212
                   </div>
                 </div>
 
@@ -510,7 +510,7 @@ export default function GridStudioPage() {
                   <PhoneCall className="w-4 h-4 text-[#e07548] shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-white">Hotline &amp; WhatsApp:</strong>
-                    +880 1755-348053 | +880 1993-041239
+                    +880 1981-810265 | +880 1993-041239
                   </div>
                 </div>
 

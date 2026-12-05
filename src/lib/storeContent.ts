@@ -58,10 +58,10 @@ In the rare event of transit damage or manufacturing defect, our support team wi
 
   storeInfo: {
     storeName: "Unique Engineering & Furniture",
-    hotline: "+880 1755-348053, +880 1797-757687",
+    hotline: "+880 1981-810265, +880 1797-757687",
     whatsapp: "+880 1993-041239",
     email: "uniqueengineeringfurniture@gmail.com",
-    address: "Torasin Ali Khan Road, Satarkul Bridge, North-Badda, Dhaka-1212",
+    address: "Torasin Ali Khan Road, Opposite Ali Nagar Gate, Near As-Sunnah Skill Development Institute, Satarkul Bridge, North-Badda, Dhaka-1212",
     showroom: "Unique Engineering & Furniture Factory & Display Center",
     workingHours: "Saturday - Thursday: 9:00 AM - 9:00 PM",
   },
