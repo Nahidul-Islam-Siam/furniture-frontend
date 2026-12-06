@@ -67,6 +67,7 @@ interface NormalizedProduct {
   video?: string;
   colors: string[];
   sizes?: string[];
+  sizePrices?: Record<string, number>;
   specifications?: Record<string, any>;
   dimensions?: IProductItem["dimensions"];
   weight?: number;
@@ -247,6 +248,7 @@ function normalizeProductData(
       shortDesc: dbProduct.shortDesc,
       colors: dbProduct.colors || [],
       sizes: dbProduct.sizes || [],
+      sizePrices: dbProduct.sizePrices || {},
       specifications: dbProduct.specifications,
       dimensions: dbProduct.dimensions,
       weight: dbProduct.weight,
@@ -500,6 +502,19 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
     ? selectedSize || product.sizes[0]
     : "";
 
+  const activeSellingPrice = useMemo(() => {
+    if (!product) return 0;
+    if (activeSize && product.sizePrices && typeof product.sizePrices[activeSize] === "number" && product.sizePrices[activeSize] > 0) {
+      return product.sizePrices[activeSize];
+    }
+    return product.sellingPrice;
+  }, [product, activeSize]);
+
+  const activeDiscountPercent =
+    product?.compareAtPrice && product.compareAtPrice > activeSellingPrice
+      ? Math.round(((product.compareAtPrice - activeSellingPrice) / product.compareAtPrice) * 100)
+      : 0;
+
   const handleSelectColor = (c: { name: string; hex: string; imageIndex?: number }) => {
     setSelectedColor(c.name);
     if (
@@ -523,8 +538,8 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
       title: variantTitle,
       category: product.categoryName as Product["category"],
       link: `/products/${product.slug}`,
-      priceNumber: product.sellingPrice,
-      priceText: formatTk(product.sellingPrice),
+      priceNumber: activeSellingPrice,
+      priceText: formatTk(activeSellingPrice),
       originalPrice: product.compareAtPrice
         ? formatTk(product.compareAtPrice)
         : undefined,
@@ -864,11 +879,11 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                     </span>
                   )}
                 <span className="text-xl sm:text-2xl font-bold text-neutral-900 tracking-tight">
-                  {formatTk(product.sellingPrice)}
+                  {formatTk(activeSellingPrice)}
                 </span>
-                {product.discountPercent > 0 && (
+                {activeDiscountPercent > 0 && (
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C53030] bg-red-50 px-2 py-0.5">
-                    Save {product.discountPercent}%
+                    Save {activeDiscountPercent}%
                   </span>
                 )}
                 {product.isFreeDelivery && (
@@ -1113,9 +1128,19 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                     Available Sizes ({product.sizes.length})
                   </h2>
                   <ol className="m-0 pl-5 list-decimal space-y-1 text-stone-700">
-                    {product.sizes.map((size) => (
-                      <li key={size}>{size}</li>
-                    ))}
+                    {product.sizes.map((size) => {
+                      const customPrice = product.sizePrices?.[size];
+                      return (
+                        <li key={size}>
+                          <span>{size}</span>
+                          {typeof customPrice === "number" && customPrice > 0 && (
+                            <span className="ml-2 font-semibold text-neutral-900">
+                              — {formatTk(customPrice)}
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ol>
                 </div>
               )}
