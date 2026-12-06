@@ -8,6 +8,7 @@ import {
   useGetProductByIdQuery,
   useGetProductsQuery,
   IProductItem,
+  IProductVariant,
 } from "@/redux/service/productApi";
 import { useGetPublicReviewsQuery } from "@/redux/service/reviewApi";
 import { ProductReviewSection } from "@/components/product/ProductReviewSection";
@@ -68,6 +69,8 @@ interface NormalizedProduct {
   colors: string[];
   sizes?: string[];
   sizePrices?: Record<string, number>;
+  sizeStocks?: Record<string, number>;
+  variants?: IProductVariant[];
   specifications?: Record<string, any>;
   dimensions?: IProductItem["dimensions"];
   weight?: number;
@@ -249,6 +252,8 @@ function normalizeProductData(
       colors: dbProduct.colors || [],
       sizes: dbProduct.sizes || [],
       sizePrices: dbProduct.sizePrices || {},
+      sizeStocks: dbProduct.sizeStocks || {},
+      variants: dbProduct.variants || [],
       specifications: dbProduct.specifications,
       dimensions: dbProduct.dimensions,
       weight: dbProduct.weight,
@@ -449,6 +454,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
   const [quantity, setQuantity] = useState(1);
   const [selectedColor, setSelectedColor] = useState<string>("");
   const [selectedSize, setSelectedSize] = useState<string>("");
+  const [selectedAttrs, setSelectedAttrs] = useState<Record<string, string>>({});
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   // Reset UI selections when switching product routes
@@ -457,6 +463,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
     setQuantity(1);
     setSelectedColor("");
     setSelectedSize("");
+    setSelectedAttrs({});
     setIsLightboxOpen(false);
   }, [slug]);
 
@@ -502,13 +509,82 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
     ? selectedSize || product.sizes[0]
     : "";
 
+  // Extract custom variation attribute groups (e.g. Gauge, Board Finish, Wood Type) from product.variants
+  const customAttributeGroups = useMemo(() => {
+    const groups: Record<string, string[]> = {};
+    if (!product?.variants) return groups;
+    for (const v of product.variants) {
+      if (v.attributes && typeof v.attributes === "object") {
+        for (const [k, val] of Object.entries(v.attributes)) {
+          if (!k || !val) continue;
+          if (!groups[k]) groups[k] = [];
+          if (!groups[k].includes(val)) groups[k].push(val);
+        }
+      }
+    }
+    return groups;
+  }, [product]);
+
+  const activeAttrs = useMemo(() => {
+    const resolved: Record<string, string> = {};
+    for (const [k, options] of Object.entries(customAttributeGroups)) {
+      resolved[k] = selectedAttrs[k] || options[0] || "";
+    }
+    return resolved;
+  }, [customAttributeGroups, selectedAttrs]);
+
+  // Match the active variant (Color + Size + Custom Attributes)
+  const activeVariant = useMemo(() => {
+    if (!product?.variants || product.variants.length === 0) return null;
+    return (
+      product.variants.find((v) => {
+        const colorOk =
+          !v.color || !activeColor || v.color.toLowerCase() === activeColor.toLowerCase();
+        const sizeOk =
+          !v.size || !activeSize || v.size.toLowerCase() === activeSize.toLowerCase();
+        const attrOk =
+          !v.attributes ||
+          Object.entries(v.attributes).every(
+            ([k, val]) => !val || (activeAttrs[k] || "").toLowerCase() === String(val).toLowerCase()
+          );
+        return colorOk && sizeOk && attrOk;
+      }) || null
+    );
+  }, [product, activeColor, activeSize, activeAttrs]);
+
   const activeSellingPrice = useMemo(() => {
     if (!product) return 0;
+    if (activeVariant && typeof activeVariant.price === "number" && activeVariant.price > 0) {
+      return activeVariant.price;
+    }
     if (activeSize && product.sizePrices && typeof product.sizePrices[activeSize] === "number" && product.sizePrices[activeSize] > 0) {
       return product.sizePrices[activeSize];
     }
     return product.sellingPrice;
-  }, [product, activeSize]);
+  }, [product, activeVariant, activeSize]);
+
+  const activeStockCount = useMemo(() => {
+    if (!product) return null;
+    if (activeVariant && typeof activeVariant.stock === "number") {
+      return activeVariant.stock;
+    }
+    if (activeSize && product.sizeStocks && typeof product.sizeStocks[activeSize] === "number") {
+      return product.sizeStocks[activeSize];
+    }
+    return product.stockCount;
+  }, [product, activeVariant, activeSize]);
+
+  const activeInStock = useMemo(() => {
+    if (!product) return false;
+    if (activeStockCount !== null) return activeStockCount > 0;
+    return product.inStock;
+  }, [product, activeStockCount]);
+
+  useEffect(() => {
+    if (activeStockCount !== null && activeStockCount > 0 && quantity > activeStockCount) {
+      setQuantity(activeStockCount);
+    }
+  }, [activeStockCount, quantity]);
 
   const activeDiscountPercent =
     product?.compareAtPrice && product.compareAtPrice > activeSellingPrice
@@ -528,7 +604,8 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
 
   const cartProduct: Product | null = useMemo(() => {
     if (!product) return null;
-    const variantParts = [activeColor, activeSize].filter(Boolean);
+    const attrParts = Object.values(activeAttrs).filter(Boolean);
+    const variantParts = [activeColor, activeSize, ...attrParts].filter(Boolean);
     const variantSuffix = variantParts.length ? ` (${variantParts.join(" / ")})` : "";
     const variantTitle = `${product.name}${variantSuffix}`;
     const variantId = variantParts.length ? `${product.id}-${variantParts.join("-")}` : product.id;
@@ -547,15 +624,15 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
       rating: product.rating,
       description: product.description,
       features: product.features,
-      inStock: product.inStock,
-      stock: product.stockCount ?? undefined,
+      inStock: activeInStock,
+      stock: activeStockCount ?? undefined,
       isFreeDelivery: product.isFreeDelivery,
       deliveryInsideDhaka: product.deliveryInsideDhaka,
       deliverySuburbs: product.deliverySuburbs,
       deliveryOutsideDhaka: product.deliveryOutsideDhaka,
       tag: product.badgeText,
     };
-  }, [product, activeColor, activeSize]);
+  }, [product, activeColor, activeSize, activeAttrs, activeSellingPrice, activeInStock, activeStockCount]);
 
   // Collect 5 related items merging backend products and static category peers
   const relatedProducts = useMemo(() => {
@@ -980,6 +1057,41 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
               </div>
             )}
 
+            {/* Custom Variation Attribute Selectors (e.g. Steel Gauge, Wood Type, Board Finish) */}
+            {Object.entries(customAttributeGroups).map(([attrKey, attrOptions]) => (
+              <div key={attrKey} className="space-y-2.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-bold text-neutral-900 uppercase tracking-[0.12em] text-[11px]">
+                    {attrKey}:{" "}
+                    <strong className="text-stone-700 normal-case font-semibold">
+                      {activeAttrs[attrKey]}
+                    </strong>
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {attrOptions.map((opt) => {
+                    const isSelected = activeAttrs[attrKey] === opt;
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() =>
+                          setSelectedAttrs((prev) => ({ ...prev, [attrKey]: opt }))
+                        }
+                        className={`px-3.5 py-2 text-xs transition cursor-pointer ${
+                          isSelected
+                            ? "border-2 border-neutral-900 bg-white text-neutral-900 font-semibold"
+                            : "border border-stone-300 bg-white text-stone-700 hover:border-neutral-900"
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+
             {/* Availability & Delivery Highlights (2 crisp status lines matching mockup) */}
             <div className="space-y-2 text-xs sm:text-[13px] text-neutral-800">
               <div className="flex items-center gap-2.5">
@@ -1002,15 +1114,15 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                 <span
                   aria-hidden="true"
                   className={`h-2.5 w-2.5 rounded-full shrink-0 ${
-                    product.inStock ? "bg-emerald-500" : "bg-amber-500"
+                    activeInStock ? "bg-emerald-500" : "bg-amber-500"
                   }`}
                 />
                 <span>
-                  {product.inStock
-                    ? product.stockCount !== null && product.stockCount > 0
-                      ? `In stock, ready to ship (${product.stockCount} available)`
+                  {activeInStock
+                    ? activeStockCount !== null && activeStockCount > 0
+                      ? `In stock, ready to ship (${activeStockCount} available)`
                       : "In stock, ready to ship"
-                    : "Made to order / Pre-order — built in our factory"}
+                    : "Out of stock for this option"}
                 </span>
               </div>
             </div>
@@ -1041,14 +1153,14 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                     type="button"
                     onClick={() =>
                       setQuantity((q) =>
-                        product.stockCount !== null && product.stockCount > 0
-                          ? Math.min(product.stockCount, q + 1)
+                        activeStockCount !== null && activeStockCount > 0
+                          ? Math.min(activeStockCount, q + 1)
                           : q + 1
                       )
                     }
                     disabled={
-                      !product.inStock ||
-                      (product.stockCount !== null && quantity >= product.stockCount)
+                      !activeInStock ||
+                      (activeStockCount !== null && quantity >= activeStockCount)
                     }
                     aria-label="Increase quantity"
                     className="h-full w-9 flex items-center justify-center text-neutral-700 hover:bg-stone-100 cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
@@ -1061,16 +1173,16 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
               <button
                 type="button"
                 onClick={handleAddToCart}
-                disabled={!product.inStock || product.stockCount === 0}
+                disabled={!activeInStock || activeStockCount === 0}
                 className="w-full h-12 border border-neutral-900 bg-white text-neutral-900 hover:bg-neutral-50 text-sm font-semibold tracking-wide cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {!product.inStock || product.stockCount === 0 ? "Out of stock" : "Add to cart"}
+                {!activeInStock || activeStockCount === 0 ? "Out of stock" : "Add to cart"}
               </button>
 
               <button
                 type="button"
                 onClick={handleBuyNow}
-                disabled={!product.inStock || product.stockCount === 0}
+                disabled={!activeInStock || activeStockCount === 0}
                 className="w-full h-12 bg-[#1a1a1a] hover:bg-black text-white text-sm font-semibold tracking-wide cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Buy it now
