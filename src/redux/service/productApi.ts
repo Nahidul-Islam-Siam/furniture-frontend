@@ -1,6 +1,15 @@
 import { baseApi } from "../api/baseApi";
 import { ICategoryItem } from "./categoryApi";
 
+export interface IProductVariant {
+  name: string;
+  color?: string;
+  size?: string;
+  attributes?: Record<string, string>;
+  price: number;
+  stock: number;
+}
+
 export interface IProductItem {
   _id: string;
   name: string;
@@ -18,6 +27,8 @@ export interface IProductItem {
   colors?: string[];
   sizes?: string[];
   sizePrices?: Record<string, number>;
+  sizeStocks?: Record<string, number>;
+  variants?: IProductVariant[];
   dimensions?: {
     width?: number;
     height?: number;

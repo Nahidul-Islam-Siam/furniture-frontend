@@ -134,7 +134,24 @@ export const ProductForm: React.FC<ProductFormProps> = ({
   // 2. Sizes & Variants State
   const [sizesList, setSizesList] = useState<string[]>([]);
   const [sizePricesMap, setSizePricesMap] = useState<Record<string, number>>({});
+  const [sizeStocksMap, setSizeStocksMap] = useState<Record<string, number>>({});
   const [customSizeInput, setCustomSizeInput] = useState("");
+  const [variantsList, setVariantsList] = useState<
+    {
+      name: string;
+      color?: string;
+      size?: string;
+      attributes?: Record<string, string>;
+      price: number;
+      stock: number;
+    }[]
+  >([]);
+  const [newVarGroup, setNewVarGroup] = useState("");
+  const [newVarValue, setNewVarValue] = useState("");
+  const [newVarColor, setNewVarColor] = useState<string>("");
+  const [newVarSize, setNewVarSize] = useState<string>("");
+  const [newVarPrice, setNewVarPrice] = useState<number | null>(null);
+  const [newVarStock, setNewVarStock] = useState<number | null>(5);
 
   // 3. Technical Specifications Key-Value State
   const [specs, setSpecs] = useState<{ key: string; value: string }[]>([]);
@@ -188,6 +205,23 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         initialProduct.sizePrices && typeof initialProduct.sizePrices === "object"
           ? initialProduct.sizePrices
           : {}
+      );
+      setSizeStocksMap(
+        initialProduct.sizeStocks && typeof initialProduct.sizeStocks === "object"
+          ? initialProduct.sizeStocks
+          : {}
+      );
+      setVariantsList(
+        Array.isArray(initialProduct.variants)
+          ? initialProduct.variants.map((v) => ({
+              name: v.name,
+              color: v.color,
+              size: v.size,
+              attributes: v.attributes,
+              price: Number(v.price || 0),
+              stock: Number(v.stock || 0),
+            }))
+          : []
       );
 
       // Parse Specifications
@@ -313,6 +347,11 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         delete copy[removed];
         return copy;
       });
+      setSizeStocksMap((prev) => {
+        const copy = { ...prev };
+        delete copy[removed];
+        return copy;
+      });
     }
   };
 
@@ -326,6 +365,86 @@ export const ProductForm: React.FC<ProductFormProps> = ({
       }
       return copy;
     });
+  };
+
+  const handleUpdateSizeStock = (sizeName: string, stockVal: number | null) => {
+    setSizeStocksMap((prev) => {
+      const copy = { ...prev };
+      if (stockVal !== null && stockVal >= 0) {
+        copy[sizeName] = stockVal;
+      } else {
+        delete copy[sizeName];
+      }
+      return copy;
+    });
+  };
+
+  const handleGenerateColorSizeVariants = () => {
+    const basePrice = Number(form.getFieldValue("price") || 0);
+    const baseStock = Number(form.getFieldValue("stock") || 5);
+    const colorsToUse = colorsList.length > 0 ? colorsList.map((c) => c.name) : [""];
+    const sizesToUse = sizesList.length > 0 ? sizesList : [""];
+
+    if (colorsList.length === 0 && sizesList.length === 0) {
+      message.warning("Add at least one Color or Size first");
+      return;
+    }
+
+    const generated: typeof variantsList = [];
+    colorsToUse.forEach((cName) => {
+      sizesToUse.forEach((sName) => {
+        const label = [cName, sName].filter(Boolean).join(" / ");
+        const existing = variantsList.find(
+          (v) => (v.color || "") === cName && (v.size || "") === sName && (!v.attributes || Object.keys(v.attributes).length === 0)
+        );
+        if (existing) {
+          generated.push(existing);
+        } else {
+          const sizeSpecificPrice = sName && sizePricesMap[sName] ? sizePricesMap[sName] : basePrice;
+          const sizeSpecificStock = sName && sizeStocksMap[sName] !== undefined ? sizeStocksMap[sName] : baseStock;
+          generated.push({
+            name: label,
+            color: cName || undefined,
+            size: sName || undefined,
+            price: sizeSpecificPrice,
+            stock: sizeSpecificStock,
+          });
+        }
+      });
+    });
+    setVariantsList(generated);
+    message.success(`Generated ${generated.length} variation(s)`);
+  };
+
+  const handleAddCustomVariant = () => {
+    const attrKey = newVarGroup.trim();
+    const attrVal = newVarValue.trim();
+    const basePrice = Number(form.getFieldValue("price") || 0);
+    const price = newVarPrice !== null && newVarPrice > 0 ? newVarPrice : basePrice;
+    const stock = newVarStock !== null && newVarStock >= 0 ? newVarStock : 5;
+
+    if (!attrVal && !newVarColor && !newVarSize) {
+      message.warning("Enter a variation value or select Color/Size");
+      return;
+    }
+
+    const parts = [newVarColor, newVarSize, attrVal].filter(Boolean);
+    const name = parts.join(" / ");
+    const attributes = attrKey && attrVal ? { [attrKey]: attrVal } : attrVal ? { Option: attrVal } : undefined;
+
+    setVariantsList((prev) => [
+      ...prev,
+      {
+        name,
+        color: newVarColor || undefined,
+        size: newVarSize || undefined,
+        attributes,
+        price,
+        stock,
+      },
+    ]);
+    setNewVarValue("");
+    setNewVarPrice(null);
   };
 
   // Specs Handlers
@@ -410,10 +529,15 @@ export const ProductForm: React.FC<ProductFormProps> = ({
       });
 
       const cleanedSizePrices: Record<string, number> = {};
+      const cleanedSizeStocks: Record<string, number> = {};
       sizesList.forEach((s) => {
         const p = sizePricesMap[s];
         if (typeof p === "number" && p > 0) {
           cleanedSizePrices[s] = p;
+        }
+        const st = sizeStocksMap[s];
+        if (typeof st === "number" && st >= 0) {
+          cleanedSizeStocks[s] = st;
         }
       });
 
@@ -436,6 +560,8 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         colors: colorsArr.length > 0 ? colorsArr : undefined,
         sizes: sizesList.length > 0 ? sizesList : undefined,
         sizePrices: Object.keys(cleanedSizePrices).length > 0 ? cleanedSizePrices : undefined,
+        sizeStocks: Object.keys(cleanedSizeStocks).length > 0 ? cleanedSizeStocks : undefined,
+        variants: variantsList.length > 0 ? variantsList : undefined,
         specifications: Object.keys(specsObj).length > 0 ? specsObj : undefined,
         dimensions: hasDimensions
           ? {
@@ -894,7 +1020,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
                   </Button>
                 </div>
 
-                {/* Added Sizes List with Optional Per-Size Price */}
+                {/* Added Sizes List with Optional Per-Size Price & Stock */}
                 {sizesList.length > 0 ? (
                   <div className="space-y-2 pt-1">
                     {sizesList.map((s, idx) => (
@@ -907,14 +1033,22 @@ export const ProductForm: React.FC<ProductFormProps> = ({
                             {s}
                           </span>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <InputNumber
                             min={0}
                             value={sizePricesMap[s]}
                             onChange={(val) => handleUpdateSizePrice(s, typeof val === "number" ? val : null)}
-                            placeholder="Default price (৳)"
-                            className="w-40 rounded-lg"
+                            placeholder="Price (৳)"
+                            className="w-32 rounded-lg"
                             prefix="৳"
+                            size="small"
+                          />
+                          <InputNumber
+                            min={0}
+                            value={sizeStocksMap[s]}
+                            onChange={(val) => handleUpdateSizeStock(s, typeof val === "number" ? val : null)}
+                            placeholder="Stock qty"
+                            className="w-28 rounded-lg"
                             size="small"
                           />
                           <button
@@ -934,6 +1068,128 @@ export const ProductForm: React.FC<ProductFormProps> = ({
                     No size options. Default "Standard" size will apply.
                   </div>
                 )}
+
+                {/* 4B. Color × Size & Custom Variations Matrix (Price & Stock) */}
+                <div className="pt-4 border-t border-slate-200 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span className="text-xs font-bold text-slate-800 block">
+                        Variations Matrix (Color + Size + Custom Options)
+                      </span>
+                      <span className="text-[11px] text-slate-500">
+                        Set exact Price &amp; Stock per Color/Size combination or add custom variation (e.g. Steel Gauge, Wood Type, Board Finish).
+                      </span>
+                    </div>
+                    <Button
+                      size="small"
+                      onClick={handleGenerateColorSizeVariants}
+                      className="rounded-lg text-xs font-semibold"
+                    >
+                      Auto-Generate Color × Size
+                    </Button>
+                  </div>
+
+                  {/* Add Custom Variation Row */}
+                  <div className="grid grid-cols-1 sm:grid-cols-6 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                    <Input
+                      size="small"
+                      value={newVarGroup}
+                      onChange={(e) => setNewVarGroup(e.target.value)}
+                      placeholder="Option Type (e.g. Gauge)"
+                      className="rounded-lg"
+                    />
+                    <Input
+                      size="small"
+                      value={newVarValue}
+                      onChange={(e) => setNewVarValue(e.target.value)}
+                      placeholder="Value (e.g. 1.5mm)"
+                      className="rounded-lg"
+                    />
+                    <Select
+                      size="small"
+                      allowClear
+                      placeholder="Color (optional)"
+                      value={newVarColor || undefined}
+                      onChange={(v) => setNewVarColor(v || "")}
+                      options={colorsList.map((c) => ({ label: c.name, value: c.name }))}
+                    />
+                    <Select
+                      size="small"
+                      allowClear
+                      placeholder="Size (optional)"
+                      value={newVarSize || undefined}
+                      onChange={(v) => setNewVarSize(v || "")}
+                      options={sizesList.map((s) => ({ label: s, value: s }))}
+                    />
+                    <InputNumber
+                      size="small"
+                      min={0}
+                      value={newVarPrice}
+                      onChange={(v) => setNewVarPrice(typeof v === "number" ? v : null)}
+                      placeholder="Price (৳)"
+                      className="w-full rounded-lg"
+                    />
+                    <div className="flex gap-1">
+                      <InputNumber
+                        size="small"
+                        min={0}
+                        value={newVarStock}
+                        onChange={(v) => setNewVarStock(typeof v === "number" ? v : null)}
+                        placeholder="Stock"
+                        className="w-full rounded-lg"
+                      />
+                      <Button size="small" type="primary" onClick={handleAddCustomVariant}>
+                        Add
+                      </Button>
+                    </div>
+                  </div>
+
+                  {variantsList.length > 0 && (
+                    <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                      {variantsList.map((v, idx) => (
+                        <div
+                          key={idx}
+                          className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs"
+                        >
+                          <div className="font-semibold text-slate-800">{v.name}</div>
+                          <div className="flex items-center gap-2">
+                            <InputNumber
+                              size="small"
+                              min={0}
+                              prefix="৳"
+                              value={v.price}
+                              onChange={(val) => {
+                                const next = [...variantsList];
+                                next[idx] = { ...next[idx], price: typeof val === "number" ? val : 0 };
+                                setVariantsList(next);
+                              }}
+                              className="w-28 rounded-lg"
+                            />
+                            <InputNumber
+                              size="small"
+                              min={0}
+                              value={v.stock}
+                              onChange={(val) => {
+                                const next = [...variantsList];
+                                next[idx] = { ...next[idx], stock: typeof val === "number" ? val : 0 };
+                                setVariantsList(next);
+                              }}
+                              placeholder="Stock"
+                              className="w-20 rounded-lg"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setVariantsList((prev) => prev.filter((_, i) => i !== idx))}
+                              className="text-slate-400 hover:text-red-500 font-bold text-base px-1 cursor-pointer"
+                            >
+                              ×
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </Card>
 
