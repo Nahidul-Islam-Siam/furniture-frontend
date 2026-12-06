@@ -17,6 +17,7 @@ export interface IProductItem {
   material?: string;
   colors?: string[];
   sizes?: string[];
+  sizePrices?: Record<string, number>;
   dimensions?: {
     width?: number;
     height?: number;

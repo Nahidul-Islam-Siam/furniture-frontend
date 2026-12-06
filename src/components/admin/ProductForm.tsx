@@ -133,6 +133,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
 
   // 2. Sizes & Variants State
   const [sizesList, setSizesList] = useState<string[]>([]);
+  const [sizePricesMap, setSizePricesMap] = useState<Record<string, number>>({});
   const [customSizeInput, setCustomSizeInput] = useState("");
 
   // 3. Technical Specifications Key-Value State
@@ -183,6 +184,11 @@ export const ProductForm: React.FC<ProductFormProps> = ({
       }
       setColorsList(parsedColors);
       setSizesList(Array.isArray(initialProduct.sizes) ? initialProduct.sizes : []);
+      setSizePricesMap(
+        initialProduct.sizePrices && typeof initialProduct.sizePrices === "object"
+          ? initialProduct.sizePrices
+          : {}
+      );
 
       // Parse Specifications
       if (initialProduct.specifications) {
@@ -299,7 +305,27 @@ export const ProductForm: React.FC<ProductFormProps> = ({
   };
 
   const handleRemoveSize = (indexToRemove: number) => {
+    const removed = sizesList[indexToRemove];
     setSizesList((prev) => prev.filter((_, idx) => idx !== indexToRemove));
+    if (removed) {
+      setSizePricesMap((prev) => {
+        const copy = { ...prev };
+        delete copy[removed];
+        return copy;
+      });
+    }
+  };
+
+  const handleUpdateSizePrice = (sizeName: string, priceVal: number | null) => {
+    setSizePricesMap((prev) => {
+      const copy = { ...prev };
+      if (priceVal !== null && priceVal > 0) {
+        copy[sizeName] = priceVal;
+      } else {
+        delete copy[sizeName];
+      }
+      return copy;
+    });
   };
 
   // Specs Handlers
@@ -383,6 +409,14 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         }
       });
 
+      const cleanedSizePrices: Record<string, number> = {};
+      sizesList.forEach((s) => {
+        const p = sizePricesMap[s];
+        if (typeof p === "number" && p > 0) {
+          cleanedSizePrices[s] = p;
+        }
+      });
+
       const payload: Partial<IProductItem> = {
         name: values.name.trim(),
         slug: values.slug
@@ -401,6 +435,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         video: values.video || undefined,
         colors: colorsArr.length > 0 ? colorsArr : undefined,
         sizes: sizesList.length > 0 ? sizesList : undefined,
+        sizePrices: Object.keys(cleanedSizePrices).length > 0 ? cleanedSizePrices : undefined,
         specifications: Object.keys(specsObj).length > 0 ? specsObj : undefined,
         dimensions: hasDimensions
           ? {
@@ -859,23 +894,39 @@ export const ProductForm: React.FC<ProductFormProps> = ({
                   </Button>
                 </div>
 
-                {/* Added Sizes List */}
+                {/* Added Sizes List with Optional Per-Size Price */}
                 {sizesList.length > 0 ? (
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="space-y-2 pt-1">
                     {sizesList.map((s, idx) => (
-                      <span
+                      <div
                         key={idx}
-                        className="px-3 py-1 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center gap-2 shadow-xs"
+                        className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200"
                       >
-                        <span>{s}</span>
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveSize(idx)}
-                          className="hover:text-red-400 text-stone-400 font-bold text-sm cursor-pointer"
-                        >
-                          ×
-                        </button>
-                      </span>
+                        <div className="flex items-center gap-2">
+                          <span className="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white font-bold text-xs">
+                            {s}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <InputNumber
+                            min={0}
+                            value={sizePricesMap[s]}
+                            onChange={(val) => handleUpdateSizePrice(s, typeof val === "number" ? val : null)}
+                            placeholder="Default price (৳)"
+                            className="w-40 rounded-lg"
+                            prefix="৳"
+                            size="small"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveSize(idx)}
+                            className="hover:text-red-500 text-slate-400 font-bold text-base px-1 cursor-pointer"
+                            title="Remove size"
+                          >
+                            ×
+                          </button>
+                        </div>
+                      </div>
                     ))}
                   </div>
                 ) : (
