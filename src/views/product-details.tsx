@@ -825,57 +825,12 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
       {/* Band 1: Asymmetric 2-Column Hero Gallery & Editorial Spec Narrative */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
-          {/* Left Sticky Column: Primary Product Image & Thumbnail Carousel */}
+          {/* Left Sticky Column: Vertical Left Thumbnail Strip (HATIL style) + Main Image */}
           <div className="lg:col-span-6 lg:sticky lg:top-24">
-            <div className="relative aspect-square w-full overflow-hidden bg-[#fafaf8] border border-stone-100 group">
-              {/* Primary Hero LCP Image */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={currentImage}
-                alt={`${product.name} - angle ${selectedImageIndex + 1}`}
-                fetchPriority="high"
-                className="w-full h-full object-contain p-4 sm:p-6 transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-
-              {/* Subtle Corner Savings Pill */}
-              {product.badgeText && (
-                <span
-                  className={`absolute top-4 left-4 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 text-white ${
-                    product.badgeText.toLowerCase().includes("sold")
-                      ? "bg-neutral-900"
-                      : "bg-[#C53030]"
-                  }`}
-                >
-                  {product.badgeText}
-                </span>
-              )}
-
-              {/* Bottom-right Subtle Zoom Icon Button */}
-              <button
-                type="button"
-                onClick={() => setIsLightboxOpen(true)}
-                aria-label="Inspect full-screen image"
-                title="Zoom image"
-                className="absolute bottom-3.5 right-3.5 h-9 px-3 bg-white/95 border border-stone-200 text-xs font-medium text-neutral-800 hover:bg-neutral-900 hover:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
-              >
-                <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Zoom</span>
-              </button>
-            </div>
-
-            {/* Thumbnail Strip with Prev/Next Arrows (matching reference) */}
-            {product.images.length > 1 && (
-              <div className="mt-4 flex items-center justify-center gap-2 sm:gap-3">
-                <button
-                  type="button"
-                  onClick={() => cycleMainImage(-1)}
-                  aria-label="Previous gallery angle"
-                  className="h-9 w-9 flex items-center justify-center text-stone-500 hover:text-black bg-transparent border-0 cursor-pointer transition-colors shrink-0"
-                >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                </button>
-
-                <div className="flex items-center gap-2.5 overflow-x-auto py-1">
+            <div className="flex flex-col-reverse sm:flex-row gap-3 sm:gap-4 items-start">
+              {/* Vertical Thumbnail Strip on the Left (horizontal below on mobile) */}
+              {product.images.length > 1 && (
+                <div className="w-full sm:w-20 flex sm:flex-col gap-2.5 overflow-x-auto sm:overflow-y-auto sm:max-h-[540px] py-1 sm:py-0 shrink-0">
                   {product.images.map((img, idx) => (
                     <button
                       key={idx}
@@ -883,10 +838,10 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                       onClick={() => setSelectedImageIndex(idx)}
                       aria-label={`Select angle ${idx + 1}`}
                       aria-pressed={selectedImageIndex === idx}
-                      className={`w-16 h-16 sm:w-[72px] sm:h-[72px] bg-[#fafaf8] border p-1 shrink-0 cursor-pointer transition-all ${
+                      className={`w-16 h-16 sm:w-20 sm:h-20 bg-[#fafaf8] border p-1 shrink-0 cursor-pointer transition-all rounded-md overflow-hidden ${
                         selectedImageIndex === idx
                           ? "border-neutral-900 ring-1 ring-neutral-900"
-                          : "border-stone-200 opacity-70 hover:opacity-100"
+                          : "border-stone-200 opacity-75 hover:opacity-100"
                       }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -898,17 +853,66 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                     </button>
                   ))}
                 </div>
+              )}
 
+              {/* Primary Hero Image */}
+              <div className="relative flex-1 aspect-square w-full overflow-hidden bg-[#fafaf8] border border-stone-100 group">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={currentImage}
+                  alt={`${product.name} - angle ${selectedImageIndex + 1}`}
+                  fetchPriority="high"
+                  className="w-full h-full object-contain p-4 sm:p-6 transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+
+                {/* Subtle Corner Savings Pill */}
+                {product.badgeText && (
+                  <span
+                    className={`absolute top-4 left-4 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 text-white ${
+                      product.badgeText.toLowerCase().includes("sold")
+                        ? "bg-neutral-900"
+                        : "bg-[#C53030]"
+                    }`}
+                  >
+                    {product.badgeText}
+                  </span>
+                )}
+
+                {/* Prev / Next Arrows for Multi-Image Gallery */}
+                {product.images.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => cycleMainImage(-1)}
+                      aria-label="Previous gallery angle"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-white/90 border border-stone-200 flex items-center justify-center text-stone-700 hover:bg-neutral-900 hover:text-white cursor-pointer transition-colors shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100"
+                    >
+                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => cycleMainImage(1)}
+                      aria-label="Next gallery angle"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-white/90 border border-stone-200 flex items-center justify-center text-stone-700 hover:bg-neutral-900 hover:text-white cursor-pointer transition-colors shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100"
+                    >
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </>
+                )}
+
+                {/* Bottom-right Subtle Zoom Icon Button */}
                 <button
                   type="button"
-                  onClick={() => cycleMainImage(1)}
-                  aria-label="Next gallery angle"
-                  className="h-9 w-9 flex items-center justify-center text-stone-500 hover:text-black bg-transparent border-0 cursor-pointer transition-colors shrink-0"
+                  onClick={() => setIsLightboxOpen(true)}
+                  aria-label="Inspect full-screen image"
+                  title="Zoom image"
+                  className="absolute bottom-3.5 right-3.5 h-9 px-3 bg-white/95 border border-stone-200 text-xs font-medium text-neutral-800 hover:bg-neutral-900 hover:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
                 >
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                  <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Zoom</span>
                 </button>
               </div>
-            )}
+            </div>
           </div>
 
           {/* Right Column: Clean Buy Controls + Architectural Feature Narrative */}
