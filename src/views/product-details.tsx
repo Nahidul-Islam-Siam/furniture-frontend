@@ -67,6 +67,7 @@ interface NormalizedProduct {
   warranty?: string;
   video?: string;
   colors: string[];
+  colorImages?: Record<string, string[]>;
   sizes?: string[];
   sizePrices?: Record<string, number>;
   sizeStocks?: Record<string, number>;
@@ -250,6 +251,7 @@ function normalizeProductData(
       video: dbProduct.video,
       shortDesc: dbProduct.shortDesc,
       colors: dbProduct.colors || [],
+      colorImages: dbProduct.colorImages || {},
       sizes: dbProduct.sizes || [],
       sizePrices: dbProduct.sizePrices || {},
       sizeStocks: dbProduct.sizeStocks || {},
@@ -505,6 +507,19 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
     : null;
   const activeColor = activeColorObj?.name || "";
 
+  const displayedImages = useMemo(() => {
+    if (!product) return [];
+    if (activeColor && product.colorImages) {
+      const matchedKey = Object.keys(product.colorImages).find(
+        (k) => k.toLowerCase() === activeColor.toLowerCase()
+      );
+      if (matchedKey && product.colorImages[matchedKey]?.length > 0) {
+        return product.colorImages[matchedKey];
+      }
+    }
+    return product.images;
+  }, [product, activeColor]);
+
   const activeSize = product?.sizes && product.sizes.length > 0
     ? selectedSize || product.sizes[0]
     : "";
@@ -593,12 +608,21 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
 
   const handleSelectColor = (c: { name: string; hex: string; imageIndex?: number }) => {
     setSelectedColor(c.name);
-    if (
+    const matchedKey = product?.colorImages
+      ? Object.keys(product.colorImages).find(
+          (k) => k.toLowerCase() === c.name.toLowerCase()
+        )
+      : undefined;
+    if (matchedKey && product?.colorImages?.[matchedKey]?.length) {
+      setSelectedImageIndex(0);
+    } else if (
       c.imageIndex !== undefined &&
       c.imageIndex >= 0 &&
       c.imageIndex < (product?.images?.length || 0)
     ) {
       setSelectedImageIndex(c.imageIndex);
+    } else {
+      setSelectedImageIndex(0);
     }
   };
 
@@ -620,7 +644,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
       originalPrice: product.compareAtPrice
         ? formatTk(product.compareAtPrice)
         : undefined,
-      images: product.images,
+      images: displayedImages,
       rating: product.rating,
       description: product.description,
       features: product.features,
@@ -728,9 +752,9 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
   };
 
   const cycleMainImage = (direction: 1 | -1) => {
-    if (!product || product.images.length <= 1) return;
+    if (displayedImages.length <= 1) return;
     setSelectedImageIndex(
-      (prev) => (prev + direction + product.images.length) % product.images.length
+      (prev) => (prev + direction + displayedImages.length) % displayedImages.length
     );
   };
 
@@ -780,8 +804,8 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
   }
 
   const currentImage =
-    product.images[selectedImageIndex] || product.images[0] || FALLBACK_IMAGE;
-  const secondaryStoryImage = product.images[1];
+    displayedImages[selectedImageIndex] || displayedImages[0] || FALLBACK_IMAGE;
+  const secondaryStoryImage = displayedImages[1];
   const approvedReviews = (reviewsData?.data || []).filter(
     (rev) => !rev.status || rev.status === "approved"
   );
@@ -829,9 +853,9 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
           <div className="lg:col-span-6 lg:sticky lg:top-24">
             <div className="flex flex-col-reverse sm:flex-row gap-3 sm:gap-4 items-start">
               {/* Vertical Thumbnail Strip on the Left (horizontal below on mobile) */}
-              {product.images.length > 1 && (
+              {displayedImages.length > 1 && (
                 <div className="w-full sm:w-20 flex sm:flex-col gap-2.5 overflow-x-auto sm:overflow-y-auto sm:max-h-[540px] py-1 sm:py-0 shrink-0">
-                  {product.images.map((img, idx) => (
+                  {displayedImages.map((img, idx) => (
                     <button
                       key={idx}
                       type="button"
@@ -879,7 +903,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                 )}
 
                 {/* Prev / Next Arrows for Multi-Image Gallery */}
-                {product.images.length > 1 && (
+                {displayedImages.length > 1 && (
                   <>
                     <button
                       type="button"
@@ -1595,7 +1619,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
       <ProductLightboxDialog
         isOpen={isLightboxOpen}
         onClose={() => setIsLightboxOpen(false)}
-        images={product.images}
+        images={displayedImages}
         activeIndex={selectedImageIndex}
         onChangeIndex={setSelectedImageIndex}
         productName={product.name}

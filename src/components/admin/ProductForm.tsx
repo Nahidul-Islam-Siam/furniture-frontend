@@ -127,6 +127,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
 
   // 1. Structured Color Variants State
   const [colorsList, setColorsList] = useState<ColorVariant[]>([]);
+  const [colorImagesMap, setColorImagesMap] = useState<Record<string, string[]>>({});
   const [newColorHex, setNewColorHex] = useState("#171717");
   const [newColorName, setNewColorName] = useState("");
   const [newColorImageIdx, setNewColorImageIdx] = useState<number | "none">("none");
@@ -200,6 +201,11 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         });
       }
       setColorsList(parsedColors);
+      setColorImagesMap(
+        initialProduct.colorImages && typeof initialProduct.colorImages === "object"
+          ? initialProduct.colorImages
+          : {}
+      );
       setSizesList(Array.isArray(initialProduct.sizes) ? initialProduct.sizes : []);
       setSizePricesMap(
         initialProduct.sizePrices && typeof initialProduct.sizePrices === "object"
@@ -279,6 +285,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
     } else {
       setImageUrls([]);
       setColorsList([]);
+      setColorImagesMap({});
       setSizesList(["Standard"]);
       setSpecs([
         { key: "Primary Material", value: "Cold-rolled Steel & Solid Hardwood" },
@@ -323,7 +330,30 @@ export const ProductForm: React.FC<ProductFormProps> = ({
   };
 
   const handleRemoveColor = (indexToRemove: number) => {
+    const removed = colorsList[indexToRemove];
     setColorsList((prev) => prev.filter((_, idx) => idx !== indexToRemove));
+    if (removed) {
+      setColorImagesMap((prev) => {
+        const copy = { ...prev };
+        delete copy[removed.name];
+        return copy;
+      });
+    }
+  };
+
+  const handleToggleColorImage = (colorName: string, url: string) => {
+    setColorImagesMap((prev) => {
+      const current = prev[colorName] || [];
+      const exists = current.includes(url);
+      const updated = exists ? current.filter((u) => u !== url) : [...current, url];
+      const copy = { ...prev };
+      if (updated.length > 0) {
+        copy[colorName] = updated;
+      } else {
+        delete copy[colorName];
+      }
+      return copy;
+    });
   };
 
   // Size Handlers
@@ -541,6 +571,14 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         }
       });
 
+      const cleanedColorImages: Record<string, string[]> = {};
+      colorsList.forEach((c) => {
+        const imgs = (colorImagesMap[c.name] || []).filter((u) => finalImages.includes(u));
+        if (imgs.length > 0) {
+          cleanedColorImages[c.name] = imgs;
+        }
+      });
+
       const payload: Partial<IProductItem> = {
         name: values.name.trim(),
         slug: values.slug
@@ -558,6 +596,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         warranty: values.warranty || undefined,
         video: values.video || undefined,
         colors: colorsArr.length > 0 ? colorsArr : undefined,
+        colorImages: Object.keys(cleanedColorImages).length > 0 ? cleanedColorImages : undefined,
         sizes: sizesList.length > 0 ? sizesList : undefined,
         sizePrices: Object.keys(cleanedSizePrices).length > 0 ? cleanedSizePrices : undefined,
         sizeStocks: Object.keys(cleanedSizeStocks).length > 0 ? cleanedSizeStocks : undefined,
@@ -925,35 +964,76 @@ export const ProductForm: React.FC<ProductFormProps> = ({
                     <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                       Active Color Swatches ({colorsList.length}):
                     </span>
-                    <div className="flex flex-wrap gap-2">
-                      {colorsList.map((c, idx) => (
-                        <div
-                          key={idx}
-                          className="pl-2.5 pr-2 py-1.5 rounded-xl border border-slate-200 bg-white shadow-xs flex items-center gap-2 text-xs"
-                        >
-                          <span
-                            className="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0"
-                            style={{ backgroundColor: c.hex }}
-                          />
-                          <span className="font-bold text-slate-800">{c.name}</span>
-                          <span className="text-[10px] font-mono text-slate-400 uppercase">
-                            ({c.hex})
-                          </span>
-                          {c.imageIndex !== undefined && c.imageIndex >= 0 && (
-                            <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-bold text-[9px] border border-blue-200">
-                              📷 Photo #{c.imageIndex + 1}
-                            </span>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveColor(idx)}
-                            className="text-slate-400 hover:text-red-600 ml-1 font-bold text-sm cursor-pointer"
-                            title="Remove color"
+                    <div className="space-y-2.5">
+                      {colorsList.map((c, idx) => {
+                        const selectedUrls = colorImagesMap[c.name] || [];
+                        return (
+                          <div
+                            key={idx}
+                            className="p-3 rounded-xl border border-slate-200 bg-white shadow-xs space-y-2 text-xs"
                           >
-                            ×
-                          </button>
-                        </div>
-                      ))}
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2">
+                                <span
+                                  className="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0"
+                                  style={{ backgroundColor: c.hex }}
+                                />
+                                <span className="font-bold text-slate-800">{c.name}</span>
+                                <span className="text-[10px] font-mono text-slate-400 uppercase">
+                                  ({c.hex})
+                                </span>
+                                {selectedUrls.length > 0 && (
+                                  <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-bold text-[10px] border border-blue-200">
+                                    {selectedUrls.length} angle photo(s) linked
+                                  </span>
+                                )}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveColor(idx)}
+                                className="text-slate-400 hover:text-red-600 ml-1 font-bold text-sm cursor-pointer"
+                                title="Remove color"
+                              >
+                                ×
+                              </button>
+                            </div>
+                            {imageUrls.length > 0 && (
+                              <div className="pt-1">
+                                <span className="text-[10px] font-semibold text-slate-500 block mb-1.5">
+                                  Select angle photos for {c.name} (shown on left gallery when color is clicked):
+                                </span>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {imageUrls.map((url, imgIdx) => {
+                                    const isLinked = selectedUrls.includes(url);
+                                    return (
+                                      <button
+                                        key={imgIdx}
+                                        type="button"
+                                        onClick={() => handleToggleColorImage(c.name, url)}
+                                        className={`relative w-11 h-11 rounded-lg overflow-hidden border-2 transition cursor-pointer ${
+                                          isLinked
+                                            ? "border-blue-600 ring-1 ring-blue-500"
+                                            : "border-slate-200 opacity-60 hover:opacity-100"
+                                        }`}
+                                        title={`Photo #${imgIdx + 1}`}
+                                      >
+                                        <img
+                                          src={url}
+                                          alt={`Angle ${imgIdx + 1}`}
+                                          className="w-full h-full object-cover"
+                                        />
+                                        <span className="absolute bottom-0 right-0 bg-black/70 text-white text-[8px] px-1">
+                                          #{imgIdx + 1}
+                                        </span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 ) : (
