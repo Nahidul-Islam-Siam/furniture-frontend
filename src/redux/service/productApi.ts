@@ -25,6 +25,7 @@ export interface IProductItem {
   images: string[];
   material?: string;
   colors?: string[];
+  colorImages?: Record<string, string[]>;
   sizes?: string[];
   sizePrices?: Record<string, number>;
   sizeStocks?: Record<string, number>;
