@@ -503,9 +503,10 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
   }, [product?.colors, product?.images]);
 
   const activeColorObj = parsedColors.length > 0
-    ? (parsedColors.find((c) => c.name === selectedColor) || parsedColors[0])
+    ? parsedColors.find((c) => c.name === selectedColor) || null
     : null;
   const activeColor = activeColorObj?.name || "";
+  const effectiveColor = activeColor || parsedColors[0]?.name || "";
 
   const displayedImages = useMemo(() => {
     if (!product) return [];
@@ -515,6 +516,19 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
       );
       if (matchedKey && product.colorImages[matchedKey]?.length > 0) {
         return product.colorImages[matchedKey];
+      }
+    }
+    // Initial view (no color selected): show general/cover photos excluding color-only angle photos (if any general photos exist)
+    if (product.colorImages && Object.keys(product.colorImages).length > 0) {
+      const linkedSet = new Set<string>();
+      Object.values(product.colorImages).forEach((arr) => {
+        if (Array.isArray(arr)) {
+          arr.forEach((u) => linkedSet.add(u));
+        }
+      });
+      const generalImages = product.images.filter((u) => !linkedSet.has(u));
+      if (generalImages.length > 0) {
+        return generalImages;
       }
     }
     return product.images;
@@ -554,7 +568,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
     return (
       product.variants.find((v) => {
         const colorOk =
-          !v.color || !activeColor || v.color.toLowerCase() === activeColor.toLowerCase();
+          !v.color || !effectiveColor || v.color.toLowerCase() === effectiveColor.toLowerCase();
         const sizeOk =
           !v.size || !activeSize || v.size.toLowerCase() === activeSize.toLowerCase();
         const attrOk =
@@ -607,29 +621,19 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
       : 0;
 
   const handleSelectColor = (c: { name: string; hex: string; imageIndex?: number }) => {
-    setSelectedColor(c.name);
-    const matchedKey = product?.colorImages
-      ? Object.keys(product.colorImages).find(
-          (k) => k.toLowerCase() === c.name.toLowerCase()
-        )
-      : undefined;
-    if (matchedKey && product?.colorImages?.[matchedKey]?.length) {
+    if (selectedColor === c.name) {
+      setSelectedColor("");
       setSelectedImageIndex(0);
-    } else if (
-      c.imageIndex !== undefined &&
-      c.imageIndex >= 0 &&
-      c.imageIndex < (product?.images?.length || 0)
-    ) {
-      setSelectedImageIndex(c.imageIndex);
-    } else {
-      setSelectedImageIndex(0);
+      return;
     }
+    setSelectedColor(c.name);
+    setSelectedImageIndex(0);
   };
 
   const cartProduct: Product | null = useMemo(() => {
     if (!product) return null;
     const attrParts = Object.values(activeAttrs).filter(Boolean);
-    const variantParts = [activeColor, activeSize, ...attrParts].filter(Boolean);
+    const variantParts = [effectiveColor, activeSize, ...attrParts].filter(Boolean);
     const variantSuffix = variantParts.length ? ` (${variantParts.join(" / ")})` : "";
     const variantTitle = `${product.name}${variantSuffix}`;
     const variantId = variantParts.length ? `${product.id}-${variantParts.join("-")}` : product.id;
@@ -656,7 +660,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
       deliveryOutsideDhaka: product.deliveryOutsideDhaka,
       tag: product.badgeText,
     };
-  }, [product, activeColor, activeSize, activeAttrs, activeSellingPrice, activeInStock, activeStockCount]);
+  }, [product, effectiveColor, activeSize, activeAttrs, activeSellingPrice, activeInStock, activeStockCount, displayedImages]);
 
   // Collect 5 related items merging backend products and static category peers
   const relatedProducts = useMemo(() => {
@@ -883,6 +887,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
               <div className="relative flex-1 aspect-square w-full overflow-hidden bg-[#fafaf8] border border-stone-100 group">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
+                  key={currentImage}
                   src={currentImage}
                   alt={`${product.name} - angle ${selectedImageIndex + 1}`}
                   fetchPriority="high"
@@ -1011,9 +1016,26 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-neutral-900 uppercase tracking-[0.1em] text-[11px]">
-                    Color / Finish: <strong className="text-stone-900 normal-case font-bold">{activeColor}</strong>
+                    Color / Finish:{" "}
+                    <strong className="text-stone-900 normal-case font-bold">
+                      {activeColor || "All Photos (Select a color)"}
+                    </strong>
                   </span>
-                  <span className="text-[10px] text-stone-400">{parsedColors.length} finish options</span>
+                  <div className="flex items-center gap-2">
+                    {activeColor && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedColor("");
+                          setSelectedImageIndex(0);
+                        }}
+                        className="text-[10px] font-semibold underline text-neutral-700 hover:text-black cursor-pointer"
+                      >
+                        Show All
+                      </button>
+                    )}
+                    <span className="text-[10px] text-stone-400">{parsedColors.length} finish options</span>
+                  </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2.5">
                   {parsedColors.map((c) => {
