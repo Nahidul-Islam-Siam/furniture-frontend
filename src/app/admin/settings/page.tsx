@@ -31,7 +31,13 @@ import {
   CheckCircleOutlined,
   CloudUploadOutlined,
   CarOutlined,
+  PictureOutlined,
+  PlusOutlined,
+  ArrowUpOutlined,
+  ArrowDownOutlined,
+  MenuOutlined,
 } from "@ant-design/icons";
+import { NavbarMenuSettingsTab } from "@/components/admin/NavbarMenuSettingsTab";
 import { useAppDispatch, useAppSelector } from "@/redux";
 import { useChangePasswordMutation } from "@/redux/service/auth/authApi";
 import {
@@ -59,6 +65,11 @@ import {
   DEFAULT_STORE_CONTENT,
 } from "@/lib/storeContent";
 import { uploadImageToCloudinary } from "@/lib/cloudinaryUpload";
+import {
+  HeroSlideItem,
+  DEFAULT_HERO_SLIDES,
+  parseHeroSlides,
+} from "@/lib/heroSlides";
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -108,6 +119,94 @@ export default function AdminSettingsPage() {
   const { data: dbAbout } = useGetAboutUsQuery();
   const { data: dbWarranty } = useGetSettingPageQuery("warranty-policy");
   const { data: dbDelivery } = useGetSettingPageQuery("delivery-charges");
+  const { data: dbHeroSlides } = useGetSettingPageQuery("hero-slides");
+
+  const [heroSlides, setHeroSlides] = useState<HeroSlideItem[]>(DEFAULT_HERO_SLIDES);
+  const [isSavingHeroSlides, setIsSavingHeroSlides] = useState(false);
+  const [uploadingSlideIdx, setUploadingSlideIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (dbHeroSlides?.data?.htmlContent) {
+      setHeroSlides(parseHeroSlides(dbHeroSlides.data.htmlContent));
+    }
+  }, [dbHeroSlides]);
+
+  const handleHeroSlideChange = (
+    idx: number,
+    field: keyof HeroSlideItem,
+    value: string
+  ) => {
+    setHeroSlides((prev) =>
+      prev.map((slide, i) => (i === idx ? { ...slide, [field]: value } : slide))
+    );
+  };
+
+  const handleHeroSlideImageUpload = async (idx: number, file: File) => {
+    setUploadingSlideIdx(idx);
+    try {
+      const res = await uploadImageToCloudinary(file);
+      handleHeroSlideChange(idx, "image", res.url);
+      message.success(`Slide ${idx + 1} image uploaded!`);
+    } catch (err: any) {
+      message.error(err?.message || "Failed to upload slide image");
+    } finally {
+      setUploadingSlideIdx(null);
+    }
+  };
+
+  const handleAddHeroSlide = () => {
+    setHeroSlides((prev) => [
+      ...prev,
+      {
+        id: `slide-${Date.now()}`,
+        image: "/images/catalog/doors/ufd25-royal-arch-main-gate.jpg",
+        alt: "Unique Engineering & Furniture Banner",
+        titleLead: "Custom CNC",
+        titleAccent: "Craftsmanship",
+        subtitle: "Built to Exact Specifications",
+        ctaHref: "/collections",
+        ctaLabel: "Shop Now",
+      },
+    ]);
+  };
+
+  const handleMoveHeroSlide = (idx: number, direction: -1 | 1) => {
+    const target = idx + direction;
+    if (target < 0 || target >= heroSlides.length) return;
+    setHeroSlides((prev) => {
+      const copy = [...prev];
+      const [moved] = copy.splice(idx, 1);
+      copy.splice(target, 0, moved);
+      return copy;
+    });
+  };
+
+  const handleRemoveHeroSlide = (idx: number) => {
+    if (heroSlides.length <= 1) {
+      message.warning("At least 1 hero slide is required.");
+      return;
+    }
+    setHeroSlides((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const handleSaveHeroSlides = async () => {
+    setIsSavingHeroSlides(true);
+    try {
+      await updateSettingPage({
+        slug: "hero-slides",
+        data: {
+          title: "Hero Banner Slides",
+          htmlContent: JSON.stringify(heroSlides),
+          isPublished: true,
+        },
+      }).unwrap();
+      message.success("Hero banner slides published to homepage!");
+    } catch (err: any) {
+      message.error(err?.data?.message || "Failed to save hero slides");
+    } finally {
+      setIsSavingHeroSlides(false);
+    }
+  };
 
   const [deliveryForm] = Form.useForm();
   const [isSavingDelivery, setIsSavingDelivery] = useState(false);
@@ -586,7 +685,7 @@ export default function AdminSettingsPage() {
         >
           Save Profile & Photo
         </Button>
-      </Form>
+      </Form>    
     </Card>
   );
 
@@ -950,6 +1049,206 @@ export default function AdminSettingsPage() {
     </Card>
   );
 
+  const heroSlidesTab = (
+    <Card
+      bordered={false}
+      style={{
+        borderRadius: 12,
+        boxShadow: "0 2px 10px rgba(0,0,0,0.03)",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-start",
+          flexWrap: "wrap",
+          gap: 12,
+          marginBottom: 20,
+        }}
+      >
+        <div>
+          <Title level={4} style={{ margin: 0 }}>
+            Homepage Hero Slideshow (Nadia Furniture Style)
+          </Title>
+          <Text type="secondary">
+            Upload different banner images for each slide, customize titles &amp; slogans, and reorder or add slides anytime.
+          </Text>
+        </div>
+        <Space wrap>
+          <Button
+            icon={<PlusOutlined />}
+            onClick={handleAddHeroSlide}
+          >
+            Add New Slide
+          </Button>
+          <Button
+            onClick={() => setHeroSlides(DEFAULT_HERO_SLIDES)}
+          >
+            Reset Defaults
+          </Button>
+          <Button
+            type="primary"
+            icon={<SaveOutlined />}
+            loading={isSavingHeroSlides}
+            onClick={handleSaveHeroSlides}
+          >
+            Save &amp; Publish Slides
+          </Button>
+        </Space>
+      </div>
+
+      <Space direction="vertical" size={16} style={{ width: "100%" }}>
+        {heroSlides.map((slide, idx) => (
+          <Card
+            key={slide.id || idx}
+            size="small"
+            title={`Slide #${idx + 1}: ${slide.titleLead} ${slide.titleAccent}`}
+            extra={
+              <Space size="small">
+                <Button
+                  size="small"
+                  icon={<ArrowUpOutlined />}
+                  disabled={idx === 0}
+                  onClick={() => handleMoveHeroSlide(idx, -1)}
+                />
+                <Button
+                  size="small"
+                  icon={<ArrowDownOutlined />}
+                  disabled={idx === heroSlides.length - 1}
+                  onClick={() => handleMoveHeroSlide(idx, 1)}
+                />
+                <Button
+                  size="small"
+                  danger
+                  icon={<DeleteOutlined />}
+                  onClick={() => handleRemoveHeroSlide(idx)}
+                />
+              </Space>
+            }
+            style={{ background: "#fafafa", borderRadius: 10 }}
+          >
+            <Row gutter={[16, 12]} align="middle">
+              <Col xs={24} md={7}>
+                <div
+                  style={{
+                    width: "100%",
+                    aspectRatio: "16 / 9",
+                    borderRadius: 8,
+                    overflow: "hidden",
+                    border: "1px solid #e5e7eb",
+                    background: "#111827",
+                    marginBottom: 8,
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={slide.image || "/images/image.png"}
+                    alt={slide.alt || `Slide ${idx + 1}`}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                </div>
+                <Upload
+                  accept="image/*"
+                  showUploadList={false}
+                  beforeUpload={(file) => {
+                    handleHeroSlideImageUpload(idx, file);
+                    return false;
+                  }}
+                >
+                  <Button
+                    block
+                    icon={<UploadOutlined />}
+                    loading={uploadingSlideIdx === idx}
+                  >
+                    Upload New Photo
+                  </Button>
+                </Upload>
+              </Col>
+
+              <Col xs={24} md={17}>
+                <Row gutter={[12, 12]}>
+                  <Col xs={24}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>
+                      Image URL (auto-filled when uploaded)
+                    </Text>
+                    <Input
+                      value={slide.image}
+                      onChange={(e) =>
+                        handleHeroSlideChange(idx, "image", e.target.value)
+                      }
+                      placeholder="/images/catalog/doors/ufd25-royal-arch-main-gate.jpg"
+                    />
+                  </Col>
+                  <Col xs={24} sm={12}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>
+                      Headline Part 1 (White Text)
+                    </Text>
+                    <Input
+                      value={slide.titleLead}
+                      onChange={(e) =>
+                        handleHeroSlideChange(idx, "titleLead", e.target.value)
+                      }
+                      placeholder="e.g. Engineering"
+                    />
+                  </Col>
+                  <Col xs={24} sm={12}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>
+                      Headline Part 2 (Blue Highlight)
+                    </Text>
+                    <Input
+                      value={slide.titleAccent}
+                      onChange={(e) =>
+                        handleHeroSlideChange(idx, "titleAccent", e.target.value)
+                      }
+                      placeholder="e.g. Excellence"
+                    />
+                  </Col>
+                  <Col xs={24}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>
+                      Slogan / Subtitle
+                    </Text>
+                    <Input
+                      value={slide.subtitle}
+                      onChange={(e) =>
+                        handleHeroSlideChange(idx, "subtitle", e.target.value)
+                      }
+                      placeholder="e.g. Crafted with Precision"
+                    />
+                  </Col>
+                  <Col xs={24} sm={12}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>
+                      Button Label
+                    </Text>
+                    <Input
+                      value={slide.ctaLabel}
+                      onChange={(e) =>
+                        handleHeroSlideChange(idx, "ctaLabel", e.target.value)
+                      }
+                      placeholder="e.g. Shop Now"
+                    />
+                  </Col>
+                  <Col xs={24} sm={12}>
+                    <Text type="secondary" style={{ fontSize: 12 }}>
+                      Button Link (e.g. /collections, /collections/door)
+                    </Text>
+                    <Input
+                      value={slide.ctaHref}
+                      onChange={(e) =>
+                        handleHeroSlideChange(idx, "ctaHref", e.target.value)
+                      }
+                      placeholder="/collections"
+                    />
+                  </Col>
+                </Row>
+              </Col>
+            </Row>
+          </Card>
+        ))}
+      </Space>
+    </Card>
+  );
+
   const tabItems = [
     {
       key: "profile",
@@ -980,6 +1279,26 @@ export default function AdminSettingsPage() {
         </span>
       ),
       children: deliveryTab,
+    },
+    {
+      key: "hero-slides",
+      label: (
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <PictureOutlined />
+          Hero Banner Slides
+        </span>
+      ),
+      children: heroSlidesTab,
+    },
+    {
+      key: "navbar-menu",
+      label: (
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <MenuOutlined />
+          Navbar Menu
+        </span>
+      ),
+      children: <NavbarMenuSettingsTab />,
     },
     {
       key: "privacy",

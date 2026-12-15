@@ -36,6 +36,9 @@ import {
 import { useGetUserQuery } from "@/redux/service/profileData";
 import { useLogoutMutation } from "@/redux/service/auth/authApi";
 import { useGetCategoriesQuery } from "@/redux/service/categoryApi";
+import { useGetProductsQuery } from "@/redux/service/productApi";
+import { useGetSettingPageQuery } from "@/redux/service/settingsApi";
+import { NavbarLinkItem, parseNavbarConfig } from "@/lib/navbarConfig";
 import { FOOTER_PROMOTIONS } from "@/data/gridData";
 
 interface NavbarProps {
@@ -54,33 +57,36 @@ const MOBILE_CATEGORIES: MobileCategoryGroup[] = [
     subItems: [
       { label: "All Collections", href: "/collections", tag: "Catalog" },
       { label: "Luxury CNC Gates & Doors", href: "/collections/door" },
-      { label: "CNC Metal Benches", href: "/collections" },
-      { label: "Wall Shelves & Hangers", href: "/collections" },
+      { label: "CNC Metal Benches", href: "/collections/benches-desks" },
+      { label: "Wall Shelves & Hangers", href: "/collections/cnc-racks" },
     ],
   },
   {
     label: "Doors & Gates",
     subItems: [
-      { label: "Royal CNC Main Gates", href: "/collections/door" },
-      { label: "Security Metal Doors", href: "/collections/door" },
+      { label: "All Doors & Gates", href: "/collections/door" },
+      { label: "Royal CNC Main Gates", href: "/collections/door?q=gate" },
+      { label: "Security Metal Doors", href: "/collections/door?q=door" },
       { label: "Custom Door Sizing", href: "/contact", tag: "Bespoke" },
     ],
   },
   {
     label: "Benches & Desks",
     subItems: [
-      { label: "Garden & Patio Benches", href: "/collections" },
-      { label: "Steel-Wood Table Sets", href: "/collections" },
-      { label: "Study & Computer Desks", href: "/collections" },
+      { label: "All Benches & Desks", href: "/collections/benches-desks" },
+      { label: "Garden & Patio Benches", href: "/collections/benches-desks?q=bench" },
+      { label: "Steel-Wood Table Sets", href: "/collections/benches-desks?q=table" },
+      { label: "Study & Computer Desks", href: "/collections/benches-desks?q=desk" },
     ],
   },
   {
     label: "CNC & Racks",
     subItems: [
-      { label: "CNC Ceilings & Pergolas", href: "/collections" },
-      { label: "Staircase Railings", href: "/collections" },
-      { label: "Shoe & Showroom Displays", href: "/collections" },
-      { label: "Industrial Cable Trays", href: "/collections" },
+      { label: "All CNC & Racks", href: "/collections/cnc-racks" },
+      { label: "CNC Ceilings & Pergolas", href: "/collections/cnc-racks?q=ceiling" },
+      { label: "Staircase Railings", href: "/collections/cnc-racks?q=railing" },
+      { label: "Shoe & Showroom Displays", href: "/collections/cnc-racks?q=shoe" },
+      { label: "Industrial Cable Trays", href: "/collections/cnc-racks?q=cable" },
     ],
   },
   {
@@ -147,17 +153,17 @@ const DESKTOP_MEGA_MENUS: DesktopMegaMenu[] = [
       },
       {
         title: "Steel-Wood Benches",
-        href: "/collections",
+        href: "/collections/benches-desks",
         image: "/images/catalog/benches/ufb29-steel-wood-table-bench-set.jpg",
       },
       {
         title: "CNC False Ceilings",
-        href: "/collections",
+        href: "/collections/cnc-racks?q=ceiling",
         image: "/images/catalog/ceilings/ufr1-geometric-false-ceiling.jpg",
       },
       {
         title: "Wall Shelves & Hooks",
-        href: "/collections",
+        href: "/collections/cnc-racks?q=shelf",
         image: "/images/cnc-wall-shelf.jpg",
       },
     ],
@@ -170,10 +176,10 @@ const DESKTOP_MEGA_MENUS: DesktopMegaMenu[] = [
       {
         heading: "CNC Doors & Gates",
         links: [
-          { label: "Royal Arch Main Gates", href: "/collections/door" },
-          { label: "Gold & Black Security Doors", href: "/collections/door" },
-          { label: "Floral Laser-Cut Doors", href: "/collections/door" },
-          { label: "Geometric Partition Doors", href: "/collections/door" },
+          { label: "Royal Arch Main Gates", href: "/collections/door?q=royal" },
+          { label: "Gold & Black Security Doors", href: "/collections/door?q=gold" },
+          { label: "Floral Laser-Cut Doors", href: "/collections/door?q=floral" },
+          { label: "Geometric Partition Doors", href: "/collections/door?q=door" },
           { label: "Shop All Doors", href: "/collections/door", emphasize: true },
         ],
       },
@@ -190,22 +196,22 @@ const DESKTOP_MEGA_MENUS: DesktopMegaMenu[] = [
     cards: [
       {
         title: "Royal Arch Main Gate",
-        href: "/collections/door",
+        href: "/collections/door?q=royal",
         image: "/images/catalog/doors/ufd25-royal-arch-main-gate.jpg",
       },
       {
         title: "Champagne Floral Door",
-        href: "/collections/door",
+        href: "/collections/door?q=floral",
         image: "/images/catalog/doors/ufd26-champagne-floral-door.jpg",
       },
       {
         title: "Arched Double Gate",
-        href: "/collections/door",
+        href: "/collections/door?q=arched",
         image: "/images/catalog/doors/ufd22-arched-black-door.jpg",
       },
       {
         title: "Gold & Black Interior Door",
-        href: "/collections/door",
+        href: "/collections/door?q=gold",
         image: "/images/catalog/doors/ufd23-gold-black-interior-door.jpg",
       },
     ],
@@ -213,22 +219,23 @@ const DESKTOP_MEGA_MENUS: DesktopMegaMenu[] = [
   {
     key: "benches-desks",
     label: "Benches & Desks",
-    href: "/collections",
+    href: "/collections/benches-desks",
     columns: [
       {
         heading: "Benches & Seating",
         links: [
-          { label: "Steel-Wood Table Sets", href: "/collections" },
-          { label: "Floral Patio Benches", href: "/collections" },
-          { label: "Geometric Lattice Benches", href: "/collections" },
-          { label: "Custom Engraved Benches", href: "/collections" },
-          { label: "Study & Computer Desks", href: "/collections" },
+          { label: "Steel-Wood Table Sets", href: "/collections/benches-desks?q=table" },
+          { label: "Floral Patio Benches", href: "/collections/benches-desks?q=floral" },
+          { label: "Geometric Lattice Benches", href: "/collections/benches-desks?q=lattice" },
+          { label: "Custom Engraved Benches", href: "/collections/benches-desks?q=bench" },
+          { label: "Study & Computer Desks", href: "/collections/benches-desks?q=desk" },
+          { label: "Shop All Benches & Desks", href: "/collections/benches-desks", emphasize: true },
         ],
       },
       {
         heading: "Custom Orders",
         links: [
-          { label: "Home, Cafe & Garden", href: "/collections" },
+          { label: "Home, Cafe & Garden", href: "/collections/benches-desks" },
           { label: "Custom Dimension Quote", href: "/contact" },
           { label: "Nationwide Delivery", href: "/warranty" },
         ],
@@ -237,22 +244,22 @@ const DESKTOP_MEGA_MENUS: DesktopMegaMenu[] = [
     cards: [
       {
         title: "Table & 2-Bench Set",
-        href: "/collections",
+        href: "/collections/benches-desks?q=table",
         image: "/images/catalog/benches/ufb29-steel-wood-table-bench-set.jpg",
       },
       {
         title: "Floral Patio Bench",
-        href: "/collections",
+        href: "/collections/benches-desks?q=floral",
         image: "/images/catalog/benches/ufb31-floral-patio-bench.jpg",
       },
       {
         title: "Lattice Porch Bench",
-        href: "/collections",
+        href: "/collections/benches-desks?q=lattice",
         image: "/images/catalog/benches/ufb33-lattice-porch-bench.jpg",
       },
       {
         title: "Steel-Wood Study Desk",
-        href: "/collections",
+        href: "/collections/benches-desks?q=desk",
         image: "/images/catalog/racks-and-desks/steel-wood-study-desk.jpg",
       },
     ],
@@ -260,22 +267,23 @@ const DESKTOP_MEGA_MENUS: DesktopMegaMenu[] = [
   {
     key: "cnc-racks",
     label: "CNC & Racks",
-    href: "/collections",
+    href: "/collections/cnc-racks",
     columns: [
       {
         heading: "Architectural & Decor",
         links: [
-          { label: "CNC Ceilings & Pergolas", href: "/collections" },
-          { label: "Staircase Railings", href: "/collections" },
-          { label: "Wall Shelves & Hangers", href: "/collections" },
+          { label: "CNC Ceilings & Pergolas", href: "/collections/cnc-racks?q=ceiling" },
+          { label: "Staircase Railings", href: "/collections/cnc-racks?q=railing" },
+          { label: "Wall Shelves & Hangers", href: "/collections/cnc-racks?q=shelf" },
+          { label: "Shop All CNC & Racks", href: "/collections/cnc-racks", emphasize: true },
         ],
       },
       {
         heading: "Showroom & Industrial",
         links: [
-          { label: "Shoe Display Racks", href: "/collections" },
-          { label: "Superstore Gondola Racks", href: "/collections" },
-          { label: "Industrial Cable Trays", href: "/collections" },
+          { label: "Shoe Display Racks", href: "/collections/cnc-racks?q=shoe" },
+          { label: "Superstore Gondola Racks", href: "/collections/cnc-racks?q=gondola" },
+          { label: "Industrial Cable Trays", href: "/collections/cnc-racks?q=cable" },
           { label: "Request Quote", href: "/contact", emphasize: true },
         ],
       },
@@ -283,22 +291,22 @@ const DESKTOP_MEGA_MENUS: DesktopMegaMenu[] = [
     cards: [
       {
         title: "Rooftop Leaf Pergola",
-        href: "/collections",
+        href: "/collections/cnc-racks?q=pergola",
         image: "/images/catalog/ceilings/ufr3-rooftop-leaf-pergola.jpg",
       },
       {
         title: "CNC Staircase Railing",
-        href: "/collections",
+        href: "/collections/cnc-racks?q=railing",
         image: "/images/catalog/railings/leaf-palm-stair-railing.jpg",
       },
       {
         title: "Showroom Shoe Displays",
-        href: "/collections",
+        href: "/collections/cnc-racks?q=shoe",
         image: "/images/catalog/racks-and-desks/shoe-display-racks.jpg",
       },
       {
         title: "CNC Wall Hangers",
-        href: "/collections",
+        href: "/collections/cnc-racks?q=hanger",
         image: "/images/cnc-wall-hanger.jpg",
       },
     ],
@@ -378,6 +386,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
   }, [profileRes, user, hasSession, accessToken, dispatch]);
 
   const { data: catRes } = useGetCategoriesQuery();
+  const { data: prodRes } = useGetProductsQuery({ limit: 100 });
+  const { data: navbarSettingRes } = useGetSettingPageQuery("navbar-menu");
+  const parsedNavbar = useMemo(
+    () => parseNavbarConfig(navbarSettingRes?.data?.htmlContent),
+    [navbarSettingRes]
+  );
+  const dbProducts = useMemo(() => prodRes?.data || [], [prodRes]);
   const dbCategories = useMemo(
     () => (catRes?.data || []).filter((c: any) => c.isActive !== false && !c.parentCategory),
     [catRes]
@@ -388,54 +403,84 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
   );
 
   const desktopMegaMenus = useMemo(() => {
-    if (dbCategories.length === 0) return DESKTOP_MEGA_MENUS;
-    return DESKTOP_MEGA_MENUS.map((menu) => {
-      if (menu.key === "collections") {
-        const dynamicLinks = [
+    const resolveProductHref = (title: string, fallbackHref: string) => {
+      if (fallbackHref.startsWith("/products/")) return fallbackHref;
+      if (dbProducts.length === 0) return fallbackHref;
+      const tokens = title
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .split(/\s+/)
+        .filter((t) => t.length > 2 && !["and", "the", "cnc", "set"].includes(t));
+      let best: any = null;
+      let bestScore = 0;
+      for (const p of dbProducts) {
+        const hay = `${p.name || ""} ${p.slug || ""}`.toLowerCase();
+        const score = tokens.reduce((acc, t) => (hay.includes(t) ? acc + 1 : acc), 0);
+        if (score > bestScore) {
+          bestScore = score;
+          best = p;
+        }
+      }
+      return best && bestScore >= 1 && best.slug ? `/products/${best.slug}` : fallbackHref;
+    };
+
+    const baseMenus = parsedNavbar.megaMenus?.length
+      ? parsedNavbar.megaMenus
+      : DESKTOP_MEGA_MENUS;
+
+    return baseMenus.map((menu) => {
+      if (menu.key === "collections" && dbCategories.length > 0 && !navbarSettingRes?.data?.htmlContent) {
+        const dynamicLinks: NavbarLinkItem[] = [
           ...dbCategories.map((c) => ({
             label: c.name,
             href: `/collections/${c.slug}`,
           })),
           { label: "Shop All", href: "/collections", emphasize: true },
         ];
-        const subCatLinks =
+        const subCatLinks: NavbarLinkItem[] =
           dbSubCategories.length > 0
             ? dbSubCategories.slice(0, 6).map((sub) => ({
                 label: sub.name,
                 href: `/collections/${sub.slug}`,
               }))
             : [
-                { label: "CNC Laser Doors & Gates", href: "/collections" },
-                { label: "Executive Seating", href: "/collections/chair" },
+                { label: "CNC Laser Doors & Gates", href: "/collections/door" },
+                { label: "Benches & Desks", href: "/collections/benches-desks" },
                 { label: "Custom Fabrication", href: "/contact" },
                 { label: "5-Year Warranty", href: "/warranty" },
               ];
         const dynamicCards: [MegaMenuCard, MegaMenuCard, MegaMenuCard, MegaMenuCard] = [
           dbCategories[0]
             ? { title: dbCategories[0].name, href: `/collections/${dbCategories[0].slug}`, image: dbCategories[0].image || "/images/cnc-wall-hanger.jpg" }
-            : menu.cards[0],
+            : (menu.cards[0] || DESKTOP_MEGA_MENUS[0].cards[0]),
           dbCategories[1]
             ? { title: dbCategories[1].name, href: `/collections/${dbCategories[1].slug}`, image: dbCategories[1].image || "/images/cnc-wall-shelf.jpg" }
-            : menu.cards[1],
+            : (menu.cards[1] || DESKTOP_MEGA_MENUS[0].cards[1]),
           dbCategories[2]
             ? { title: dbCategories[2].name, href: `/collections/${dbCategories[2].slug}`, image: dbCategories[2].image || "/images/image.png" }
-            : menu.cards[2],
+            : (menu.cards[2] || DESKTOP_MEGA_MENUS[0].cards[2]),
           dbCategories[3]
             ? { title: dbCategories[3].name, href: `/collections/${dbCategories[3].slug}`, image: dbCategories[3].image || "/images/904244067_1854399275688210_2979974784891532611_n.jpg" }
-            : menu.cards[3],
+            : (menu.cards[3] || DESKTOP_MEGA_MENUS[0].cards[3]),
         ];
         return {
           ...menu,
           columns: [
             { heading: "All Categories", links: dynamicLinks },
             { heading: dbSubCategories.length > 0 ? "Sub-Categories" : "Curated Series", links: subCatLinks },
-          ] as [MegaMenuColumn, MegaMenuColumn],
+          ],
           cards: dynamicCards,
         };
       }
-      return menu;
+      return {
+        ...menu,
+        cards: (menu.cards || []).map((card) => ({
+          ...card,
+          href: resolveProductHref(card.title, card.href),
+        })),
+      };
     });
-  }, [dbCategories, dbSubCategories]);
+  }, [dbCategories, dbSubCategories, dbProducts, parsedNavbar, navbarSettingRes]);
 
   const mobileCategories = useMemo<MobileCategoryGroup[]>(() => {
     if (dbCategories.length === 0) return MOBILE_CATEGORIES;
@@ -703,17 +748,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             {desktopMegaMenus.map((menu) => {
               const isActive = activeMegaKey === menu.key;
               return (
-                <button
+                <Link
                   key={menu.key}
-                  type="button"
+                  href={menu.href}
                   aria-expanded={isActive}
                   aria-controls="desktop-mega-menu-panel"
                   onMouseEnter={() => openMegaMenu(menu.key)}
                   onFocus={() => openMegaMenu(menu.key)}
-                  onClick={() =>
-                    isActive ? closeMegaMenuNow() : openMegaMenu(menu.key)
-                  }
-                  className={`relative py-2 bg-transparent border-0 outline-none cursor-pointer transition-colors after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0.5 after:h-[1.5px] after:transition-transform after:duration-200 after:origin-center ${
+                  onClick={closeMegaMenuNow}
+                  className={`relative py-2 no-underline hover:no-underline transition-colors after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0.5 after:h-[1.5px] after:transition-transform after:duration-200 after:origin-center ${
                     isTransparent
                       ? `text-white hover:text-white/85 after:bg-white ${
                           isActive ? "after:scale-x-100" : "after:scale-x-0"
@@ -724,35 +767,29 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
                   }`}
                 >
                   {menu.label}
-                </button>
+                </Link>
               );
             })}
 
-            <Link
-              href="/about"
-              onMouseEnter={closeMegaMenuNow}
-              onFocus={closeMegaMenuNow}
-              className={`py-2 no-underline hover:no-underline transition-colors ${
-                isTransparent
-                  ? "text-white hover:text-white/85"
-                  : "text-neutral-800 hover:text-black"
-              }`}
-            >
-              About UEF
-            </Link>
-
-            <Link
-              href="/contact"
-              onMouseEnter={closeMegaMenuNow}
-              onFocus={closeMegaMenuNow}
-              className={`py-2 no-underline hover:no-underline transition-colors ${
-                isTransparent
-                  ? "text-cyan-200 hover:text-white"
-                  : "text-cyan-700 hover:text-cyan-900"
-              }`}
-            >
-              Custom Order
-            </Link>
+            {(parsedNavbar.extraLinks || []).map((linkItem) => (
+              <Link
+                key={`${linkItem.label}-${linkItem.href}`}
+                href={linkItem.href}
+                onMouseEnter={closeMegaMenuNow}
+                onFocus={closeMegaMenuNow}
+                className={`py-2 no-underline hover:no-underline transition-colors ${
+                  linkItem.highlight
+                    ? isTransparent
+                      ? "text-cyan-200 hover:text-white"
+                      : "text-cyan-700 hover:text-cyan-900"
+                    : isTransparent
+                    ? "text-white hover:text-white/85"
+                    : "text-neutral-800 hover:text-black"
+                }`}
+              >
+                {linkItem.label}
+              </Link>
+            ))}
           </nav>
 
           {/* Right: Search, Cart, & Auth-Aware Account Trigger */}

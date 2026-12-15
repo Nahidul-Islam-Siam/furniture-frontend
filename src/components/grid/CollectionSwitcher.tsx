@@ -308,6 +308,17 @@ export const CollectionSwitcher = () => {
             </motion.div>
           </AnimatePresence>
         )}
+
+        {/* View All Products (A-Z) CTA */}
+        <div className="mt-12 text-center">
+          <Link
+            href="/collections?sort=name"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-neutral-900 hover:bg-black text-white text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-full shadow-md hover:shadow-lg transition-all duration-200 no-underline"
+          >
+            <span>View All Products (A–Z)</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </div>
     </section>
   );

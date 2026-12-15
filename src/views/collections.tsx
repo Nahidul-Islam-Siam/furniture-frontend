@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ALL_PRODUCTS, Product } from '../data/gridData';
 import { useQuickView } from '../context/QuickViewContext';
@@ -13,8 +13,14 @@ import { useGetCategoriesQuery } from '@/redux/service/categoryApi';
 
 export default function Collections() {
   const params = useParams<{ category?: string }>();
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const category = params?.category;
-  const [selectedSort, setSelectedSort] = useState<'featured' | 'price-asc' | 'price-desc' | 'name'>('featured');
+  const queryKeyword = (searchParams.get('q') || '').trim();
+  const urlSort = searchParams.get('sort');
+  const [selectedSort, setSelectedSort] = useState<'featured' | 'price-asc' | 'price-desc' | 'name'>(
+    urlSort === 'name' ? 'name' : 'featured'
+  );
   const [selectedSubCatSlug, setSelectedSubCatSlug] = useState<string>('all');
   const [inStockOnly, setInStockOnly] = useState(false);
   const [hoveredProductId, setHoveredProductId] = useState<string | null>(null);
@@ -38,6 +44,12 @@ export default function Collections() {
   useEffect(() => {
     setSelectedSubCatSlug('all');
   }, [category]);
+
+  useEffect(() => {
+    if (urlSort === 'name' || urlSort === 'price-asc' || urlSort === 'price-desc' || urlSort === 'featured') {
+      setSelectedSort(urlSort);
+    }
+  }, [urlSort]);
 
   const topLevelCategories = useMemo(() => {
     if (!categoriesData?.data) return [];
@@ -67,13 +79,17 @@ export default function Collections() {
   // Normalize category name
   const currentCategoryName = useMemo(() => {
     if (currentCategoryObj) return currentCategoryObj.name;
-    if (!category) return 'All Products';
-    if (category.toLowerCase() === 'chair') return 'Chairs';
-    if (category.toLowerCase() === 'table') return 'Tables & Desks';
-    if (category.toLowerCase() === 'sofa') return 'Sofas';
-    if (category.toLowerCase() === 'storage') return 'Storage & Credenzas';
+    if (!category) return queryKeyword ? `Results for "${queryKeyword}"` : 'All Products';
+    const lower = category.toLowerCase();
+    if (lower === 'benches-desks') return 'Benches & Desks';
+    if (lower === 'cnc-racks') return 'CNC & Racks';
+    if (lower === 'doors-gates') return 'Doors & Gates';
+    if (lower === 'chair') return 'Chairs';
+    if (lower === 'table') return 'Tables & Desks';
+    if (lower === 'sofa') return 'Sofas';
+    if (lower === 'storage') return 'Storage & Credenzas';
     return category.charAt(0).toUpperCase() + category.slice(1);
-  }, [category, currentCategoryObj]);
+  }, [category, currentCategoryObj, queryKeyword]);
 
   // Map Backend Products to Frontend Product interface
   const liveProducts: Product[] = useMemo(() => {
@@ -136,16 +152,36 @@ export default function Collections() {
           if (p.categoryId === currentCategoryObj._id) return true;
           if (p.subCategoryId === currentCategoryObj._id) return true;
         }
-        const itemCat = p.category.toLowerCase();
+        const itemCat = (p.category || '').toLowerCase();
         const itemCatSlug = (p.categorySlug || '').toLowerCase();
         const itemSub = (p.subCategorySlug || '').toLowerCase();
+        const itemTitle = (p.title || '').toLowerCase();
+        const combined = `${itemTitle} ${itemCat} ${itemCatSlug} ${itemSub}`;
+
         if (itemCatSlug && itemCatSlug === catLower) return true;
         if (itemSub && itemSub === catLower) return true;
+        if (catLower === 'benches-desks') {
+          return /bench|desk|table/.test(combined);
+        }
+        if (catLower === 'cnc-racks') {
+          return /ceiling|pergola|railing|stair|shelf|shelves|rack|hanger|tray|gondola|display/.test(combined);
+        }
+        if (catLower === 'doors-gates' || catLower === 'door') {
+          return /door|gate/.test(combined);
+        }
         if (catLower === 'chair') return itemCat.includes('chair');
         if (catLower === 'table') return itemCat.includes('table') || itemCat.includes('desk');
         if (catLower === 'sofa' || catLower === 'grid-sofa-collection') return itemCat.includes('sofa');
         if (catLower === 'storage') return itemCat.includes('storage') || itemCat.includes('credenza');
-        return itemCat.includes(catLower);
+        return itemCat.includes(catLower) || itemTitle.includes(catLower);
+      });
+    }
+
+    if (queryKeyword) {
+      const q = queryKeyword.toLowerCase();
+      prods = prods.filter((p: any) => {
+        const hay = `${p.title || ''} ${p.category || ''} ${p.categorySlug || ''} ${p.subCategorySlug || ''} ${p.description || ''}`.toLowerCase();
+        return hay.includes(q);
       });
     }
 
@@ -208,6 +244,15 @@ export default function Collections() {
 
           {/* Category Quick Pills (Dynamic from DB) */}
           <div className="flex flex-wrap items-center gap-2 mt-6">
+            {queryKeyword && (
+              <button
+                type="button"
+                onClick={() => router.push(category ? `/collections/${category}` : '/collections')}
+                className="px-3.5 py-2 text-xs font-semibold rounded-full bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition-all cursor-pointer"
+              >
+                Filter: &ldquo;{queryKeyword}&rdquo; &times;
+              </button>
+            )}
             <Link
               href="/collections"
               className={`px-4 py-2 text-xs font-semibold rounded-full border transition-all ${
