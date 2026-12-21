@@ -41,6 +41,7 @@ import {
   BANGLADESH_DISTRICTS,
   ALL_DISTRICT_NAMES,
 } from "@/lib/bangladesh-geo";
+import { SearchableLocationSelect } from "@/components/checkout/SearchableLocationSelect";
 import { DELIVERY_RATES } from "@/lib/delivery-config";
 import { MOBILE_BANKING_CONFIG, BANK_TRANSFER_CONFIG } from "@/lib/payment-config";
 import { useGetSettingPageQuery } from "@/redux/service/settingsApi";
@@ -124,7 +125,7 @@ export default function CheckoutPage() {
       setDistrict("Gazipur");
       setThana("Gazipur Sadar");
     } else {
-      setDistrict("Chittagong");
+      setDistrict("Chattogram");
       setThana("Agrabad");
     }
   };
@@ -582,38 +583,47 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
-                {/* District & Thana Dropdowns */}
+                {/* District & Thana Searchable Dropdowns */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-neutral-700 uppercase tracking-wider">
                       District *
                     </label>
-                    <select
+                    <SearchableLocationSelect
                       value={district}
-                      onChange={(e) => handleDistrictChange(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-neutral-200 bg-white focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition"
-                    >
-                      {ALL_DISTRICT_NAMES.map((d) => (
-                        <option key={d} value={d}>
-                          {d} ({BANGLADESH_DISTRICTS[d]?.zone === "inside_dhaka" ? "Inside Dhaka" : BANGLADESH_DISTRICTS[d]?.zone === "sub_dhaka" ? "Sub-Dhaka" : "Outside Dhaka"})
-                        </option>
-                      ))}
-                    </select>
+                      onChange={handleDistrictChange}
+                      searchPlaceholder="Search any of 64 districts or division..."
+                      options={ALL_DISTRICT_NAMES.map((d) => {
+                        const info = BANGLADESH_DISTRICTS[d];
+                        const zoneLabel =
+                          info?.zone === "inside_dhaka"
+                            ? "Inside Dhaka"
+                            : info?.zone === "sub_dhaka"
+                            ? "Sub-Dhaka"
+                            : "Outside Dhaka";
+                        return {
+                          value: d,
+                          label: `${info?.name || d} (${zoneLabel})`,
+                          keywords: `${info?.division || ""} ${zoneLabel}`,
+                        };
+                      })}
+                    />
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-neutral-700 uppercase tracking-wider">
                       Thana / Upazila / Area *
                     </label>
-                    <select
+                    <SearchableLocationSelect
                       value={thana}
-                      onChange={(e) => setThana(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-neutral-200 bg-white focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition"
-                    >
-                      {availableThanas.map((t) => (
-                        <option key={t} value={t}>{t}</option>
-                      ))}
-                    </select>
+                      onChange={setThana}
+                      allowCustom={true}
+                      searchPlaceholder="Search area or type custom place..."
+                      options={availableThanas.map((t) => ({
+                        value: t,
+                        label: t,
+                      }))}
+                    />
                   </div>
                 </div>
 
@@ -1345,10 +1355,6 @@ export default function CheckoutPage() {
                   <div className="flex items-center gap-2">
                     <Truck className="size-4 text-neutral-600 shrink-0" />
                     <span>Nationwide Safe Delivery with Unboxing Inspection</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Wrench className="size-4 text-amber-500 shrink-0" />
-                    <span>Free Assembly Assistance Inside Dhaka</span>
                   </div>
                 </div>
               </div>
