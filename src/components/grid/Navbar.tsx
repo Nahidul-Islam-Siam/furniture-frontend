@@ -57,6 +57,7 @@ const MOBILE_CATEGORIES: MobileCategoryGroup[] = [
     subItems: [
       { label: "All Collections", href: "/collections", tag: "Catalog" },
       { label: "Luxury CNC Gates & Doors", href: "/collections/door" },
+      { label: "Chairs", href: "/collections/chair" },
       { label: "CNC Metal Benches", href: "/collections/benches-desks" },
       { label: "Wall Shelves & Hangers", href: "/collections/cnc-racks" },
     ],

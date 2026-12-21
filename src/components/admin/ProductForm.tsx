@@ -272,7 +272,24 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         dimensionWidth: initialProduct.dimensions?.width,
         dimensionHeight: initialProduct.dimensions?.height,
         dimensionDepth: initialProduct.dimensions?.depth,
-        dimensionUnit: initialProduct.dimensions?.unit || "inch",
+        widthUnit:
+          initialProduct.dimensions?.widthUnit ||
+          (initialProduct.dimensions?.unit === "inch"
+            ? "in"
+            : initialProduct.dimensions?.unit) ||
+          "in",
+        depthUnit:
+          initialProduct.dimensions?.depthUnit ||
+          (initialProduct.dimensions?.unit === "inch"
+            ? "in"
+            : initialProduct.dimensions?.unit) ||
+          "in",
+        heightUnit:
+          initialProduct.dimensions?.heightUnit ||
+          (initialProduct.dimensions?.unit === "inch"
+            ? "in"
+            : initialProduct.dimensions?.unit) ||
+          "in",
         weight: initialProduct.weight,
         description: initialProduct.description || "",
         isAvailable: initialProduct.isAvailable ?? true,
@@ -607,7 +624,10 @@ export const ProductForm: React.FC<ProductFormProps> = ({
               width: values.dimensionWidth ? Number(values.dimensionWidth) : undefined,
               height: values.dimensionHeight ? Number(values.dimensionHeight) : undefined,
               depth: values.dimensionDepth ? Number(values.dimensionDepth) : undefined,
-              unit: values.dimensionUnit || "inch",
+              unit: values.widthUnit || "in",
+              widthUnit: values.widthUnit || "in",
+              depthUnit: values.depthUnit || "in",
+              heightUnit: values.heightUnit || "in",
             }
           : undefined,
         weight: values.weight ? Number(values.weight) : undefined,
@@ -1288,29 +1308,53 @@ export const ProductForm: React.FC<ProductFormProps> = ({
                     Exact Physical Dimensions (For room planning &amp; CNC specs):
                   </span>
                   <Row gutter={12}>
-                    <Col xs={12} sm={6}>
-                      <Form.Item name="dimensionWidth" label="Width">
-                        <InputNumber style={{ width: "100%" }} min={0} placeholder="e.g. 24" className="rounded-xl" />
-                      </Form.Item>
+                    <Col xs={24} sm={8}>
+                      <div className="mb-1 text-xs font-medium text-slate-700">Width</div>
+                      <Space.Compact style={{ width: "100%" }}>
+                        <Form.Item name="dimensionWidth" noStyle>
+                          <InputNumber style={{ width: "62%" }} min={0} placeholder="e.g. 24" />
+                        </Form.Item>
+                        <Form.Item name="widthUnit" initialValue="in" noStyle>
+                          <Select style={{ width: "38%" }}>
+                            <Option value="in">in</Option>
+                            <Option value="cm">cm</Option>
+                            <Option value="mm">mm</Option>
+                            <Option value="ft">ft</Option>
+                          </Select>
+                        </Form.Item>
+                      </Space.Compact>
                     </Col>
-                    <Col xs={12} sm={6}>
-                      <Form.Item name="dimensionDepth" label="Depth">
-                        <InputNumber style={{ width: "100%" }} min={0} placeholder="e.g. 22" className="rounded-xl" />
-                      </Form.Item>
+                    <Col xs={24} sm={8}>
+                      <div className="mb-1 text-xs font-medium text-slate-700">Depth</div>
+                      <Space.Compact style={{ width: "100%" }}>
+                        <Form.Item name="dimensionDepth" noStyle>
+                          <InputNumber style={{ width: "62%" }} min={0} placeholder="e.g. 22" />
+                        </Form.Item>
+                        <Form.Item name="depthUnit" initialValue="in" noStyle>
+                          <Select style={{ width: "38%" }}>
+                            <Option value="in">in</Option>
+                            <Option value="cm">cm</Option>
+                            <Option value="mm">mm</Option>
+                            <Option value="ft">ft</Option>
+                          </Select>
+                        </Form.Item>
+                      </Space.Compact>
                     </Col>
-                    <Col xs={12} sm={6}>
-                      <Form.Item name="dimensionHeight" label="Height">
-                        <InputNumber style={{ width: "100%" }} min={0} placeholder="e.g. 42" className="rounded-xl" />
-                      </Form.Item>
-                    </Col>
-                    <Col xs={12} sm={6}>
-                      <Form.Item name="dimensionUnit" label="Unit">
-                        <Select defaultValue="inch" className="rounded-xl">
-                          <Option value="inch">Inches (in)</Option>
-                          <Option value="cm">Centimeters (cm)</Option>
-                          <Option value="mm">Millimeters (mm)</Option>
-                        </Select>
-                      </Form.Item>
+                    <Col xs={24} sm={8}>
+                      <div className="mb-1 text-xs font-medium text-slate-700">Height</div>
+                      <Space.Compact style={{ width: "100%" }}>
+                        <Form.Item name="dimensionHeight" noStyle>
+                          <InputNumber style={{ width: "62%" }} min={0} placeholder="e.g. 42" />
+                        </Form.Item>
+                        <Form.Item name="heightUnit" initialValue="in" noStyle>
+                          <Select style={{ width: "38%" }}>
+                            <Option value="in">in</Option>
+                            <Option value="cm">cm</Option>
+                            <Option value="mm">mm</Option>
+                            <Option value="ft">ft</Option>
+                          </Select>
+                        </Form.Item>
+                      </Space.Compact>
                     </Col>
                   </Row>
 

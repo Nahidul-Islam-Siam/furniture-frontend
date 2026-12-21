@@ -1333,9 +1333,20 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                     <div className="flex justify-between gap-4 py-1.5 border-b border-stone-100">
                       <dt className="font-semibold text-neutral-800">Dimensions</dt>
                       <dd className="m-0 text-stone-600 text-right">
-                        {product.dimensions.width || "-"}&quot; W ×{" "}
-                        {product.dimensions.depth || "-"}&quot; D ×{" "}
-                        {product.dimensions.height || "-"}&quot; H
+                        {(() => {
+                          const fmtUnit = (u?: string) => {
+                            const raw = (u || product.dimensions?.unit || "in").toLowerCase();
+                            if (raw === "in" || raw === "inch" || raw === "inches") return '"';
+                            return ` ${raw}`;
+                          };
+                          return (
+                            <>
+                              {product.dimensions.width ? `${product.dimensions.width}${fmtUnit(product.dimensions.widthUnit)}` : "-"} W ×{" "}
+                              {product.dimensions.depth ? `${product.dimensions.depth}${fmtUnit(product.dimensions.depthUnit)}` : "-"} D ×{" "}
+                              {product.dimensions.height ? `${product.dimensions.height}${fmtUnit(product.dimensions.heightUnit)}` : "-"} H
+                            </>
+                          );
+                        })()}
                       </dd>
                     </div>
                   )}
@@ -1345,26 +1356,50 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                       <dd className="m-0 text-stone-600 text-right">{product.weight} kg</dd>
                     </div>
                   )}
-                  <div className="flex justify-between gap-4 py-1.5 border-b border-stone-100">
-                    <dt className="font-semibold text-neutral-800">Assembly</dt>
-                    <dd className="m-0 text-stone-600 text-right">
-                      Free installation inside Dhaka Metro
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4 py-1.5 border-b border-stone-100">
-                    <dt className="font-semibold text-neutral-800">Warranty</dt>
-                    <dd className="m-0 text-stone-600 text-right">
-                      {product.warranty || "Up to 5-Year UEF Structural Frame Support"}
-                    </dd>
-                  </div>
+                  {product.warranty &&
+                    !(
+                      product.specifications &&
+                      Object.keys(
+                        typeof product.specifications === "string"
+                          ? (() => {
+                              try {
+                                return JSON.parse(product.specifications);
+                              } catch {
+                                return {};
+                              }
+                            })()
+                          : product.specifications
+                      ).some((k) => k.toLowerCase() === "warranty")
+                    ) && (
+                    <div className="flex justify-between gap-4 py-1.5 border-b border-stone-100">
+                      <dt className="font-semibold text-neutral-800">Warranty</dt>
+                      <dd className="m-0 text-stone-600 text-right">
+                        {product.warranty}
+                      </dd>
+                    </div>
+                  )}
 
                   {/* Dynamic Technical Specifications from Admin Form */}
                   {product.specifications &&
                     Object.entries(
                       typeof product.specifications === "string"
-                        ? JSON.parse(product.specifications)
+                        ? (() => {
+                            try {
+                              return JSON.parse(product.specifications);
+                            } catch {
+                              return {};
+                            }
+                          })()
                         : product.specifications
-                    ).map(([k, v], idx) => (
+                    )
+                      .filter(
+                        ([k, v]) =>
+                          v !== undefined &&
+                          v !== null &&
+                          String(v).trim() !== "" &&
+                          k.toLowerCase() !== "assembly"
+                      )
+                      .map(([k, v], idx) => (
                       <div
                         key={idx}
                         className="flex justify-between gap-4 py-1.5 border-b border-stone-100"
@@ -1388,7 +1423,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
                   </summary>
                   <div className="pt-3 text-xs sm:text-[13px] text-stone-600 space-y-2 leading-relaxed">
                     <p className="m-0">
-                      <strong className="text-neutral-900">Dhaka Metro:</strong> Delivered by Unique Engineering &amp; Furniture specialists within 2–4 business days with free in-room setup.
+                      <strong className="text-neutral-900">Dhaka Metro:</strong> Delivered by Unique Engineering &amp; Furniture specialists within 2–4 business days.
                     </p>
                     <p className="m-0">
                       <strong className="text-neutral-900">Nationwide 64 Districts:</strong> Dispatched with protective wooden crating in 4–7 business days.

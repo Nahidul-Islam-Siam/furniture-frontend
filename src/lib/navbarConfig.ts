@@ -45,6 +45,7 @@ export const DEFAULT_NAVBAR_CONFIG: NavbarConfigData = {
           heading: "Categories",
           links: [
             { label: "Luxury CNC Gates & Doors", href: "/collections/door" },
+            { label: "Chairs", href: "/collections/chair" },
             { label: "CNC Metal Benches", href: "/collections/benches-desks" },
             { label: "Ceilings & Pergolas", href: "/collections/cnc-racks?q=ceiling" },
             { label: "Staircase Railings", href: "/collections/cnc-racks?q=railing" },

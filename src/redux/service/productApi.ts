@@ -35,6 +35,9 @@ export interface IProductItem {
     height?: number;
     depth?: number;
     unit?: string;
+    widthUnit?: string;
+    depthUnit?: string;
+    heightUnit?: string;
   };
   specifications?: Record<string, any>;
   warranty?: string;
