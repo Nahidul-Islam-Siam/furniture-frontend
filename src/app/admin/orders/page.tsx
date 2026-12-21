@@ -510,28 +510,38 @@ export default function AdminOrdersPage() {
 
             <Title level={5}>Items Ordered</Title>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {selectedOrder.items?.map((item, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    padding: "10px 12px",
-                    background: "#f9f9f9",
-                    borderRadius: 6,
-                  }}
-                >
-                  <div>
-                    <div style={{ fontWeight: 600 }}>{item.name}</div>
-                    <div style={{ fontSize: 12, color: "#8c8c8c" }}>
-                      Qty: {item.quantity} × Tk {item.price?.toLocaleString("en-BD")}
+              {selectedOrder.items?.map((item, idx) => {
+                const itemSku =
+                  item.sku ||
+                  (typeof item.product === "object" ? item.product?.sku : undefined);
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      padding: "10px 12px",
+                      background: "#f9f9f9",
+                      borderRadius: 6,
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 600 }}>{item.name}</div>
+                      {itemSku && (
+                        <div style={{ fontSize: 11, color: "#0369a1", fontWeight: 600 }}>
+                          SKU: {itemSku}
+                        </div>
+                      )}
+                      <div style={{ fontSize: 12, color: "#8c8c8c" }}>
+                        Qty: {item.quantity} × Tk {item.price?.toLocaleString("en-BD")}
+                      </div>
+                    </div>
+                    <div style={{ fontWeight: 700 }}>
+                      Tk {((item.price || 0) * (item.quantity || 1)).toLocaleString("en-BD")}
                     </div>
                   </div>
-                  <div style={{ fontWeight: 700 }}>
-                    Tk {((item.price || 0) * (item.quantity || 1)).toLocaleString("en-BD")}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <Divider />

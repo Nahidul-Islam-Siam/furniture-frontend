@@ -148,23 +148,33 @@ export const OrderInvoiceModal: React.FC<OrderInvoiceModalProps> = ({
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-100">
-              {order.items?.map((item, idx) => (
-                <tr key={idx} className="hover:bg-neutral-50/50">
-                  <td className="py-2.5">
-                    <span className="font-bold text-neutral-900 block">{item.name}</span>
-                    {item.color && (
-                      <span className="text-[10px] text-neutral-500">Color/Variant: {item.color}</span>
-                    )}
-                  </td>
-                  <td className="py-2.5 text-center font-mono">{item.quantity}</td>
-                  <td className="py-2.5 text-right font-mono">
-                    Tk {item.price?.toLocaleString("en-BD")}
-                  </td>
-                  <td className="py-2.5 text-right font-mono font-bold">
-                    Tk {((item.price || 0) * (item.quantity || 1)).toLocaleString("en-BD")}
-                  </td>
-                </tr>
-              ))}
+              {order.items?.map((item, idx) => {
+                const itemSku =
+                  item.sku ||
+                  (typeof item.product === "object" ? item.product?.sku : undefined);
+                return (
+                  <tr key={idx} className="hover:bg-neutral-50/50">
+                    <td className="py-2.5">
+                      <span className="font-bold text-neutral-900 block">{item.name}</span>
+                      {itemSku && (
+                        <span className="text-[10px] text-sky-700 font-semibold block">
+                          SKU: {itemSku}
+                        </span>
+                      )}
+                      {item.color && (
+                        <span className="text-[10px] text-neutral-500">Color/Variant: {item.color}</span>
+                      )}
+                    </td>
+                    <td className="py-2.5 text-center font-mono">{item.quantity}</td>
+                    <td className="py-2.5 text-right font-mono">
+                      Tk {item.price?.toLocaleString("en-BD")}
+                    </td>
+                    <td className="py-2.5 text-right font-mono font-bold">
+                      Tk {((item.price || 0) * (item.quantity || 1)).toLocaleString("en-BD")}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

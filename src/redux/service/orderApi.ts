@@ -4,6 +4,7 @@ import { IProductItem } from "./productApi";
 export interface IOrderItem {
   product: IProductItem | string;
   name: string;
+  sku?: string;
   price: number;
   quantity: number;
   image?: string;
