@@ -38,6 +38,7 @@ import {
   MenuOutlined,
 } from "@ant-design/icons";
 import { NavbarMenuSettingsTab } from "@/components/admin/NavbarMenuSettingsTab";
+import { CompletedProjectsSettingsTab } from "@/components/admin/CompletedProjectsSettingsTab";
 import { useAppDispatch, useAppSelector } from "@/redux";
 import { useChangePasswordMutation } from "@/redux/service/auth/authApi";
 import {
@@ -1299,6 +1300,16 @@ export default function AdminSettingsPage() {
         </span>
       ),
       children: <NavbarMenuSettingsTab />,
+    },
+    {
+      key: "completed-projects",
+      label: (
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+          <PictureOutlined />
+          Completed Projects
+        </span>
+      ),
+      children: <CompletedProjectsSettingsTab />,
     },
     {
       key: "privacy",

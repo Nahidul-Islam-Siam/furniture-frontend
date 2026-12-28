@@ -233,6 +233,7 @@ export const DEFAULT_NAVBAR_CONFIG: NavbarConfigData = {
   extraLinks: [
     { label: "About UEF", href: "/about", highlight: false },
     { label: "Custom Order", href: "/contact", highlight: true },
+    { label: "Completed Projects", href: "/projects", highlight: false },
   ],
 };
 
@@ -245,11 +246,20 @@ export function parseNavbarConfig(raw?: string | null): NavbarConfigData {
       Array.isArray(parsed.megaMenus) &&
       parsed.megaMenus.length > 0
     ) {
+      const baseExtra = Array.isArray(parsed.extraLinks)
+        ? [...parsed.extraLinks]
+        : [...DEFAULT_NAVBAR_CONFIG.extraLinks];
+      const hasProjects = baseExtra.some((l: any) => l?.href === "/projects");
+      if (!hasProjects) {
+        baseExtra.push({
+          label: "Completed Projects",
+          href: "/projects",
+          highlight: false,
+        });
+      }
       return {
         megaMenus: parsed.megaMenus,
-        extraLinks: Array.isArray(parsed.extraLinks)
-          ? parsed.extraLinks
-          : DEFAULT_NAVBAR_CONFIG.extraLinks,
+        extraLinks: baseExtra,
       };
     }
   } catch {
