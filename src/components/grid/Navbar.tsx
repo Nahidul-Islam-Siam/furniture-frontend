@@ -91,6 +91,10 @@ const MOBILE_CATEGORIES: MobileCategoryGroup[] = [
     ],
   },
   {
+    label: "Completed Projects",
+    href: "/projects",
+  },
+  {
     label: "Custom Size Order",
     href: "/contact",
   },
@@ -709,9 +713,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             : "sticky top-0 bg-white border-b border-stone-200/80 py-3.5 text-neutral-900 shadow-sm"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-6">
           {/* Left: Mobile hamburger & Brand Logo */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             <button
               ref={mobileTriggerRef}
               type="button"
@@ -744,7 +748,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
           {/* Center: Desktop Navigation Links */}
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-6 xl:gap-8 font-sans text-[12.5px] font-medium uppercase tracking-[0.07em]"
+            className="hidden lg:flex items-center gap-3.5 xl:gap-5 font-sans text-[11px] xl:text-[12px] font-medium uppercase tracking-[0.04em] xl:tracking-[0.05em] whitespace-nowrap"
           >
             {desktopMegaMenus.map((menu) => {
               const isActive = activeMegaKey === menu.key;
@@ -757,7 +761,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
                   onMouseEnter={() => openMegaMenu(menu.key)}
                   onFocus={() => openMegaMenu(menu.key)}
                   onClick={closeMegaMenuNow}
-                  className={`relative py-2 no-underline hover:no-underline transition-colors after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0.5 after:h-[1.5px] after:transition-transform after:duration-200 after:origin-center ${
+                  className={`relative shrink-0 whitespace-nowrap py-2 no-underline hover:no-underline transition-colors after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0.5 after:h-[1.5px] after:transition-transform after:duration-200 after:origin-center ${
                     isTransparent
                       ? `text-white hover:text-white/85 after:bg-white ${
                           isActive ? "after:scale-x-100" : "after:scale-x-0"
@@ -778,7 +782,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
                 href={linkItem.href}
                 onMouseEnter={closeMegaMenuNow}
                 onFocus={closeMegaMenuNow}
-                className={`py-2 no-underline hover:no-underline transition-colors ${
+                className={`shrink-0 whitespace-nowrap py-2 no-underline hover:no-underline transition-colors ${
                   linkItem.highlight
                     ? isTransparent
                       ? "text-cyan-200 hover:text-white"
@@ -794,7 +798,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
           </nav>
 
           {/* Right: Search, Cart, & Auth-Aware Account Trigger */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {/* 1. Search Trigger */}
             <button
               type="button"
@@ -1017,7 +1021,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             ) : (
               <Link
                 href="/login"
-                className={`inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full transition-colors no-underline hover:no-underline ${
+                className={`inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full whitespace-nowrap shrink-0 transition-colors no-underline hover:no-underline ${
                   isTransparent
                     ? "text-white hover:text-white/80 hover:bg-white/10"
                     : "text-neutral-800 hover:text-black hover:bg-neutral-100"
@@ -1368,13 +1372,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
                   )}
                 </div>
 
-                {/* Editorial Visual Story Cards Strip (Horizontal Peek) */}
+                {/* Editorial Visual Story Cards Strip */}
                 <div className="px-5 pt-1">
-                  <div className="flex gap-3.5 overflow-x-auto pb-2 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                  <div className="grid grid-cols-2 gap-3 pb-2">
                     <Link
                       href="/collections"
                       onClick={closeMobileMenu}
-                      className="w-[70%] sm:w-[46%] shrink-0 snap-start group no-underline"
+                      className="group no-underline min-w-0"
                     >
                       <div className="aspect-[16/10] w-full overflow-hidden bg-stone-200">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1392,7 +1396,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
                     <Link
                       href="/contact"
                       onClick={closeMobileMenu}
-                      className="w-[70%] sm:w-[46%] shrink-0 snap-start group no-underline"
+                      className="group no-underline min-w-0"
                     >
                       <div className="aspect-[16/10] w-full overflow-hidden bg-stone-200">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
