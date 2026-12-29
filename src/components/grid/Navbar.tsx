@@ -722,7 +722,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               onClick={() => setMobileMenuOpen(true)}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-editorial-menu"
-              className={`lg:hidden p-1.5 bg-transparent border-0 outline-none cursor-pointer transition-colors ${
+              className={`xl:hidden p-1.5 bg-transparent border-0 outline-none cursor-pointer transition-colors ${
                 isTransparent
                   ? "text-white hover:text-white/80"
                   : "text-neutral-800 hover:text-black"
@@ -748,7 +748,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
           {/* Center: Desktop Navigation Links */}
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-3.5 xl:gap-5 font-sans text-[11px] xl:text-[12px] font-medium uppercase tracking-[0.04em] xl:tracking-[0.05em] whitespace-nowrap"
+            className="hidden xl:flex items-center gap-4 2xl:gap-6 font-sans text-[12px] font-medium uppercase tracking-[0.05em] whitespace-nowrap"
           >
             {desktopMegaMenus.map((menu) => {
               const isActive = activeMegaKey === menu.key;
