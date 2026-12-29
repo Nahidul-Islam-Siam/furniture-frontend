@@ -1603,7 +1603,17 @@ export const ProductForm: React.FC<ProductFormProps> = ({
               <div className="space-y-3">
                 <Form.Item
                   name="category"
-                  label="Main Category"
+                  label={
+                    <span className="flex items-center justify-between gap-2 w-full">
+                      <span>Main Category</span>
+                      <a
+                        href="/admin/categories/create"
+                        className="text-[11px] font-medium text-blue-600 hover:underline"
+                      >
+                        + New Category
+                      </a>
+                    </span>
+                  }
                   rules={[{ required: true, message: "Please select a category" }]}
                 >
                   <Select
